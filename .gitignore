@@ -10,3 +10,6 @@ coverage/
 # AI Studio agent scratch (screenshots/temp media) — not part of the project
 .aistudio/
 *.local
+
+# Local submission media (video is uploaded to YouTube, not the repo)
+submission/

@@ -3,7 +3,7 @@
 **HidroLab**, endüstriyel atık su arıtımı için gözenekli membran mimarilerini yapay zekâ destekli çok amaçlı evrimsel optimizasyonla tasarlayan, yüksek sadakatli **D2Q9-TRT AMR CFD** ile doğrulayan, **parametrik 3D CAD** ve **1:1 üretime hazır çalışabilir filtrasyon makinesi simülasyonu** üzerinde canlı test eden ve **Tesis Dijital İkizi** ile CapEx/OpEx ekonomisi ile gözenek ömrünü hesaplayan entegre bir mühendislik laboratuvarıdır.
 
 
-> **Live demo:** _(GitHub Pages linki push sonrası eklenecek / will be added after first deploy)_ · **Devpost:** Creators AI Winter Challenge 2026
+> **Live demo:** https://dundaryusuf566-maker.github.io/hidrolab/ · **Devpost:** Creators AI Winter Challenge 2026
 
 ## English Summary
 
