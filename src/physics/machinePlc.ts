@@ -38,7 +38,7 @@ export interface PlcAlarm {
 export interface PlcEventLogEntry {
   id: number;
   time: string;
-  source: '3D-Pano' | 'HMI' | 'PLC';
+  source: '3D-Panel' | 'HMI' | 'PLC';
   text: string;
   tone: 'info' | 'warn' | 'alarm';
 }
@@ -313,7 +313,7 @@ export function evaluateMachinePlc(
   const statusLabel = hasCritical
     ? 'CRITICAL ALARM'
     : !isPlaying
-      ? 'DURAKLATILDI'
+      ? 'PAUSED'
       : dryRunBlocked
         ? 'SUCTION CLOSED'
         : plc.operatingMode === 'filtration'

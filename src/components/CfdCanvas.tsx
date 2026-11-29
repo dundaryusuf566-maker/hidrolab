@@ -592,7 +592,7 @@ export const CfdCanvas: React.FC<CfdCanvasProps> = ({
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="inline-block h-2.5 w-2.5 rounded-full bg-amber-500 border border-amber-900" />
-            Tutulan
+            Retained
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="inline-block h-2.5 w-2.5 rounded-full bg-rose-500 border border-rose-900" />

@@ -215,7 +215,7 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
             <span className="text-[11px] font-mono text-slate-500">/yr</span>
           </div>
           <div className="mt-1.5 text-[11px] font-mono tabular-nums text-slate-600">
-            {formatUsd(projection.monthlyOpexUsd)}/ay · ${projection.unitOpexUsdM3.toFixed(3)}/m³
+            {formatUsd(projection.monthlyOpexUsd)}/mo · ${projection.unitOpexUsdM3.toFixed(3)}/m³
           </div>
         </div>
 
@@ -493,7 +493,7 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
                   </div>
                   <div className="mt-0.5 flex items-center justify-between text-[11px] text-slate-500">
                     <span>{item.detail}</span>
-                    <span className="font-mono tabular-nums">{formatUsd(item.monthlyUsd)}/ay</span>
+                    <span className="font-mono tabular-nums">{formatUsd(item.monthlyUsd)}/mo</span>
                   </div>
                 </div>
               ))}

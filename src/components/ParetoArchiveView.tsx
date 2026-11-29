@@ -455,7 +455,7 @@ export const ParetoArchiveView: React.FC<ParetoArchiveViewProps> = ({
                               : 'text-amber-700 font-medium'
                           }
                         >
-                          {cand.cfd.status === 'validated' ? 'Validated' : 'Sapma'} (
+                          {cand.cfd.status === 'validated' ? 'Validated' : 'Deviation'} (
                           {cand.cfd.cfdFluxLmh.toFixed(0)} LMH)
                         </span>
                       ) : (

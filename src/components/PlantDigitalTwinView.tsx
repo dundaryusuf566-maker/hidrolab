@@ -52,7 +52,7 @@ const ARCH_LABELS = {
 
 const POLISH_LABELS: Record<PolishingStageMode, { short: string; title: string; pressure: string }> = {
   bypass: { short: 'Bypass (UF)', title: 'UF Only', pressure: '0 bar' },
-  nf: { short: 'NF (8 bar)', title: 'Nanofiltrasyon', pressure: '8.2 bar' },
+  nf: { short: 'NF (8 bar)', title: 'Nanofiltration', pressure: '8.2 bar' },
   ro: { short: 'RO (18 bar)', title: 'Reverse Osmosis', pressure: '18.5 bar' },
 };
 

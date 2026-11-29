@@ -181,7 +181,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
             <p className="text-xs text-slate-500 mt-0.5 font-mono tabular-nums">
               Active Genome: <span className="text-slate-900 font-medium">{genome.id}</span> ·{' '}
               {matSpec.label} · d₅₀={audit.meanFlowPoreNm} nm · σ_p={genome.poreSizeSigma.toFixed(2)} ·
-              δ_deri={genome.skinThicknessUm.toFixed(2)} µm · ζ={genome.zetaPotentialMv.toFixed(0)} mV
+              δ_skin={genome.skinThicknessUm.toFixed(2)} µm · ζ={genome.zetaPotentialMv.toFixed(0)} mV
             </p>
           </div>
 
@@ -533,7 +533,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
                     1:1 Manufacturing &amp; 3D Print (DFM) Audit
                   </span>
                   <span className="text-[11px] font-mono font-semibold text-emerald-700">
-                    {printAudit.watertightReady ? 'PRINT READY ✓' : 'KONTROL'}
+                    {printAudit.watertightReady ? 'PRINT READY ✓' : 'CHECK'}
                   </span>
                 </div>
                 <table className="w-full text-xs">

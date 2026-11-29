@@ -375,7 +375,7 @@ export const MachinePlcHmiConsole: React.FC<MachinePlcHmiConsoleProps> = ({
                   <span className="text-slate-500 shrink-0 tabular-nums">{entry.time}</span>
                   <span
                     className={`shrink-0 font-semibold ${
-                      entry.source === '3D-Pano'
+                      entry.source === '3D-Panel'
                         ? 'text-sky-400'
                         : entry.source === 'HMI'
                           ? 'text-emerald-400'

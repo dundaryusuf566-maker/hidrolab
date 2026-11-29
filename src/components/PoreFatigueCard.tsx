@@ -512,7 +512,7 @@ export const PoreFatigueCard: React.FC<PoreFatigueCardProps> = ({
                 fontSize="10"
                 fontFamily="monospace"
               >
-                {dayTick.toLocaleString('en-US')} g
+                {dayTick.toLocaleString('en-US')} d
               </text>
             ))}
           </svg>

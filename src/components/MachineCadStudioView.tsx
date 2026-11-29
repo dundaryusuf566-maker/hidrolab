@@ -378,7 +378,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
 
   // Unified PLC mutation handlers (shared by 3D cabinet clicks, dock, and HMI console)
   const handleTogglePower = useCallback(
-    (source: '3D-Pano' | 'HMI' = 'HMI') => {
+    (source: '3D-Panel' | 'HMI' = 'HMI') => {
       setPlcState((prev) => {
         const nextPower = !prev.powerOn;
         appendLog(
@@ -395,7 +395,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
   );
 
   const handleToggleEStop = useCallback(
-    (source: '3D-Pano' | 'HMI' = 'HMI') => {
+    (source: '3D-Panel' | 'HMI' = 'HMI') => {
       setPlcState((prev) => {
         const nextStop = !prev.eStopActive;
         appendLog(
@@ -493,11 +493,11 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
       if (action === 'hmi') {
         setHmiConsoleOpen(true);
         handleCameraPreset('plc');
-        appendLog('3D-Pano', '12" HMI screen clicked — operator console opened.', 'info');
+        appendLog('3D-Panel', '12" HMI screen clicked — operator console opened.', 'info');
       } else if (action === 'estop') {
-        handleToggleEStop('3D-Pano');
+        handleToggleEStop('3D-Panel');
       } else if (action === 'disconnect') {
-        handleTogglePower('3D-Pano');
+        handleTogglePower('3D-Panel');
       }
     },
     [appendLog, handleCameraPreset, handleToggleEStop, handleTogglePower]
@@ -770,7 +770,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
                     <div className="flex flex-wrap items-center gap-1">
                       <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-600 mr-1">
                         <Camera className="w-3 h-3 text-slate-500" />
-                        Kamera:
+                        Camera:
                       </span>
                       {(
                         [
@@ -935,7 +935,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
             >
               {plcTelemetry.flowM3Hr.toFixed(1)}
             </span>
-            <span className="text-xs font-mono text-slate-400 ml-1.5">m³/sa</span>
+            <span className="text-xs font-mono text-slate-400 ml-1.5">m³/h</span>
           </div>
           <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-500">
             Daily ~{Math.round(plcTelemetry.flowM3Hr * 23)} m³/day · Flux{' '}
@@ -1052,7 +1052,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
               <tr>
                 <td className="py-2 font-sans text-slate-600">Pore Diameter / Active Skin</td>
                 <td className="py-2 text-right">
-                  d₅₀={lowFi.industrialAudit.meanFlowPoreNm} nm · δ_deri=
+                  d₅₀={lowFi.industrialAudit.meanFlowPoreNm} nm · δ_skin=
                   {genome.skinThicknessUm.toFixed(2)} µm
                 </td>
               </tr>

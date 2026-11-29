@@ -50,7 +50,7 @@ export const MACHINE_FAULT_CATALOG: MachineFaultSpec[] = [
   {
     id: 'strainer_clog',
     label: 'Strainer Clog / Cavitation',
-    shortLabel: 'Kavitasyon',
+    shortLabel: 'Cavitation',
     severity: 'critical',
     description: '200 µm basket strainer clogged — suction vacuum drops, flow falls 38%, the pump cavitates.',
   },

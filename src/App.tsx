@@ -865,7 +865,7 @@ export default function App() {
                         ? 'ISO/ASTM Class A'
                         : selectedCandidate.lowFi.industrialAudit.grade === 'COMMERCIAL_B'
                           ? 'Class B'
-                          : 'Prototip'}{' '}
+                          : 'Prototype'}{' '}
                       ({selectedCandidate.lowFi.industrialAudit.passedCount}/5)
                     </span>
                   </div>
@@ -906,7 +906,7 @@ export default function App() {
                               : 'text-slate-600 hover:text-slate-900'
                           }`}
                         >
-                          {mode === 'velocity' ? 'Velocity |u|' : mode === 'pressure' ? 'Pressure ΔP' : 'Girdap'}
+                          {mode === 'velocity' ? 'Velocity |u|' : mode === 'pressure' ? 'Pressure ΔP' : 'Vorticity'}
                         </button>
                       ))}
                     </div>

@@ -517,7 +517,7 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
                     : 'bg-white border-slate-300 text-slate-600 hover:bg-slate-100'
                 }`}
               >
-                {simParams.autoCycleEnabled ? 'ACTIVE' : 'MANUEL'}
+                {simParams.autoCycleEnabled ? 'ACTIVE' : 'MANUAL'}
               </button>
             </div>
 

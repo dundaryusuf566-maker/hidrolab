@@ -650,8 +650,8 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
                   economics.roiHorizonPct >= 0 ? 'text-emerald-700' : 'text-rose-700'
                 }`}
               >
-                {economics.roiHorizonPct >= 0 ? '+' : ''}%
-                {economics.roiHorizonPct.toFixed(0)}
+                {economics.roiHorizonPct >= 0 ? '+' : ''}
+                {economics.roiHorizonPct.toFixed(0)}%
               </div>
             </div>
           </div>

@@ -203,7 +203,7 @@ export const CadMaterialStressCard: React.FC<CadMaterialStressCardProps> = ({
                 Hydraulic Load Envelope
               </span>
               <span className="text-[10.5px] font-mono text-slate-500 whitespace-nowrap">
-                σ_izin = {active.effectiveStrengthMPa.toFixed(1)} MPa
+                σ_allow = {active.effectiveStrengthMPa.toFixed(1)} MPa
               </span>
             </div>
 
