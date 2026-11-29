@@ -24,7 +24,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
+      # bun.lock (generated in Google AI Studio) pins the exact dependency versions the app was built with
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install
       - run: npm run lint
       - run: npm test
 
@@ -41,7 +43,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
+      # bun.lock (generated in Google AI Studio) pins the exact dependency versions the app was built with
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install
       - run: npm run build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
