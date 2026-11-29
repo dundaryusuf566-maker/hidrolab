@@ -448,9 +448,9 @@ export const CfdCanvas: React.FC<CfdCanvasProps> = ({
     ctx.fillRect(width - 134, 8, 126, 22);
 
     ctx.fillStyle = '#f8fafc';
-    ctx.fillText('BESLEME (P_in)', 14, 23);
-    ctx.fillText(`MEMBRAN (${solver.genome.thicknessUm.toFixed(0)} µm)`, startPx + 12, 23);
-    ctx.fillText('PERMEAT (P_out)', width - 126, 23);
+    ctx.fillText('FEED (P_in)', 14, 23);
+    ctx.fillText(`MEMBRANE (${solver.genome.thicknessUm.toFixed(0)} µm)`, startPx + 12, 23);
+    ctx.fillText('PERMEATE (P_out)', width - 126, 23);
     ctx.restore();
   }, [solver, renderTick, fieldMode, showParticles, showVectors, showAmrGrid]);
 
@@ -510,19 +510,19 @@ export const CfdCanvas: React.FC<CfdCanvasProps> = ({
   const legendLabels =
     fieldMode === 'velocity'
       ? {
-          title: 'Hız |u| (mm/s)',
+          title: 'Velocity |u| (mm/s)',
           min: '0.00',
           mid: (fieldMaxVel * 0.5).toFixed(2),
           max: fieldMaxVel.toFixed(2),
         }
       : fieldMode === 'pressure'
         ? {
-            title: 'Basınç (bar)',
+            title: 'Pressure (bar)',
             min: '0.00',
             mid: (solver.feed.operatingTmpBar * 0.5).toFixed(2),
             max: solver.feed.operatingTmpBar.toFixed(2),
           }
-        : { title: 'Girdap ω (s⁻¹)', min: '-Max', mid: '0.0', max: '+Max' };
+        : { title: 'Vorticity ω (s⁻¹)', min: '-Max', mid: '0.0', max: '+Max' };
 
   const legendGradient =
     fieldMode === 'velocity'
@@ -555,7 +555,7 @@ export const CfdCanvas: React.FC<CfdCanvasProps> = ({
             </span>
             <span className="mx-2 text-slate-500">|</span>
             {probe.isSolid ? (
-              <span className="text-slate-300">Katı Matris ({solver.genome.material})</span>
+              <span className="text-slate-300">Solid Matrix ({solver.genome.material})</span>
             ) : (
               <span>
                 |u|={probe.velocityMmS} mm/s · P={probe.pressureBar} bar · ω={probe.vorticity}
@@ -583,12 +583,12 @@ export const CfdCanvas: React.FC<CfdCanvasProps> = ({
           {solver.amrEnabled && showAmrGrid && (
             <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-amber-800">
               <span className="inline-block h-2.5 w-2.5 border border-amber-500 bg-amber-100/50" />
-              L1 2× Boğaz Ağı ({solver.amrPatches.length} blok)
+              L1 2× Throat Grid ({solver.amrPatches.length} blocks)
             </span>
           )}
           <span className="inline-flex items-center gap-1.5">
             <span className="inline-block h-2.5 w-2.5 rounded-full bg-slate-50 border border-slate-900" />
-            Akışta
+            In flow
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="inline-block h-2.5 w-2.5 rounded-full bg-amber-500 border border-amber-900" />
@@ -596,11 +596,11 @@ export const CfdCanvas: React.FC<CfdCanvasProps> = ({
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="inline-block h-2.5 w-2.5 rounded-full bg-rose-500 border border-rose-900" />
-            Tıkanan (Kek)
+            Fouled (Cake)
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="inline-block h-2.5 w-2.5 rounded-full bg-emerald-500 border border-emerald-900" />
-            Geçen
+            Passed
           </span>
         </div>
       </div>

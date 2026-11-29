@@ -13,11 +13,11 @@ export interface ValveCatalogEntry {
 }
 
 export const VALVE_CATALOG: ReadonlyArray<ValveCatalogEntry> = [
-  { code: 'XV-101', role: 'feed', label: 'Besleme Vanası', line: 'DN100 Ham Su' },
-  { code: 'XV-102', role: 'permeate', label: 'Permeat Vanası', line: 'DN80 Temiz Su' },
-  { code: 'XV-103', role: 'reject', label: 'Tahliye Vanası', line: 'DN65 Konsantre' },
-  { code: 'XV-104', role: 'backwash', label: 'Geri Yıkama Vanası', line: 'DN80 Ters Akış' },
-  { code: 'XV-105', role: 'cip', label: 'CIP Sirkülasyon', line: 'DN65 Kimyasal' },
+  { code: 'XV-101', role: 'feed', label: 'Feed Valve', line: 'DN100 Raw Water' },
+  { code: 'XV-102', role: 'permeate', label: 'Permeate Valve', line: 'DN80 Clean Water' },
+  { code: 'XV-103', role: 'reject', label: 'Drain Valve', line: 'DN65 Concentrate' },
+  { code: 'XV-104', role: 'backwash', label: 'Backwash Valve', line: 'DN80 Reverse Flow' },
+  { code: 'XV-105', role: 'cip', label: 'CIP Circulation', line: 'DN65 Chemical' },
 ];
 
 export interface PlcControlState {
@@ -144,10 +144,10 @@ export function evaluateMachinePlc(
         {
           code: 'PWR-000',
           severity: 'warning',
-          message: 'Ana şalter kapalı (OFF) — Pano ve sürücü enerjisiz.',
+          message: 'Main switch OFF — panel and drive de-energized.',
         },
       ],
-      statusLabel: 'ENERJİ KESİK',
+      statusLabel: 'POWER OFF',
     };
   }
 
@@ -171,10 +171,10 @@ export function evaluateMachinePlc(
         {
           code: 'ALM-ESTP',
           severity: 'critical',
-          message: 'ACİL DURDURMA (E-Stop) aktif — VFD kesildi, tüm vanalar güvenli kapalı.',
+          message: 'EMERGENCY STOP active — VFD cut, all valves safely closed.',
         },
       ],
-      statusLabel: 'ACİL DURDURMA',
+      statusLabel: 'EMERGENCY STOP',
     };
   }
 
@@ -205,13 +205,13 @@ export function evaluateMachinePlc(
     alarms.push({
       code: 'ALM-HH-TMP',
       severity: 'critical',
-      message: 'Çıkış hattı kapalı (XV-102/103) — Yüksek basınç koruması devrede.',
+      message: 'Outlet line closed (XV-102/103) — high-pressure protection engaged.',
     });
   } else if (dryRunBlocked) {
     alarms.push({
       code: 'ALM-DRY-RUN',
       severity: 'warning',
-      message: 'Emiş vanası kapalı — Kuru çalışma kilidi pompa akışını durdurdu.',
+      message: 'Suction valve closed — dry-run interlock stopped pump flow.',
     });
   }
 
@@ -219,7 +219,7 @@ export function evaluateMachinePlc(
     alarms.push({
       code: 'WRN-MAN-VLV',
       severity: 'warning',
-      message: 'Vanalar MANUEL test modunda — PLC otomatik sekansı askıda.',
+      message: 'Valves in MANUAL test mode — PLC automatic sequence suspended.',
     });
   }
 
@@ -287,7 +287,7 @@ export function evaluateMachinePlc(
     alarms.push({
       code: 'WRN-HI-TMP',
       severity: 'warning',
-      message: `Yüksek TMP (${tmpBar.toFixed(2)} bar) — VFD frekansını düşürün veya geri yıkama başlatın.`,
+      message: `High TMP (${tmpBar.toFixed(2)} bar) — lower the VFD frequency or start a backwash.`,
     });
   }
 
@@ -311,16 +311,16 @@ export function evaluateMachinePlc(
       : plc.operatingMode;
 
   const statusLabel = hasCritical
-    ? 'KRİTİK ALARM'
+    ? 'CRITICAL ALARM'
     : !isPlaying
       ? 'DURAKLATILDI'
       : dryRunBlocked
-        ? 'EMİŞ KAPALI'
+        ? 'SUCTION CLOSED'
         : plc.operatingMode === 'filtration'
-          ? 'SÜZME AKTİF'
+          ? 'FILTRATION ACTIVE'
           : plc.operatingMode === 'backwash'
-            ? 'GERİ YIKAMA'
-            : 'CIP YIKAMA';
+            ? 'BACKWASH'
+            : 'CIP CLEANING';
 
   return {
     effectiveValves,

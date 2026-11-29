@@ -611,7 +611,7 @@ export const CadViewport3D = React.forwardRef<CadViewportHandle, CadViewport3DPr
             <div className="flex items-center justify-between gap-2 text-[11px]">
               <span className="inline-flex items-center gap-1.5 font-semibold text-slate-900">
                 <span className={`w-2.5 h-2.5 rounded-xs shrink-0 ${accentSwatchStyle}`} />
-                Mikroyapı Katmanı: {microDesc.classLabel}
+                Microstructure Layer: {microDesc.classLabel}
               </span>
               <span
                 data-testid="cad-microstructure-ra"
@@ -629,11 +629,11 @@ export const CadViewport3D = React.forwardRef<CadViewportHandle, CadViewport3DPr
             <div className="mt-1.5 pt-1 border-t border-slate-200 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-mono tabular-nums text-slate-600">
               <span className="inline-flex items-center gap-1">
                 <span className={`w-2 h-2 rounded-full ${poreSwatchStyle}`} />
-                Gözenek: {microDesc.poreDensityPerUm2.toLocaleString('tr-TR')}/µm²
+                Pores: {microDesc.poreDensityPerUm2.toLocaleString('en-US')}/µm²
               </span>
               <span className="inline-flex items-center gap-1">
                 <span className={`w-2 h-2 rounded-xs ${accentSwatchStyle}`} />
-                Tane/Doku: {microDesc.grainOrFibrilSizeNm} nm
+                Grain/Texture: {microDesc.grainOrFibrilSizeNm} nm
               </span>
               <span>Rq {microDesc.rmsRoughnessRqNm} nm</span>
             </div>
@@ -642,7 +642,7 @@ export const CadViewport3D = React.forwardRef<CadViewportHandle, CadViewport3DPr
 
         {contextLost && (
           <div className="absolute inset-0 flex items-center justify-center bg-slate-100 text-xs text-slate-700 font-medium">
-            WebGL bağlamı yeniden başlatılıyor...
+            Restarting WebGL context...
           </div>
         )}
       </div>

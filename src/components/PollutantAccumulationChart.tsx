@@ -170,22 +170,22 @@ export const PollutantAccumulationChart: React.FC<PollutantAccumulationChartProp
   const cloggingPct = latest?.cloggingRatioPct ?? 0;
   const cloggingStatus =
     cloggingPct >= 30
-      ? { glyph: '✖', label: 'Kritik Tıkanma', tone: 'text-rose-700' }
+      ? { glyph: '✖', label: 'Critical Fouling', tone: 'text-rose-700' }
       : cloggingPct >= 15
-        ? { glyph: '▲', label: 'Geri Yıkama Yakın', tone: 'text-amber-700' }
-        : { glyph: '●', label: 'Nominal Akış', tone: 'text-emerald-700' };
+        ? { glyph: '▲', label: 'Backwash Due Soon', tone: 'text-amber-700' }
+        : { glyph: '●', label: 'Nominal Flow', tone: 'text-emerald-700' };
 
   const totalAcc = latest?.totalAccumulatedParticles ?? 0;
   const internalSharePct =
     totalAcc > 0 ? ((latest?.internalPluggedParticles ?? 0) / totalAcc) * 100 : 0;
   const dominantMechanism =
     totalAcc === 0
-      ? 'Temiz Başlangıç'
+      ? 'Clean Start'
       : internalSharePct >= 48
-        ? 'Gözenek İçi Tıkanma Baskın'
+        ? 'Internal Pore Clogging Dominant'
         : internalSharePct >= 25
-          ? 'Karma Kek + Gözenek Tıkanması'
-          : 'Yüzey Keki Baskın (Geri Yıkanabilir)';
+          ? 'Mixed Cake + Pore Clogging'
+          : 'Surface Cake Dominant (Backwashable)';
 
   const depositionRateMgM2Min =
     latest && latest.elapsedMin > 0 ? latest.accumulatedMassMgM2 / latest.elapsedMin : 0;
@@ -213,12 +213,12 @@ export const PollutantAccumulationChart: React.FC<PollutantAccumulationChartProp
       <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
           <h3 className="text-base font-semibold text-slate-900">
-            Kirletici Akümülasyon ve Gözenek Tıkanma Profili
+            Pollutant Accumulation & Pore Clogging Profile
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
-            Zamanla gözenek ağızlarında ve iç duvarlarda biriken partikül yükü ·{' '}
-            <span className="font-mono text-slate-700">{genome.id}</span> · Besleme TSS{' '}
-            <span className="font-mono tabular-nums text-slate-700">{feed.tssMgL} mg/L</span> · Temas Açısı{' '}
+            Particle load accumulating at pore mouths and inner walls over time ·{' '}
+            <span className="font-mono text-slate-700">{genome.id}</span> · Feed TSS{' '}
+            <span className="font-mono tabular-nums text-slate-700">{feed.tssMgL} mg/L</span> · Contact Angle{' '}
             <span className="font-mono tabular-nums text-slate-700">
               {genome.surfaceHydrophilicityDeg.toFixed(0)}°
             </span>
@@ -235,7 +235,7 @@ export const PollutantAccumulationChart: React.FC<PollutantAccumulationChartProp
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Partikül Adedi
+            Particle Count
           </button>
           <button
             type="button"
@@ -246,7 +246,7 @@ export const PollutantAccumulationChart: React.FC<PollutantAccumulationChartProp
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Kütle Yükü (mg/m²)
+            Mass Load (mg/m²)
           </button>
         </div>
       </div>
@@ -254,7 +254,7 @@ export const PollutantAccumulationChart: React.FC<PollutantAccumulationChartProp
       {/* 4-Column Hairline Quantitative Strip (Zero nested bordered boxes) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 border-b border-slate-200 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
         <div className="py-3.5 pr-4">
-          <div className="text-[11px] font-medium text-slate-500">Biriken Toplam Partikül</div>
+          <div className="text-[11px] font-medium text-slate-500">Total Accumulated Particles</div>
           <div className="mt-1 flex items-baseline">
             <span
               data-testid="acc-total-particles"
@@ -262,10 +262,10 @@ export const PollutantAccumulationChart: React.FC<PollutantAccumulationChartProp
             >
               {latest ? latest.totalAccumulatedParticles : 0}
             </span>
-            <span className="text-xs font-mono text-slate-400 ml-1.5">adet</span>
+            <span className="text-xs font-mono text-slate-400 ml-1.5">particles</span>
           </div>
           <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-500">
-            Yüzey: {latest?.surfaceCakeParticles ?? 0} · Gözenek içi:{' '}
+            Surface: {latest?.surfaceCakeParticles ?? 0} · In-pore:{' '}
             <span className="text-rose-700 font-medium">
               {latest?.internalPluggedParticles ?? 0}
             </span>
@@ -273,7 +273,7 @@ export const PollutantAccumulationChart: React.FC<PollutantAccumulationChartProp
         </div>
 
         <div className="py-3.5 lg:px-4">
-          <div className="text-[11px] font-medium text-slate-500">Gözenek Tıkanma Oranı</div>
+          <div className="text-[11px] font-medium text-slate-500">Pore Clogging Ratio</div>
           <div className="mt-1 flex items-baseline">
             <span
               data-testid="acc-clogging-pct"
@@ -289,7 +289,7 @@ export const PollutantAccumulationChart: React.FC<PollutantAccumulationChartProp
         </div>
 
         <div className="py-3.5 lg:px-4">
-          <div className="text-[11px] font-medium text-slate-500">Özgül Kirletici Yükü</div>
+          <div className="text-[11px] font-medium text-slate-500">Specific Pollutant Load</div>
           <div className="mt-1 flex items-baseline">
             <span
               data-testid="acc-mass-load"
@@ -300,12 +300,12 @@ export const PollutantAccumulationChart: React.FC<PollutantAccumulationChartProp
             <span className="text-xs font-mono text-slate-400 ml-1.5">mg/m²</span>
           </div>
           <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-500">
-            Hız: {depositionRateMgM2Min.toFixed(1)} mg/(m²·dk)
+            Rate: {depositionRateMgM2Min.toFixed(1)} mg/(m²·min)
           </div>
         </div>
 
         <div className="py-3.5 lg:pl-4">
-          <div className="text-[11px] font-medium text-slate-500">Geçirgenlik Kaybı (ΔK)</div>
+          <div className="text-[11px] font-medium text-slate-500">Permeability Loss (ΔK)</div>
           <div className="mt-1 flex items-baseline">
             <span className="text-2xl font-mono font-semibold tabular-nums text-slate-900">
               {latest ? latest.permeabilityLossPct.toFixed(1) : '0.0'}
@@ -327,28 +327,28 @@ export const PollutantAccumulationChart: React.FC<PollutantAccumulationChartProp
               <>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="inline-block w-3.5 h-0.5 bg-sky-600" />
-                  Toplam Biriken (adet)
+                  Total Accumulated (count)
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span
                     className="inline-block w-3.5 h-0 border-t-2 border-dashed border-rose-600"
                   />
-                  Gözenek İçi Tıkanan (adet)
+                  Internally Clogged (count)
                 </span>
               </>
             ) : (
               <span className="inline-flex items-center gap-1.5">
                 <span className="inline-block w-3.5 h-0.5 bg-teal-700" />
-                Özgül Kütle Yükü (mg/m²)
+                Specific Mass Load (mg/m²)
               </span>
             )}
             <span className="inline-flex items-center gap-1.5">
               <span className="inline-block w-3.5 h-0.5 bg-amber-600" />
-              Tıkanma Oranı (%)
+              Clogging Ratio (%)
             </span>
             <span className="inline-flex items-center gap-1.5 text-slate-500">
               <span className="inline-block w-3.5 h-0 border-t border-dashed border-slate-400" />
-              %25 Geri Yıkama Eşiği
+              25% Backwash Threshold
             </span>
           </div>
 
@@ -357,17 +357,17 @@ export const PollutantAccumulationChart: React.FC<PollutantAccumulationChartProp
               data-testid="acc-probe-readout"
               className="font-mono text-[11px] tabular-nums text-slate-700 bg-slate-50 border border-slate-200 px-2.5 py-1"
             >
-              t={activePoint.elapsedMin.toFixed(1)} dk (İter #{activePoint.iter}) ·{' '}
+              t={activePoint.elapsedMin.toFixed(1)} min (Iter #{activePoint.iter}) ·{' '}
               <span className="text-sky-700 font-semibold">
-                {activePoint.totalAccumulatedParticles} adet
+                {activePoint.totalAccumulatedParticles} particles
               </span>{' '}
-              (İç: {activePoint.internalPluggedParticles}) ·{' '}
+              (Internal: {activePoint.internalPluggedParticles}) ·{' '}
               <span className="text-teal-700">
                 {activePoint.accumulatedMassMgM2.toFixed(1)} mg/m²
               </span>{' '}
               ·{' '}
               <span className="text-amber-700 font-semibold">
-                Tıkanma %{activePoint.cloggingRatioPct.toFixed(1)}
+                Clogging {activePoint.cloggingRatioPct.toFixed(1)}%
               </span>
             </div>
           )}
@@ -376,8 +376,8 @@ export const PollutantAccumulationChart: React.FC<PollutantAccumulationChartProp
         {history.length < 2 ? (
           <div className="h-56 border border-slate-200 bg-slate-50 flex items-center justify-center text-xs text-slate-500">
             {isSolving
-              ? 'CFD iterasyonları çözülüyor — kirletici akümülasyon verisi toplanıyor...'
-              : 'Akümülasyon eğrisini oluşturmak için CFD çözücüyü çalıştırın.'}
+              ? 'Solving CFD iterations — collecting pollutant accumulation data...'
+              : 'Run the CFD solver to build the accumulation curve.'}
           </div>
         ) : (
           <div className="relative border border-slate-200 bg-slate-50/40">
@@ -385,7 +385,7 @@ export const PollutantAccumulationChart: React.FC<PollutantAccumulationChartProp
               viewBox={`0 0 ${W} ${H}`}
               className="w-full h-auto max-h-[300px] block cursor-crosshair select-none"
               role="img"
-              aria-label="Kirletici akümülasyon ve gözenek tıkanma oranı zaman serisi grafiği"
+              aria-label="Pollutant accumulation and pore clogging ratio time-series chart"
               data-testid="pollutant-accumulation-svg"
               onMouseMove={handleMouseMove}
               onMouseLeave={() => setHoverIdx(null)}
@@ -439,7 +439,7 @@ export const PollutantAccumulationChart: React.FC<PollutantAccumulationChartProp
                   textAnchor="start"
                   className="fill-amber-700 text-[10px] font-mono"
                 >
-                  %{Math.round(tk.val)}
+                  {Math.round(tk.val)}%
                 </text>
               ))}
 
@@ -461,7 +461,7 @@ export const PollutantAccumulationChart: React.FC<PollutantAccumulationChartProp
                     textAnchor="end"
                     className="fill-slate-500 text-[10px] font-mono"
                   >
-                    Geri Yıkama Eşiği (%25)
+                    Backwash Threshold (25%)
                   </text>
                 </g>
               )}
@@ -534,7 +534,7 @@ export const PollutantAccumulationChart: React.FC<PollutantAccumulationChartProp
                     textAnchor="middle"
                     className="fill-slate-500 text-[10px] font-mono"
                   >
-                    {tk.minVal.toFixed(1)} dk
+                    {tk.minVal.toFixed(1)} min
                   </text>
                 </g>
               ))}
@@ -546,7 +546,7 @@ export const PollutantAccumulationChart: React.FC<PollutantAccumulationChartProp
                 textAnchor="middle"
                 className="fill-slate-500 text-[10px] font-mono"
               >
-                Simüle Filtrasyon Süresi (dk) · LBM İterasyon (0 →{' '}
+                Simulated Filtration Time (min) · LBM Iteration (0 →{' '}
                 {history[history.length - 1]?.iter ?? 0})
               </text>
               <text
@@ -556,7 +556,7 @@ export const PollutantAccumulationChart: React.FC<PollutantAccumulationChartProp
                 transform={`rotate(-90 14 ${padT + innerH / 2})`}
                 className="fill-slate-500 text-[10px] font-mono"
               >
-                {leftMetric === 'particles' ? 'Biriken Partikül (adet)' : 'Kütle (mg/m²)'}
+                {leftMetric === 'particles' ? 'Accumulated Particles (count)' : 'Mass (mg/m²)'}
               </text>
               <text
                 x={W - 12}
@@ -565,7 +565,7 @@ export const PollutantAccumulationChart: React.FC<PollutantAccumulationChartProp
                 transform={`rotate(90 ${W - 12} ${padT + innerH / 2})`}
                 className="fill-amber-700 text-[10px] font-mono"
               >
-                Tıkanma Oranı (%)
+                Clogging Ratio (%)
               </text>
 
               {/* Interactive Hairline Crosshair & Snapped Data Markers */}

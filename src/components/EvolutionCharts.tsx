@@ -84,19 +84,19 @@ export const EvolutionCharts: React.FC<EvolutionChartsProps> = ({
 
           <div className="flex flex-wrap items-center gap-4 font-mono text-[11px] tabular-nums text-slate-600 whitespace-nowrap shrink-0">
             <span>
-              Çeşitlilik:{' '}
+              Diversity:{' '}
               <strong className="text-slate-900" data-testid="agent-diversity">
-                %{agentDiag.diversityPct.toFixed(0)}
+                {agentDiag.diversityPct.toFixed(0)}%
               </strong>
             </span>
             <span>
-              Hiperhacim:{' '}
+              Hypervolume:{' '}
               <strong className="text-slate-900" data-testid="agent-hypervolume">
                 {agentDiag.hypervolumeScore.toFixed(1)}
               </strong>
             </span>
             <span>
-              Memetik:{' '}
+              Memetic:{' '}
               <strong
                 className={agentDiag.memeticGain > 0 ? 'text-emerald-700' : 'text-slate-700'}
                 data-testid="agent-memetic-gain"
@@ -105,7 +105,7 @@ export const EvolutionCharts: React.FC<EvolutionChartsProps> = ({
               </strong>
             </span>
             <span>
-              Sınıf A:{' '}
+              Class A:{' '}
               <strong className="text-emerald-700">
                 {agentDiag.classACount}/{population.length}
               </strong>
@@ -123,19 +123,19 @@ export const EvolutionCharts: React.FC<EvolutionChartsProps> = ({
       <div className="bg-white border border-slate-200 p-4">
         <div className="flex items-baseline justify-between gap-2 mb-2">
           <div>
-            <h3 className="text-sm font-semibold text-slate-900">Evrimsel Yakınsama Eğrisi</h3>
+            <h3 className="text-sm font-semibold text-slate-900">Evolutionary Convergence Curve</h3>
             <p className="text-xs text-slate-500">
-              En iyi aday (düz) · Popülasyon ortalaması (kesikli)
+              Best candidate (solid) · Population mean (dashed)
             </p>
           </div>
           <div className="font-mono text-xs tabular-nums text-slate-600">
             {hoveredGen ? (
               <span>
-                Nesil {hoveredGen.generation}: {hoveredGen.bestFitness.toFixed(1)} / Ort. {hoveredGen.meanFitness.toFixed(1)}
+                Generation {hoveredGen.generation}: {hoveredGen.bestFitness.toFixed(1)} / Mean {hoveredGen.meanFitness.toFixed(1)}
               </span>
             ) : (
               <span>
-                Nesil {history[history.length - 1]?.generation ?? 1} · En İyi{' '}
+                Generation {history[history.length - 1]?.generation ?? 1} · Best{' '}
                 {(history[history.length - 1]?.bestFitness ?? 0).toFixed(1)}
               </span>
             )}
@@ -146,7 +146,7 @@ export const EvolutionCharts: React.FC<EvolutionChartsProps> = ({
           viewBox={`0 0 ${cW} ${cH}`}
           className="w-full h-44 select-none"
           role="img"
-          aria-label="Genetik algoritma yakınsama grafiği"
+          aria-label="Genetic algorithm convergence chart"
           onMouseLeave={() => setHoveredGen(null)}
         >
           {[0, 25, 50, 75, 100].map((tick) => {
@@ -215,7 +215,7 @@ export const EvolutionCharts: React.FC<EvolutionChartsProps> = ({
             textAnchor="middle"
             className="fill-slate-500 text-[10px] font-mono"
           >
-            Nesil (1 – {history.length})
+            Generation (1 – {history.length})
           </text>
         </svg>
       </div>
@@ -224,13 +224,13 @@ export const EvolutionCharts: React.FC<EvolutionChartsProps> = ({
       <div className="bg-white border border-slate-200 p-4">
         <div className="flex items-baseline justify-between gap-2 mb-2">
           <div>
-            <h3 className="text-sm font-semibold text-slate-900">Pareto Cephesi: Akı vs. Giderim</h3>
+            <h3 className="text-sm font-semibold text-slate-900">Pareto Front: Flux vs. Rejection</h3>
             <p className="text-xs text-slate-500">
-              İncelemek için herhangi bir membran adayına tıklayın
+              Click any membrane candidate to inspect it
             </p>
           </div>
           <div className="font-mono text-xs tabular-nums text-slate-600">
-            Pareto-1: {front1.length} aday
+            Pareto-1: {front1.length} candidates
           </div>
         </div>
 
@@ -238,7 +238,7 @@ export const EvolutionCharts: React.FC<EvolutionChartsProps> = ({
           viewBox={`0 0 ${pW} ${pH}`}
           className="w-full h-44 select-none"
           role="img"
-          aria-label="Pareto cephesi akı ve giderim dağılım grafiği"
+          aria-label="Pareto front flux vs rejection scatter chart"
         >
           {[60, 70, 80, 90, 100].map((tick) => {
             const y = yForRej(tick);
@@ -310,7 +310,7 @@ export const EvolutionCharts: React.FC<EvolutionChartsProps> = ({
                 className="cursor-pointer"
                 role="button"
                 tabIndex={0}
-                aria-label={`Aday ${cand.genome.id}, Akı ${cand.lowFi.flux24hLmh.toFixed(1)} LMH, Giderim %${cand.lowFi.rejectionPct.toFixed(1)}`}
+                aria-label={`Candidate ${cand.genome.id}, Flux ${cand.lowFi.flux24hLmh.toFixed(1)} LMH, Rejection ${cand.lowFi.rejectionPct.toFixed(1)}%`}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
@@ -346,7 +346,7 @@ export const EvolutionCharts: React.FC<EvolutionChartsProps> = ({
             textAnchor="middle"
             className="fill-slate-500 text-[10px] font-mono"
           >
-            24s İşletme Akısı (LMH)
+            24 h Operating Flux (LMH)
           </text>
         </svg>
       </div>

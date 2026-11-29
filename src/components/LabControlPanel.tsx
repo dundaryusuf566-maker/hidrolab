@@ -154,7 +154,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
       {/* Compact Persistent Workspace & Project JSON Bar */}
       <div className="px-4 py-2.5 bg-slate-50/80 space-y-1.5">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] font-semibold text-slate-700">Proje Oturumu</span>
+          <span className="text-[11px] font-semibold text-slate-700">Project Session</span>
           <div className="flex items-center gap-1.5">
             <button
               type="button"
@@ -163,7 +163,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
               className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-100 rounded whitespace-nowrap transition-colors"
             >
               <Download className="w-3 h-3" />
-              Kaydet (.json)
+              Save (.json)
             </button>
             <button
               type="button"
@@ -172,7 +172,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
               className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-100 rounded whitespace-nowrap transition-colors"
             >
               <Upload className="w-3 h-3" />
-              Yükle
+              Load
             </button>
             <input
               ref={fileInputRef}
@@ -196,7 +196,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
       {/* Section 1: Wastewater Feed Scenario */}
       <div className="p-4 space-y-3">
         <div className="flex items-baseline justify-between">
-          <h2 className="text-xs font-semibold text-slate-900">01. Atık Su Besleme Profili</h2>
+          <h2 className="text-xs font-semibold text-slate-900">01. Wastewater Feed Profile</h2>
           <span className="font-mono text-[11px] tabular-nums text-slate-500">
             TMP {feed.operatingTmpBar.toFixed(1)} bar
           </span>
@@ -204,7 +204,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
 
         <div className="space-y-2">
           <label htmlFor="feed-select" className="sr-only">
-            Atık Su Senaryosu
+            Wastewater scenario
           </label>
           <select
             id="feed-select"
@@ -230,7 +230,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
             }`}
           >
             <FlaskConical className="w-3.5 h-3.5" />
-            {customEditorOpen ? 'Özel Lab Formunu Gizle' : 'Özel Lab Verisi Gir (TSS / KOİ / TMP)'}
+            {customEditorOpen ? 'Hide Custom Lab Form' : 'Enter Custom Lab Data (TSS / COD / TMP)'}
           </button>
         </div>
 
@@ -241,7 +241,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
             className="p-2.5 bg-slate-50 border border-slate-200 space-y-2 text-[11px]"
           >
             <div className="flex items-baseline justify-between">
-              <span className="font-semibold text-slate-800">Laboratuvar Numune Girişi</span>
+              <span className="font-semibold text-slate-800">Lab Sample Input</span>
               <span className="font-mono text-[10px] text-sky-700">
                 μ≈{estimateWaterViscosityMPaS(draftFeed.temperatureC).toFixed(2)} mPa·s
               </span>
@@ -249,7 +249,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
 
             <div>
               <label htmlFor="custom-feed-name" className="block text-[10px] text-slate-600 mb-0.5">
-                Tesis / Numune Adı
+                Plant / Sample Name
               </label>
               <input
                 id="custom-feed-name"
@@ -263,7 +263,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
             <div className="grid grid-cols-2 gap-2">
               <div>
                 <label htmlFor="custom-tss" className="block text-[10px] text-slate-600 mb-0.5">
-                  AKM / TSS (mg/L)
+                  TSS (mg/L)
                 </label>
                 <input
                   id="custom-tss"
@@ -278,7 +278,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
               </div>
               <div>
                 <label htmlFor="custom-cod" className="block text-[10px] text-slate-600 mb-0.5">
-                  KOİ / COD (mg/L)
+                  COD (mg/L)
                 </label>
                 <input
                   id="custom-cod"
@@ -293,7 +293,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
               </div>
               <div>
                 <label htmlFor="custom-metals" className="block text-[10px] text-slate-600 mb-0.5">
-                  Ağır Metal (mg/L)
+                  Heavy Metals (mg/L)
                 </label>
                 <input
                   id="custom-metals"
@@ -310,7 +310,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
               </div>
               <div>
                 <label htmlFor="custom-tds" className="block text-[10px] text-slate-600 mb-0.5">
-                  Toplam Tuz TDS (mg/L)
+                  Total Dissolved Solids TDS (mg/L)
                 </label>
                 <input
                   id="custom-tds"
@@ -325,7 +325,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
               </div>
               <div>
                 <label htmlFor="custom-particle" className="block text-[10px] text-slate-600 mb-0.5">
-                  Ort. Partikül (nm)
+                  Mean Particle (nm)
                 </label>
                 <input
                   id="custom-particle"
@@ -342,7 +342,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
               </div>
               <div>
                 <label htmlFor="custom-temp" className="block text-[10px] text-slate-600 mb-0.5">
-                  Sıcaklık (°C)
+                  Temperature (°C)
                 </label>
                 <input
                   id="custom-temp"
@@ -359,7 +359,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
               </div>
               <div>
                 <label htmlFor="custom-tmp" className="block text-[10px] text-slate-600 mb-0.5">
-                  İşletme TMP (bar)
+                  Operating TMP (bar)
                 </label>
                 <input
                   id="custom-tmp"
@@ -376,7 +376,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
               </div>
               <div>
                 <label htmlFor="custom-target" className="block text-[10px] text-slate-600 mb-0.5">
-                  Hedef Giderim (%)
+                  Target Rejection (%)
                 </label>
                 <input
                   id="custom-target"
@@ -395,7 +395,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
 
             <div>
               <div className="flex justify-between text-[10px] text-slate-600 mb-0.5">
-                <label htmlFor="custom-fouling">Tıkanma Eğilimi (Adsorpsiyon)</label>
+                <label htmlFor="custom-fouling">Fouling Tendency (Adsorption)</label>
                 <span className="font-mono text-slate-800">{draftFeed.foulingAffinity.toFixed(2)}</span>
               </div>
               <input
@@ -417,7 +417,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
               data-testid="apply-custom-feed-btn"
               className="w-full py-1.5 text-xs font-medium text-white bg-sky-700 hover:bg-sky-800 rounded transition-colors"
             >
-              Özel Profili Uygula ve Evrimi Başlat
+              Apply Custom Profile & Restart Evolution
             </button>
           </form>
         )}
@@ -426,25 +426,25 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
 
         <div className="grid grid-cols-2 gap-2 pt-1 text-[11px] font-mono tabular-nums">
           <div className="bg-slate-50 border border-slate-200 px-2 py-1.5">
-            <div className="text-slate-400 font-sans text-[10px]">Ort. Partikül · Sıcaklık</div>
+            <div className="text-slate-400 font-sans text-[10px]">Mean Particle · Temperature</div>
             <div className="text-slate-800 font-medium">
               {feed.particleMeanNm} nm · {feed.temperatureC} °C
             </div>
           </div>
           <div className="bg-slate-50 border border-slate-200 px-2 py-1.5">
-            <div className="text-slate-400 font-sans text-[10px]">TSS / KOİ (mg/L)</div>
+            <div className="text-slate-400 font-sans text-[10px]">TSS / COD (mg/L)</div>
             <div className="text-slate-800 font-medium" data-testid="feed-tss-cod">
               {feed.tssMgL} / {feed.codMgL}
             </div>
           </div>
           <div className="bg-slate-50 border border-slate-200 px-2 py-1.5">
-            <div className="text-slate-400 font-sans text-[10px]">Çözünmüş Ağır Metal</div>
+            <div className="text-slate-400 font-sans text-[10px]">Dissolved Heavy Metals</div>
             <div className="text-slate-800 font-medium">
               {feed.dissolvedHeavyMetalsMgL.toFixed(1)} mg/L
             </div>
           </div>
           <div className="bg-slate-50 border border-slate-200 px-2 py-1.5">
-            <div className="text-slate-400 font-sans text-[10px]">Toplam Tuz (TDS)</div>
+            <div className="text-slate-400 font-sans text-[10px]">Total Dissolved Solids (TDS)</div>
             <div className="text-slate-800 font-medium">{feed.tdsMgL} mg/L</div>
           </div>
         </div>
@@ -453,18 +453,18 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
       {/* Section 2: Genetic Algorithm Objectives & Controls */}
       <div className="p-4 space-y-3">
         <div className="flex items-baseline justify-between">
-          <h2 className="text-xs font-semibold text-slate-900">02. Genetik Algoritma Ajanı</h2>
+          <h2 className="text-xs font-semibold text-slate-900">02. Genetic Algorithm Agent</h2>
           <span className="font-mono text-[11px] tabular-nums text-sky-700 font-medium">
-            Nesil #{generation}
+            Generation #{generation}
           </span>
         </div>
 
         <div className="space-y-2.5">
           {[
-            { key: 'flux' as const, label: 'Permeat Akısı (LMH)' },
-            { key: 'rejection' as const, label: 'Kirletici Giderimi (%)' },
-            { key: 'antiFouling' as const, label: 'Tıkanma Direnci (24s)' },
-            { key: 'efficiency' as const, label: 'Enerji & CAPEX Verimi' },
+            { key: 'flux' as const, label: 'Permeate Flux (LMH)' },
+            { key: 'rejection' as const, label: 'Contaminant Rejection (%)' },
+            { key: 'antiFouling' as const, label: 'Fouling Resistance (24 h)' },
+            { key: 'efficiency' as const, label: 'Energy & CAPEX Efficiency' },
           ].map((item) => (
             <div key={item.key} className="space-y-1">
               <div className="flex items-center justify-between text-[11px]">
@@ -494,7 +494,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
         <div className="grid grid-cols-2 gap-2.5 pt-1">
           <div>
             <label htmlFor="pop-size-select" className="block text-[11px] text-slate-600 mb-1">
-              Popülasyon
+              Population
             </label>
             <select
               id="pop-size-select"
@@ -502,15 +502,15 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
               onChange={(e) => onPopulationSizeChange(Number(e.target.value))}
               className="w-full px-2 py-1.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded"
             >
-              <option value={20}>20 birey</option>
-              <option value={32}>32 birey</option>
-              <option value={48}>48 birey</option>
+              <option value={20}>20 individuals</option>
+              <option value={32}>32 individuals</option>
+              <option value={48}>48 individuals</option>
             </select>
           </div>
 
           <div>
             <label htmlFor="mutation-select" className="block text-[11px] text-slate-600 mb-1">
-              Mutasyon Oranı
+              Mutation Rate
             </label>
             <select
               id="mutation-select"
@@ -518,16 +518,16 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
               onChange={(e) => onMutationRateChange(Number(e.target.value))}
               className="w-full px-2 py-1.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded"
             >
-              <option value={0.15}>%15 (Hassas)</option>
-              <option value={0.25}>%25 (Dengeli)</option>
-              <option value={0.4}>%40 (Keşifçi)</option>
+              <option value={0.15}>15% (Fine)</option>
+              <option value={0.25}>25% (Balanced)</option>
+              <option value={0.4}>40% (Exploratory)</option>
             </select>
           </div>
         </div>
 
         <div>
           <label htmlFor="auto-cfd-select" className="block text-[11px] text-slate-600 mb-1">
-            Otomatik High-Fi CFD Doğrulama
+            Automatic High-Fi CFD Validation
           </label>
           <select
             id="auto-cfd-select"
@@ -535,9 +535,9 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
             onChange={(e) => onAutoCfdEveryChange(Number(e.target.value))}
             className="w-full px-2 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded"
           >
-            <option value={0}>Yalnızca Manuel Tetikleme</option>
-            <option value={3}>Her 3 Nesilde Şampiyonu Doğrula</option>
-            <option value={5}>Her 5 Nesilde Şampiyonu Doğrula</option>
+            <option value={0}>Manual Trigger Only</option>
+            <option value={3}>Validate Champion Every 3 Generations</option>
+            <option value={5}>Validate Champion Every 5 Generations</option>
           </select>
         </div>
 
@@ -549,16 +549,16 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
             className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 disabled:opacity-50 rounded whitespace-nowrap transition-colors"
           >
             <SkipForward className="w-3.5 h-3.5" />
-            +1 Nesil İlerle
+            +1 Generation
           </button>
           <button
             type="button"
             onClick={onResetLab}
             className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded whitespace-nowrap transition-colors"
-            aria-label="Laboratuvarı sıfırla"
+            aria-label="Reset lab"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            Sıfırla
+            Reset
           </button>
         </div>
       </div>
@@ -571,23 +571,23 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
           aria-expanded={materialPanelOpen}
           className="w-full flex items-baseline justify-between text-left"
         >
-          <h2 className="text-xs font-semibold text-slate-900">Malzeme Kataloğu & Maliyet</h2>
+          <h2 className="text-xs font-semibold text-slate-900">Material Catalogue & Cost</h2>
           <span className="font-mono text-[11px] tabular-nums text-slate-600">
-            {allowedMaterials.length}/{ALL_MATERIALS.length} aktif
-            {customCostCount > 0 ? ` · ${customCostCount} özel fiyat` : ''} {materialPanelOpen ? '▴' : '▾'}
+            {allowedMaterials.length}/{ALL_MATERIALS.length} active
+            {customCostCount > 0 ? ` · ${customCostCount} custom prices` : ''} {materialPanelOpen ? '▴' : '▾'}
           </span>
         </button>
 
         {materialPanelOpen && (
           <div className="space-y-3">
             <p className="text-[11px] leading-snug text-slate-500">
-              İşaretli malzemeler evrim ajanı tarafından taranır (değişiklik laboratuvarı yeniden başlatır).
-              Fiyatlar $/m² modül maliyetidir; boş bırakılan alan katalog varsayılanını kullanır. Varsayılanlar
-              gösterge niteliğindedir.
+              Checked materials are explored by the evolution agent (changing the set restarts the lab).
+              Prices are module cost in $/m²; an empty field uses the catalogue default. Defaults
+              are indicative.
             </p>
             {[
-              { title: 'Polimer', items: POLYMER_MATERIALS },
-              { title: 'Seramik', items: CERAMIC_MATERIALS },
+              { title: 'Polymer', items: POLYMER_MATERIALS },
+              { title: 'Ceramic', items: CERAMIC_MATERIALS },
             ].map((group) => (
               <div key={group.title} className="space-y-1">
                 <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
@@ -612,7 +612,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
                       <label
                         htmlFor={`mat-allow-${mat}`}
                         className={`flex-1 min-w-0 truncate ${isAllowed ? 'text-slate-800' : 'text-slate-400'}`}
-                        title={`${spec.label} · ${spec.cipResistance} · maks. ${spec.maxTmpBar} bar / ${spec.maxOperatingTempC} °C`}
+                        title={`${spec.label} · ${spec.cipResistance} · max. ${spec.maxTmpBar} bar / ${spec.maxOperatingTempC} °C`}
                       >
                         {spec.shortLabel}
                       </label>
@@ -624,7 +624,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
                           min={MATERIAL_COST_BOUNDS.min}
                           max={MATERIAL_COST_BOUNDS.max}
                           step={1}
-                          aria-label={`${spec.shortLabel} maliyeti ($/m²)`}
+                          aria-label={`${spec.shortLabel} cost ($/m²)`}
                           placeholder={String(spec.costPerM2Usd)}
                           value={shown}
                           onChange={(e) => setCostDrafts((d) => ({ ...d, [mat]: e.target.value }))}
@@ -650,7 +650,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
                 disabled={allowedMaterials.length === ALL_MATERIALS.length}
                 className="flex-1 px-2 py-1 text-[11px] font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 disabled:opacity-50 rounded"
               >
-                Tümünü Seç
+                Select All
               </button>
               <button
                 type="button"
@@ -661,7 +661,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
                 disabled={customCostCount === 0}
                 className="flex-1 px-2 py-1 text-[11px] font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 disabled:opacity-50 rounded"
               >
-                Fiyatları Sıfırla
+                Reset Prices
               </button>
             </div>
           </div>
@@ -671,13 +671,13 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
       {/* Section 3: Active Membrane Genome Inspector / Manual Tuning */}
       <div className="p-4 space-y-3">
         <div className="flex items-baseline justify-between">
-          <h2 className="text-xs font-semibold text-slate-900">03. Aktif Membran Genomu</h2>
+          <h2 className="text-xs font-semibold text-slate-900">03. Active Membrane Genome</h2>
           <span className="font-mono text-[11px] text-slate-600">{activeGenome.id}</span>
         </div>
 
         <div>
           <label htmlFor="material-select" className="block text-[11px] text-slate-600 mb-1">
-            Membran Matris Malzemesi
+            Membrane Matrix Material
           </label>
           <select
             id="material-select"
@@ -688,8 +688,8 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
             className="w-full px-2 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded"
           >
             {[
-              { title: 'Polimer', items: POLYMER_MATERIALS },
-              { title: 'Seramik', items: CERAMIC_MATERIALS },
+              { title: 'Polymer', items: POLYMER_MATERIALS },
+              { title: 'Ceramic', items: CERAMIC_MATERIALS },
             ].map((group) => (
               <optgroup key={group.title} label={group.title}>
                 {group.items.map((mat) => (
@@ -706,7 +706,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
           <div>
             <div className="flex justify-between text-[11px]">
               <label htmlFor="gene-pore" className="text-slate-600">
-                Gözenek Çapı (d_p)
+                Pore Diameter (d_p)
               </label>
               <span className="font-mono tabular-nums text-slate-900">
                 {activeGenome.poreDiameterNm.toFixed(1)} nm
@@ -727,7 +727,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
           <div>
             <div className="flex justify-between text-[11px]">
               <label htmlFor="gene-porosity" className="text-slate-600">
-                Gözeneklilik (ε)
+                Porosity (ε)
               </label>
               <span className="font-mono tabular-nums text-slate-900">
                 {(activeGenome.porosity * 100).toFixed(1)} %
@@ -748,7 +748,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
           <div>
             <div className="flex justify-between text-[11px]">
               <label htmlFor="gene-thickness" className="text-slate-600">
-                Aktif Kalınlık (δ)
+                Active Thickness (δ)
               </label>
               <span className="font-mono tabular-nums text-slate-900">
                 {activeGenome.thicknessUm.toFixed(0)} µm
@@ -769,7 +769,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
           <div>
             <div className="flex justify-between text-[11px]">
               <label htmlFor="gene-tortuosity" className="text-slate-600">
-                Kıvrımlılık / Tortuozite (τ)
+                Tortuosity (τ)
               </label>
               <span className="font-mono tabular-nums text-slate-900">
                 {activeGenome.tortuosity.toFixed(2)}
@@ -790,7 +790,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
           <div>
             <div className="flex justify-between text-[11px]">
               <label htmlFor="gene-taper" className="text-slate-600">
-                Konik Asimetri Oranı
+                Taper Asymmetry Ratio
               </label>
               <span className="font-mono tabular-nums text-slate-900">
                 {activeGenome.taperRatio.toFixed(2)}×
@@ -811,7 +811,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
           <div>
             <div className="flex justify-between text-[11px]">
               <label htmlFor="gene-skin" className="text-slate-600">
-                Aktif Deri Kalınlığı (δ_deri)
+                Active Skin Thickness (δ_skin)
               </label>
               <span className="font-mono tabular-nums text-slate-900">
                 {activeGenome.skinThicknessUm.toFixed(2)} µm
@@ -832,7 +832,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
           <div>
             <div className="flex justify-between text-[11px]">
               <label htmlFor="gene-sigma" className="text-slate-600">
-                Gözenek Dağılımı (σ_p · ASTM)
+                Pore Size Spread (σ_p · ASTM)
               </label>
               <span className="font-mono tabular-nums text-slate-900">
                 {activeGenome.poreSizeSigma.toFixed(2)}
@@ -853,7 +853,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
           <div>
             <div className="flex justify-between text-[11px]">
               <label htmlFor="gene-angle" className="text-slate-600">
-                Su Temas Açısı (Hidrofiliklik)
+                Water Contact Angle (Hydrophilicity)
               </label>
               <span className="font-mono tabular-nums text-slate-900">
                 {activeGenome.surfaceHydrophilicityDeg.toFixed(0)}°
@@ -876,7 +876,7 @@ export const LabControlPanel: React.FC<LabControlPanelProps> = ({
           <div>
             <div className="flex justify-between text-[11px]">
               <label htmlFor="gene-zeta" className="text-slate-600">
-                Yüzey Zeta Potansiyeli (ζ)
+                Surface Zeta Potential (ζ)
               </label>
               <span className="font-mono tabular-nums text-slate-900">
                 {activeGenome.zetaPotentialMv.toFixed(0)} mV

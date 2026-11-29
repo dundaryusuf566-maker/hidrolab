@@ -195,16 +195,16 @@ function computePlantSnapshot(
 
   const activeAlarms: string[] = [];
   if (avgTmpBar >= mat.maxTmpBar * 0.85) {
-    activeAlarms.push(`Yüksek TMP Uyarısı (${avgTmpBar.toFixed(2)} bar / Limit ${mat.maxTmpBar.toFixed(1)} bar)`);
+    activeAlarms.push(`High TMP Warning (${avgTmpBar.toFixed(2)} bar / Limit ${mat.maxTmpBar.toFixed(1)} bar)`);
   }
   if (avgPermeabilityPct < 55) {
-    activeAlarms.push(`Membran Geçirgenliği Düşük (%${avgPermeabilityPct.toFixed(0)}) — CIP Önerilir`);
+    activeAlarms.push(`Low Membrane Permeability (${avgPermeabilityPct.toFixed(0)}%) — CIP Recommended`);
   }
   if (!dischargeCompliant) {
     if (finalMetalMgL > 2.0) {
-      activeAlarms.push(`Ağır Metal Deşarj Limiti Aşıldı (${finalMetalMgL.toFixed(2)} > 2.0 mg/L) — Koagülant veya NF/RO Artırın`);
+      activeAlarms.push(`Heavy Metal Discharge Limit Exceeded (${finalMetalMgL.toFixed(2)} > 2.0 mg/L) — Increase Coagulant or NF/RO`);
     } else if (finalCodMgL > 160) {
-      activeAlarms.push(`KOİ Deşarj Limiti Aşıldı (${finalCodMgL.toFixed(0)} > 160 mg/L) — NF/RO Parlatma Önerilir`);
+      activeAlarms.push(`COD Discharge Limit Exceeded (${finalCodMgL.toFixed(0)} > 160 mg/L) — NF/RO Polishing Recommended`);
     }
   }
 
@@ -1185,9 +1185,9 @@ export function computePoreFatigueAnalysis(
 
   // Compare 3 standard industrial wastewater pollution load regimes (1.0x Typical, 1.5x Peak, 2.2x Heavy Shock)
   const loadTiers = [
-    { shockFactor: 1.0, label: '1.0× Tipik Yük' },
-    { shockFactor: 1.5, label: '1.5× Pik Yük' },
-    { shockFactor: 2.2, label: '2.2× Ağır Şok' },
+    { shockFactor: 1.0, label: '1.0× Typical Load' },
+    { shockFactor: 1.5, label: '1.5× Peak Load' },
+    { shockFactor: 2.2, label: '2.2× Heavy Shock' },
   ];
   const loadScenarios: PoreFatigueLoadScenario[] = loadTiers.map((tier) => {
     const evalTier =
@@ -1243,12 +1243,12 @@ export function computePoreFatigueAnalysis(
   if (active.dominantMechanism === 'irreversible_fouling') {
     engineeringInsight =
       config.coagulantDoseMgL < 45
-        ? `Baskın yıpranma kalıcı iç gözenek tıkanmasıdır (%${active.foulingSharePct.toFixed(0)}). Ön koagülasyon dozajını 50–65 mg/L bandına çıkarmak veya yüzey-eleme (koniklik < 1.0) geometrisini korumak membran ömrünü belirgin uzatır.`
-        : `Baskın yıpranma kalıcı gözenek tıkanmasıdır (%${active.foulingSharePct.toFixed(0)}). Düşük temas açılı hidrofilik yüzey ve dar gözenek dağılımı (σ ≤ 0.16) bu atık su yükünde ömrü optimize eder.`;
+        ? `The dominant wear mechanism is irreversible internal pore clogging (${active.foulingSharePct.toFixed(0)}%). Raising the pre-coagulation dose to 50–65 mg/L or keeping a surface-sieving geometry (taper < 1.0) clearly extends membrane life.`
+        : `The dominant wear mechanism is irreversible pore clogging (${active.foulingSharePct.toFixed(0)}%). A hydrophilic, low-contact-angle surface and a narrow pore distribution (σ ≤ 0.16) optimize life at this wastewater load.`;
   } else if (active.dominantMechanism === 'chemical_cip') {
-    engineeringInsight = `Baskın yıpranma kimyasal CIP oksidasyonudur (%${active.chemicalSharePct.toFixed(0)}; yılda ${active.chlorineExposurePpmHrYr.toLocaleString('tr-TR')} ppm·s NaOCl). Klor direnci yüksek PVDF, PTFE veya Seramik Al₂O₃ gövdeye geçiş ömrü katlayabilir.`;
+    engineeringInsight = `The dominant wear mechanism is chemical CIP oxidation (${active.chemicalSharePct.toFixed(0)}%; ${active.chlorineExposurePpmHrYr.toLocaleString('en-US')} ppm·h NaOCl per year). Switching to a chlorine-resistant PVDF, PTFE or ceramic body can multiply membrane life.`;
   } else {
-    engineeringInsight = `Baskın yıpranma hidrolik basınç ve geri yıkama çevrim yorgunluğudur (%${active.mechanicalSharePct.toFixed(0)}; ~${cumulativeBackwashCyclesToEol.toLocaleString('tr-TR')} çevrim). Geri yıkama periyodunu uzatmak veya gözenekliliği mekanik güvenlik sınırında tutmak yorgunluğu azaltır.`;
+    engineeringInsight = `The dominant wear mechanism is hydraulic pressure and backwash cycling fatigue (${active.mechanicalSharePct.toFixed(0)}%; ~${cumulativeBackwashCyclesToEol.toLocaleString('en-US')} cycles). A longer backwash interval or keeping porosity within the mechanical safety limit reduces fatigue.`;
   }
 
   return {

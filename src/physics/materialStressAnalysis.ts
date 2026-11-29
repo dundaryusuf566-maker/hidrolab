@@ -113,11 +113,11 @@ export function analyzeMaterialManufacturabilityAndStress(
   let brittlenessPenalty = 0;
 
   if (materialClass === 'polymer') {
-    classLabel = 'Polimer';
+    classLabel = 'Polymer';
     const polyMat: PolymerMaterial =
       MATERIAL_SPECS[genome.material].family === 'polymer' ? genome.material : DEFAULT_POLYMER_HOST;
     const polySpec = MATERIAL_SPECS[polyMat];
-    formulationTitle = `${polySpec.shortLabel} Asimetrik Faz-İnversiyon (NIPS/TIPS)`;
+    formulationTitle = `${polySpec.shortLabel} Asymmetric Phase Inversion (NIPS/TIPS)`;
     fabricationRoute = polySpec.fabricationRoute;
 
     const bulkModulusMPa = polySpec.elasticModulusMPa;
@@ -132,11 +132,11 @@ export function analyzeMaterialManufacturabilityAndStress(
     chemicalWindow = polySpec.cipResistance;
     relativeUnitCostIndex = Number((getMaterialCostUsdM2(polyMat) / 48).toFixed(2));
   } else if (materialClass === 'ceramic') {
-    classLabel = 'Seramik';
+    classLabel = 'Ceramic';
     const cerMat: PolymerMaterial =
       MATERIAL_SPECS[genome.material].family === 'ceramic' ? genome.material : DEFAULT_CERAMIC;
     const cerSpec = MATERIAL_SPECS[cerMat];
-    formulationTitle = `Monolitik ${cerSpec.shortLabel} Sinterlenmiş Seramik`;
+    formulationTitle = `Monolithic Sintered ${cerSpec.shortLabel} Ceramic`;
     fabricationRoute = cerSpec.fabricationRoute;
 
     const bulkModulusMPa = cerSpec.elasticModulusMPa; // dense ceramic Young's modulus
@@ -152,13 +152,13 @@ export function analyzeMaterialManufacturabilityAndStress(
     // Thin brittle ceramic skins suffer heightened micro-cracking risk during sintering/backwash shock
     brittlenessPenalty = (deltaUm < 65 ? (65 - deltaUm) * 0.45 : 0) + (sigmaP > 0.2 ? (sigmaP - 0.2) * 90 : 0);
   } else {
-    classLabel = 'Kompozit';
+    classLabel = 'Composite';
     const hostMat: PolymerMaterial =
       MATERIAL_SPECS[genome.material].family === 'polymer' ? genome.material : DEFAULT_POLYMER_HOST;
     const hostSpec = MATERIAL_SPECS[hostMat];
-    formulationTitle = `${hostSpec.shortLabel} + %18 Nano-Al₂O₃ / PET Destekli TFC Kompozit`;
+    formulationTitle = `${hostSpec.shortLabel} + 18% Nano-Al₂O₃ / PET-Backed TFC Composite`;
     fabricationRoute =
-      'Nano-Dolgulu Karma Matris Döküm + Dokusuz PET/PP Taşıyıcı Laminasyon + Arayüzey Kür';
+      'Nano-Filled Mixed-Matrix Casting + Non-Woven PET/PP Support Lamination + Interfacial Cure';
 
     // Halpin-Tsai composite micromechanics: polymer matrix reinforced with 18 vol% nano-alumina + non-woven backing
     const matrixE = hostSpec.elasticModulusMPa;
@@ -178,7 +178,7 @@ export function analyzeMaterialManufacturabilityAndStress(
       thermalRetention;
     fractureToughnessMPaSqrtM = 4.4 * Math.pow(1 - eps * 0.45, 0.8);
     maxProcessTempC = 105;
-    chemicalWindow = 'pH 1–13 · 3000 ppm NaOCl + Yüksek Hidrolik Darbe Dayanımı';
+    chemicalWindow = 'pH 1–13 · 3000 ppm NaOCl + High Hydraulic Shock Resistance';
     relativeUnitCostIndex = 1.85;
   }
 
@@ -225,19 +225,19 @@ export function analyzeMaterialManufacturabilityAndStress(
 
   const stressEnvelope: StressEnvelopePoint[] = [
     {
-      loadLabel: 'Normal İşletme (TMP)',
+      loadLabel: 'Normal Operation (TMP)',
       pressureBar: Number(tmpBar.toFixed(1)),
       vonMisesMPa: operatingVonMisesMPa,
       utilizationPct: Number(clamp((operatingVonMisesMPa / effectiveStrengthMPa) * 100, 1, 160).toFixed(1)),
     },
     {
-      loadLabel: 'Ters Yıkama (1.65× BW)',
+      loadLabel: 'Backwash (1.65× BW)',
       pressureBar: backwashPressureBar,
       vonMisesMPa: backwashVonMisesMPa,
       utilizationPct: Number(clamp((backwashVonMisesMPa / effectiveStrengthMPa) * 100, 1, 160).toFixed(1)),
     },
     {
-      loadLabel: 'Su Darbesi Pik (2.25×)',
+      loadLabel: 'Water Hammer Peak (2.25×)',
       pressureBar: surgePressureBar,
       vonMisesMPa: surgeVonMisesMPa,
       utilizationPct: Number(clamp((surgeVonMisesMPa / effectiveStrengthMPa) * 100, 1, 160).toFixed(1)),
@@ -259,35 +259,35 @@ export function analyzeMaterialManufacturabilityAndStress(
     gates.push(
       {
         id: 'poly_sf',
-        label: 'Mekanik Akma Emniyeti (SF)',
+        label: 'Mechanical Yield Safety (SF)',
         measured: `${structuralSafetyFactor.toFixed(2)}×`,
         target: '≥ 2.2×',
         status: sfPass,
       },
       {
         id: 'poly_compact',
-        label: 'Gözenek Sıkışma (Compaction)',
-        measured: `%${compactionStrainPct.toFixed(2)}`,
-        target: '≤ %0.35',
+        label: 'Pore Compaction',
+        measured: `${compactionStrainPct.toFixed(2)}%`,
+        target: '≤ 0.35%',
         status: compactionPass,
       },
       {
         id: 'poly_poro',
-        label: 'NIPS Faz-İnversiyon Gözeneklilik',
-        measured: `%${(eps * 100).toFixed(0)}`,
-        target: '≤ %62',
+        label: 'NIPS Phase-Inversion Porosity',
+        measured: `${(eps * 100).toFixed(0)}%`,
+        target: '≤ 62%',
         status: poroPass,
       },
       {
         id: 'poly_skin',
-        label: 'Aktif Deri Döküm Sürekliliği',
+        label: 'Active Skin Casting Continuity',
         measured: `${skinUm.toFixed(2)} µm`,
         target: '≥ 0.5 µm',
         status: skinPass,
       },
       {
         id: 'poly_temp',
-        label: 'Termal Sürünme (Creep) Penceresi',
+        label: 'Thermal Creep Window',
         measured: `${tempC.toFixed(0)} °C`,
         target: `≤ ${maxProcessTempC - 15} °C`,
         status: tempPass,
@@ -304,35 +304,35 @@ export function analyzeMaterialManufacturabilityAndStress(
     gates.push(
       {
         id: 'cer_wall',
-        label: 'Sinterleme Min. Destek Kalınlığı',
+        label: 'Sintering Min. Support Thickness',
         measured: `${deltaUm.toFixed(0)} µm`,
         target: '≥ 75 µm',
         status: wallPass,
       },
       {
         id: 'cer_weibull',
-        label: 'Weibull Çatlak & Gözenek Dağılımı',
+        label: 'Weibull Flaw & Pore Distribution',
         measured: `σ=${sigmaP.toFixed(2)}`,
         target: '≤ 0.16',
         status: weibullPass,
       },
       {
         id: 'cer_sinter',
-        label: '1550 °C Çekme / Koniklik Stabilitesi',
+        label: '1550 °C Shrinkage / Taper Stability',
         measured: `${taper.toFixed(2)}×`,
         target: '0.65–1.35×',
         status: taperSinterPass,
       },
       {
         id: 'cer_poro',
-        label: 'Rice-Duckworth Gözeneklilik Limiti',
-        measured: `%${(eps * 100).toFixed(0)}`,
-        target: '≤ %52',
+        label: 'Rice-Duckworth Porosity Limit',
+        measured: `${(eps * 100).toFixed(0)}%`,
+        target: '≤ 52%',
         status: poroPass,
       },
       {
         id: 'cer_sf',
-        label: 'Kırılganlık Emniyet Katsayısı',
+        label: 'Brittleness Safety Factor',
         measured: `${structuralSafetyFactor.toFixed(2)}×`,
         target: '≥ 3.0×',
         status: sfPass,
@@ -351,35 +351,35 @@ export function analyzeMaterialManufacturabilityAndStress(
     gates.push(
       {
         id: 'comp_sf',
-        label: 'Hibrit Akma & Patlama Emniyeti',
+        label: 'Hybrid Yield & Burst Safety',
         measured: `${structuralSafetyFactor.toFixed(2)}×`,
         target: '≥ 2.6×',
         status: sfPass,
       },
       {
         id: 'comp_delam',
-        label: 'Ters Yıkama Arayüzey Delaminasyon',
+        label: 'Backwash Interfacial Delamination',
         measured: `${(delamRatio * 100).toFixed(0)}%`,
-        target: '≤ %65',
+        target: '≤ 65%',
         status: delamPass,
       },
       {
         id: 'comp_disp',
-        label: 'Nano-Dolgu Dispersiyon Uyumu',
+        label: 'Nano-Filler Dispersion Fit',
         measured: `σ=${sigmaP.toFixed(2)}`,
         target: '≤ 0.22',
         status: dispersionPass,
       },
       {
         id: 'comp_compact',
-        label: 'Anti-Sıkışma Modül Stabilitesi',
-        measured: `%${compactionStrainPct.toFixed(3)}`,
-        target: '≤ %0.18',
+        label: 'Anti-Compaction Modulus Stability',
+        measured: `${compactionStrainPct.toFixed(3)}%`,
+        target: '≤ 0.18%',
         status: compactionPass,
       },
       {
         id: 'comp_lam',
-        label: 'TFC / Destek Laminasyon Kalınlığı',
+        label: 'TFC / Support Lamination Thickness',
         measured: `${deltaUm.toFixed(0)} / ${skinUm.toFixed(1)} µm`,
         target: '≥ 45 µm',
         status: skinPass,
@@ -405,10 +405,10 @@ export function analyzeMaterialManufacturabilityAndStress(
 
   const verdictLabel =
     verdict === 'production_ready'
-      ? 'Üretime Uygun'
+      ? 'Production Ready'
       : verdict === 'conditional'
-        ? 'Proses Revizyonu Önerilir'
-        : 'Yüksek Üretim / Stres Riski';
+        ? 'Process Revision Recommended'
+        : 'High Manufacturing / Stress Risk';
 
   const mechanicalRisk: MechanicalRiskLevel =
     structuralSafetyFactor >= (materialClass === 'ceramic' ? 3.0 : 2.2) &&
@@ -429,10 +429,10 @@ export function analyzeMaterialManufacturabilityAndStress(
 
   const engineeringSummary =
     materialClass === 'polymer'
-      ? `${formulationTitle}: ${(eps * 100).toFixed(0)}% gözeneklilikte ${effectiveStrengthMPa.toFixed(1)} MPa etkin akma ve ${burstPressureBar.toFixed(1)} bar patlama dayanımı sunar (24s akı ${lowFi.flux24hLmh.toFixed(1)} LMH). ${compactionStrainPct > 0.35 ? 'Yüksek TMP altında gözenek sıkışmasını önlemek için kalınlık artırımı veya kompozit destek önerilir.' : 'NIPS seri döküm ve 1:1 kartuş üretimi için dengeli maliyet/esneklik profili sağlar.'}`
+      ? `${formulationTitle}: at ${(eps * 100).toFixed(0)}% porosity it offers ${effectiveStrengthMPa.toFixed(1)} MPa effective yield and ${burstPressureBar.toFixed(1)} bar burst strength (24 h flux ${lowFi.flux24hLmh.toFixed(1)} LMH). ${compactionStrainPct > 0.35 ? 'A thicker membrane or composite support is recommended to prevent pore compaction under high TMP.' : 'It gives a balanced cost/flexibility profile for NIPS serial casting and 1:1 cartridge production.'}`
       : materialClass === 'ceramic'
-        ? `${formulationTitle}: ${Math.round(effectiveModulusMPa / 1000)} GPa elastisite modülü ile neredeyse sıfır sıkışma (%${compactionStrainPct.toFixed(3)}) ve ${burstPressureBar.toFixed(1)} bar patlama direnci üretir. ${deltaUm < 75 || sigmaP > 0.18 ? 'İnce duvar veya geniş σ_p dağılımı 1550 °C sinterleme sonrası mikro-çatlak riskini artırır.' : 'Yüksek sıcaklık, buhar sterilizasyonu ve agresif CIP çevrimleri için en kararlı yapıdır.'}`
-        : `${formulationTitle}: Nano-Al₂O₃ takviyesi ve dokusuz destek sayesinde polimere kıyasla yüksek modül (${Math.round(effectiveModulusMPa)} MPa) ve ${burstPressureBar.toFixed(1)} bar patlama direnci birleştirilir; ters yıkama yorulma ömrü ${backwashFatigueCyclesK.toFixed(0)}k çevrim düzeyindedir.`;
+        ? `${formulationTitle}: with a ${Math.round(effectiveModulusMPa / 1000)} GPa elastic modulus it shows almost zero compaction (${compactionStrainPct.toFixed(3)}%) and ${burstPressureBar.toFixed(1)} bar burst resistance. ${deltaUm < 75 || sigmaP > 0.18 ? 'A thin wall or a wide σ_p distribution raises the micro-crack risk after sintering.' : 'The most stable option for high temperature, steam sterilization and aggressive CIP cycles.'}`
+        : `${formulationTitle}: nano-Al₂O₃ reinforcement and a non-woven support combine a higher modulus than polymer (${Math.round(effectiveModulusMPa)} MPa) with ${burstPressureBar.toFixed(1)} bar burst resistance; backwash fatigue life is about ${backwashFatigueCyclesK.toFixed(0)}k cycles.`;
 
   return {
     materialClass,

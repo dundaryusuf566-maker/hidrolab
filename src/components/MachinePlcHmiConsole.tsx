@@ -56,7 +56,7 @@ export const MachinePlcHmiConsole: React.FC<MachinePlcHmiConsoleProps> = ({
     <section
       data-testid="plc-hmi-console"
       className="bg-white border border-slate-300"
-      aria-label="IP65 PLC ve HMI Operatör Kontrol Konsolu"
+      aria-label="IP65 PLC & HMI Operator Control Console"
     >
       {/* Top Operator Console Header */}
       <div className="px-4 py-2.5 bg-slate-900 text-slate-100 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800">
@@ -64,7 +64,7 @@ export const MachinePlcHmiConsole: React.FC<MachinePlcHmiConsoleProps> = ({
           <div className="flex items-center gap-2">
             <SlidersHorizontal className="w-4 h-4 text-sky-400 shrink-0" />
             <h2 className="text-xs font-semibold tracking-wide uppercase">
-              IP65 PLC / HMI Operatör Konsolu
+              IP65 PLC / HMI Operator Console
             </h2>
           </div>
           <span className="text-slate-600" aria-hidden="true">
@@ -83,7 +83,7 @@ export const MachinePlcHmiConsole: React.FC<MachinePlcHmiConsoleProps> = ({
             }`}
           >
             {!plcState.powerOn
-              ? '○ ENERJİ KESİK'
+              ? '○ POWER OFF'
               : hasCritical
                 ? `✖ ${telemetry.statusLabel}`
                 : hasWarning
@@ -91,7 +91,7 @@ export const MachinePlcHmiConsole: React.FC<MachinePlcHmiConsoleProps> = ({
                   : `● ${telemetry.statusLabel}`}
           </span>
           <span className="text-[11px] font-mono text-slate-400 hidden md:inline">
-            Kartuş: {genome.id} · 3D Pano ile çift yönlü senkron
+            Cartridge: {genome.id} · two-way sync with the 3D panel
           </span>
         </div>
 
@@ -107,7 +107,7 @@ export const MachinePlcHmiConsole: React.FC<MachinePlcHmiConsoleProps> = ({
             }`}
           >
             <OctagonAlert className="w-3.5 h-3.5" />
-            {plcState.eStopActive ? 'E-Stop Sıfırla (Serbest Bırak)' : 'Acil Durdurma (E-Stop)'}
+            {plcState.eStopActive ? 'Reset E-Stop (Release)' : 'Emergency Stop (E-Stop)'}
           </button>
 
           <button
@@ -121,17 +121,17 @@ export const MachinePlcHmiConsole: React.FC<MachinePlcHmiConsoleProps> = ({
             }`}
           >
             <Power className="w-3.5 h-3.5" />
-            Ana Şalter: {plcState.powerOn ? 'AÇIK' : 'KAPALI'}
+            Main Switch: {plcState.powerOn ? 'ON' : 'OFF'}
           </button>
 
           <button
             type="button"
             onClick={onClose}
-            aria-label="PLC Konsolunu Kapat"
+            aria-label="Close PLC Console"
             className="inline-flex items-center gap-1 px-2 py-1.5 text-xs text-slate-300 hover:text-white border border-slate-700 hover:border-slate-500 rounded whitespace-nowrap shrink-0 transition-colors"
           >
             <X className="w-3.5 h-3.5" />
-            Kapat
+            Close
           </button>
         </div>
       </div>
@@ -143,7 +143,7 @@ export const MachinePlcHmiConsole: React.FC<MachinePlcHmiConsoleProps> = ({
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900">
               <Gauge className="w-3.5 h-3.5 text-sky-700" />
-              VFD Pompa Sürücüsü &amp; Çevrim
+              VFD Pump Drive &amp; Cycle
             </span>
             <span className="text-[11px] font-mono text-slate-500">IE4 · 25–50 Hz</span>
           </div>
@@ -152,9 +152,9 @@ export const MachinePlcHmiConsole: React.FC<MachinePlcHmiConsoleProps> = ({
           <div className="grid grid-cols-3 gap-1 p-0.5 bg-slate-100 border border-slate-200 rounded">
             {(
               [
-                { id: 'filtration', label: 'Süzme' },
-                { id: 'backwash', label: 'Geri Yıkama' },
-                { id: 'cip', label: 'Kimyasal CIP' },
+                { id: 'filtration', label: 'Filtration' },
+                { id: 'backwash', label: 'Backwash' },
+                { id: 'cip', label: 'Chemical CIP' },
               ] as Array<{ id: MachineOperatingMode; label: string }>
             ).map((m) => (
               <button
@@ -177,7 +177,7 @@ export const MachinePlcHmiConsole: React.FC<MachinePlcHmiConsoleProps> = ({
           <div className="space-y-1.5">
             <div className="flex items-baseline justify-between">
               <label htmlFor="hmi-vfd-freq" className="text-xs font-medium text-slate-700">
-                VFD Frekans Hedefi
+                VFD Frequency Target
               </label>
               <span
                 data-testid="hmi-vfd-readout"
@@ -221,7 +221,7 @@ export const MachinePlcHmiConsole: React.FC<MachinePlcHmiConsoleProps> = ({
           {/* Live Analog Gauge / Drive Summary Readouts */}
           <div className="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100 text-xs font-mono tabular-nums">
             <div className="bg-slate-50 border border-slate-200 px-2.5 py-1.5">
-              <div className="text-[10px] font-sans text-slate-500">Pompa Devri / Güç</div>
+              <div className="text-[10px] font-sans text-slate-500">Pump Speed / Power</div>
               <div className="text-slate-900 font-semibold" data-testid="hmi-rpm-readout">
                 {telemetry.pumpRpm} RPM · {telemetry.powerKw.toFixed(1)} kW
               </div>
@@ -245,7 +245,7 @@ export const MachinePlcHmiConsole: React.FC<MachinePlcHmiConsoleProps> = ({
         <div className="lg:col-span-4 p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-slate-900">
-              Pnömatik Vana Matrisi (XV-101..105)
+              Pneumatic Valve Matrix (XV-101..105)
             </span>
             <div className="inline-flex items-center p-0.5 bg-slate-100 border border-slate-200 rounded">
               <button
@@ -259,7 +259,7 @@ export const MachinePlcHmiConsole: React.FC<MachinePlcHmiConsoleProps> = ({
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                Otomatik (PLC)
+                Automatic (PLC)
               </button>
               <button
                 type="button"
@@ -272,7 +272,7 @@ export const MachinePlcHmiConsole: React.FC<MachinePlcHmiConsoleProps> = ({
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                Manuel Test
+                Manual Test
               </button>
             </div>
           </div>
@@ -299,8 +299,8 @@ export const MachinePlcHmiConsole: React.FC<MachinePlcHmiConsoleProps> = ({
                     onClick={() => onToggleManualValve(v.role)}
                     title={
                       plcState.valveControlMode === 'auto'
-                        ? 'Tıklamak vanayı manuel test moduna geçirir'
-                        : 'Vana konumunu değiştir'
+                        ? 'Clicking switches the valve to manual test mode'
+                        : 'Toggle valve position'
                     }
                     className={`px-2.5 py-0.5 text-[11px] font-mono font-semibold border rounded whitespace-nowrap shrink-0 transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
                       isOpen
@@ -308,7 +308,7 @@ export const MachinePlcHmiConsole: React.FC<MachinePlcHmiConsoleProps> = ({
                         : 'bg-slate-100 border-slate-300 text-slate-600 hover:bg-slate-200'
                     }`}
                   >
-                    {isOpen ? 'AÇIK' : 'KAPALI'}
+                    {isOpen ? 'OPEN' : 'CLOSED'}
                   </button>
                 </div>
               );
@@ -316,8 +316,8 @@ export const MachinePlcHmiConsole: React.FC<MachinePlcHmiConsoleProps> = ({
           </div>
 
           <p className="text-[11px] text-slate-500 leading-snug">
-            Herhangi bir vanayı tıklamak <strong>Manuel Test</strong> moduna geçirir; çıkış vanalarını
-            kapatmak <strong>ALM-HH-TMP</strong> yüksek basınç kilidini tetikler.
+            Clicking any valve switches it to <strong>Manual Test</strong> mode; closing the outlet valves
+            triggers the <strong>ALM-HH-TMP</strong> high-pressure interlock.
           </p>
         </div>
 
@@ -327,16 +327,16 @@ export const MachinePlcHmiConsole: React.FC<MachinePlcHmiConsoleProps> = ({
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900">
                 <ShieldAlert className="w-3.5 h-3.5 text-slate-600" />
-                Aktif Kilitler &amp; Alarmlar
+                Active Interlocks &amp; Alarms
               </span>
               <span className="text-[11px] font-mono tabular-nums text-slate-500">
-                {telemetry.alarms.length} kayıt
+                {telemetry.alarms.length} entries
               </span>
             </div>
 
             {telemetry.alarms.length === 0 ? (
               <div className="px-2.5 py-2 bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-800 font-mono">
-                ● Tüm hidrolik ve elektriksel kilitler normal.
+                ● All hydraulic and electrical interlocks normal.
               </div>
             ) : (
               <div className="space-y-1.5" data-testid="hmi-alarm-list">
@@ -365,9 +365,9 @@ export const MachinePlcHmiConsole: React.FC<MachinePlcHmiConsoleProps> = ({
             <div className="flex items-center justify-between text-[11px] font-medium text-slate-600">
               <span className="inline-flex items-center gap-1">
                 <Terminal className="w-3 h-3 text-slate-500" />
-                PLC / 3D-Pano Olay Günlüğü
+                PLC / 3D Panel Event Log
               </span>
-              <span className="font-mono text-slate-400">Son {eventLog.length}</span>
+              <span className="font-mono text-slate-400">Last {eventLog.length}</span>
             </div>
             <div className="bg-slate-950 text-slate-200 font-mono text-[10.5px] p-2 h-28 overflow-y-auto space-y-1 border border-slate-800">
               {eventLog.map((entry) => (

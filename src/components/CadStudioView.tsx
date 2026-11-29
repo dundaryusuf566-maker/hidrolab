@@ -112,11 +112,11 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
     if (target === 'printable') {
       const bin = viewportRef.current?.exportBinaryStl(printableFormat);
       if (!bin) return;
-      const fmtTag = printableFormat === 'cassette_47mm' ? '47mm-kaset' : '2510-kartus';
+      const fmtTag = printableFormat === 'cassette_47mm' ? '47mm-cassette' : '2510-cartridge';
       const filename = `hidrolab-1to1mm-${fmtTag}-${genome.id.toLowerCase()}.stl`;
       downloadBinaryFile(filename, bin, 'application/sla');
       setExportNotice(
-        `1:1 mm Baskıya Hazır Binary STL indirildi (${filename} · ${printAudit.boundingBoxMm.x}×${printAudit.boundingBoxMm.z}×${printAudit.boundingBoxMm.y} mm · Z-Up)`
+        `1:1 mm print-ready binary STL downloaded (${filename} · ${printAudit.boundingBoxMm.x}×${printAudit.boundingBoxMm.z}×${printAudit.boundingBoxMm.y} mm · Z-up)`
       );
       window.setTimeout(() => setExportNotice(null), 5000);
       return;
@@ -125,23 +125,23 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
     if (!stl) return;
     const filename =
       target === 'patch'
-        ? `hidrolab-membran-yama-${genome.id.toLowerCase()}.stl`
-        : `hidrolab-gozenek-cad-${genome.id.toLowerCase()}.stl`;
+        ? `hidrolab-membrane-patch-${genome.id.toLowerCase()}.stl`
+        : `hidrolab-pore-cad-${genome.id.toLowerCase()}.stl`;
     downloadTextFile(filename, stl, 'application/sla');
     setExportNotice(
       target === 'patch'
-        ? `Membran Mikro-Yama STL dışa aktarıldı (${filename})`
-        : `Tekil Gözenek CAD STL dışa aktarıldı (${filename})`
+        ? `Membrane micro-patch STL exported (${filename})`
+        : `Single-pore CAD STL exported (${filename})`
     );
     window.setTimeout(() => setExportNotice(null), 4000);
   };
 
   const handleExportSpecSheet = () => {
     const txt = exportManufacturingSpecSheet(genome, lowFi, feed, printAudit);
-    const fmtTag = printableFormat === 'cassette_47mm' ? '47mm-kaset' : '2510-kartus';
-    const filename = `hidrolab-uretim-sartnamesi-${fmtTag}-${genome.id.toLowerCase()}.txt`;
+    const fmtTag = printableFormat === 'cassette_47mm' ? '47mm-cassette' : '2510-cartridge';
+    const filename = `hidrolab-manufacturing-spec-${fmtTag}-${genome.id.toLowerCase()}.txt`;
     downloadTextFile(filename, txt, 'text/plain;charset=utf-8');
-    setExportNotice(`1:1 Üretim & Slicer Teknik Şartnamesi indirildi (${filename})`);
+    setExportNotice(`1:1 manufacturing & slicer spec sheet downloaded (${filename})`);
     window.setTimeout(() => setExportNotice(null), 4000);
   };
 
@@ -155,7 +155,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
               <h2 className="text-lg font-semibold text-slate-900">
-                3D Parametrik Membran &amp; Gözenek CAD Stüdyosu
+                3D Parametric Membrane &amp; Pore CAD Studio
               </h2>
               <span className="text-slate-300" aria-hidden="true">·</span>
               <span
@@ -165,8 +165,8 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
                 }`}
               >
                 {isChampion
-                  ? `Kazanan Şampiyon (#1 · Nesil ${generation})`
-                  : `Seçili Aday (${genome.id})`}
+                  ? `Winning Champion (#1 · Generation ${generation})`
+                  : `Selected Candidate (${genome.id})`}
               </span>
               {!isChampion && (
                 <button
@@ -174,12 +174,12 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
                   onClick={onSelectChampion}
                   className="text-xs font-medium text-sky-700 hover:text-sky-900 underline whitespace-nowrap"
                 >
-                  Kazanan Şampiyona Dön ({championId})
+                  Back to Winning Champion ({championId})
                 </button>
               )}
             </div>
             <p className="text-xs text-slate-500 mt-0.5 font-mono tabular-nums">
-              Aktif Genom: <span className="text-slate-900 font-medium">{genome.id}</span> ·{' '}
+              Active Genome: <span className="text-slate-900 font-medium">{genome.id}</span> ·{' '}
               {matSpec.label} · d₅₀={audit.meanFlowPoreNm} nm · σ_p={genome.poreSizeSigma.toFixed(2)} ·
               δ_deri={genome.skinThicknessUm.toFixed(2)} µm · ζ={genome.zetaPotentialMv.toFixed(0)} mV
             </p>
@@ -202,7 +202,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
                 }`}
               >
                 <Printer className="w-3.5 h-3.5 text-emerald-700" />
-                1:1 Baskıya Hazır Kartuş (mm)
+                1:1 Print-Ready Cartridge (mm)
               </button>
               <button
                 type="button"
@@ -218,7 +218,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
                 }`}
               >
                 <Layers className="w-3.5 h-3.5" />
-                Mikro-Yama
+                Micro-Patch
               </button>
               <button
                 type="button"
@@ -234,7 +234,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
                 }`}
               >
                 <Box className="w-3.5 h-3.5" />
-                Tekil Gözenek
+                Single Pore
               </button>
             </div>
 
@@ -245,7 +245,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
               className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 rounded whitespace-nowrap shrink-0 transition-colors"
             >
               <FileText className="w-3.5 h-3.5" />
-              Üretim Föyü (.txt)
+              Spec Sheet (.txt)
             </button>
 
             <button
@@ -255,7 +255,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
               className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-white bg-emerald-700 hover:bg-emerald-800 rounded whitespace-nowrap shrink-0 transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
-              1:1 Baskı STL (.stl)
+              1:1 Print STL (.stl)
             </button>
 
             {cadMode !== 'printable' && (
@@ -265,7 +265,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
                 className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-white bg-sky-700 hover:bg-sky-800 rounded whitespace-nowrap shrink-0 transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
-                {cadMode === 'patch' ? 'Yama STL' : 'Gözenek STL'}
+                {cadMode === 'patch' ? 'Patch STL' : 'Pore STL'}
               </button>
             )}
           </div>
@@ -276,7 +276,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
           <div className="mt-3 px-3.5 py-2.5 bg-emerald-50/60 border border-emerald-200 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-semibold text-emerald-950">
-                1:1 Endüstriyel Gövde Standardı:
+                1:1 Industrial Housing Standard:
               </span>
               <div className="flex items-center gap-1 p-0.5 bg-white border border-emerald-200 rounded">
                 <button
@@ -289,7 +289,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
                       : 'text-slate-700 hover:bg-slate-100'
                   }`}
                 >
-                  Ø47 mm ASTM Test Kaseti
+                  Ø47 mm ASTM Test Cassette
                 </button>
                 <button
                   type="button"
@@ -301,13 +301,13 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
                       : 'text-slate-700 hover:bg-slate-100'
                   }`}
                 >
-                  2.5&quot; × 10&quot; Endüstriyel Kartuş (2510)
+                  2.5&quot; × 10&quot; Industrial Cartridge (2510)
                 </button>
               </div>
             </div>
             <div className="text-[11px] font-mono tabular-nums text-emerald-900">
               {printAudit.boundingBoxMm.x} × {printAudit.boundingBoxMm.z} × {printAudit.boundingBoxMm.y} mm ·{' '}
-              {printAudit.estimatedMassGrams} g ({matSpec.shortLabel}) · Su Sızdırmaz 360° STL (Z-Up)
+              {printAudit.estimatedMassGrams} g ({matSpec.shortLabel}) · Watertight 360° STL (Z-up)
             </div>
           </div>
         )}
@@ -339,13 +339,13 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
             {/* Clean Non-Occluding Dock Below the WebGL Canvas */}
             <div className="bg-slate-50 border border-slate-200 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-xs font-medium text-slate-600 mr-0.5">Kamera:</span>
+                <span className="text-xs font-medium text-slate-600 mr-0.5">Camera:</span>
                 {(
                   [
-                    { id: 'isometric', label: 'İzometrik' },
-                    { id: 'section', label: 'Kesit' },
-                    { id: 'top', label: 'Üstten' },
-                    { id: 'throat', label: cadMode === 'patch' ? 'Yakın Plan' : 'Boğaz Odağı' },
+                    { id: 'isometric', label: 'Isometric' },
+                    { id: 'section', label: 'Cut-away' },
+                    { id: 'top', label: 'Top' },
+                    { id: 'throat', label: cadMode === 'patch' ? 'Close-up' : 'Throat Focus' },
                   ] as Array<{ id: CadCameraPreset; label: string }>
                 ).map((p) => (
                   <button
@@ -362,7 +362,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
               <div className="flex flex-wrap items-center gap-2.5">
                 <label className="flex items-center gap-1.5 text-xs text-slate-700">
                   <Scissors className="w-3.5 h-3.5 text-slate-500" />
-                  <span className="whitespace-nowrap">Kesit</span>
+                  <span className="whitespace-nowrap">Cut-away</span>
                   <input
                     type="range"
                     min={0}
@@ -370,7 +370,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
                     step={0.05}
                     value={cutawayRatio}
                     onChange={(e) => setCutawayRatio(Number(e.target.value))}
-                    aria-label="CAD kesit açıklığı"
+                    aria-label="CAD cut-away ratio"
                     className="w-20 accent-sky-700"
                   />
                   <span className="font-mono tabular-nums w-8 text-right">
@@ -389,19 +389,19 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
                   }`}
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  Mikroyapı Dokusu
+                  Microstructure Texture
                 </button>
 
                 {showMicrostructure && (
                   <div
                     className="flex items-center gap-0.5 p-0.5 bg-white border border-slate-300 rounded"
-                    aria-label="3D mikroyapı materyal dokusu"
+                    aria-label="3D microstructure material texture"
                   >
                     {(
                       [
-                        { id: 'polymer', label: 'Polimer' },
-                        { id: 'ceramic', label: 'Seramik' },
-                        { id: 'composite', label: 'Kompozit' },
+                        { id: 'polymer', label: 'Polymer' },
+                        { id: 'ceramic', label: 'Ceramic' },
+                        { id: 'composite', label: 'Composite' },
                       ] as Array<{ id: MaterialClassId; label: string }>
                     ).map((m) => (
                       <button
@@ -435,7 +435,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
                   }`}
                 >
                   <Eye className="w-3.5 h-3.5" />
-                  Tel Kafes
+                  Wireframe
                 </button>
 
                 <button
@@ -447,7 +447,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
                       : 'border-slate-300 bg-white text-slate-600'
                   }`}
                 >
-                  {cadMode === 'patch' ? 'Akış Yönü' : 'Merkez Eksen'}
+                  {cadMode === 'patch' ? 'Flow Direction' : 'Center Axis'}
                 </button>
 
                 <button
@@ -459,10 +459,10 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
                     handlePreset('isometric');
                   }}
                   className="inline-flex items-center gap-1 px-2 py-1 text-xs text-slate-600 hover:text-slate-900 whitespace-nowrap shrink-0"
-                  title="Görünümü sıfırla"
+                  title="Reset view"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  Sıfırla
+                  Reset
                 </button>
               </div>
             </div>
@@ -473,38 +473,38 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <strong className="text-slate-900">
-                      {printAudit.formatLabel} — Doğrudan Üretime &amp; 3D Baskıya Hazır Geometri:
+                      {printAudit.formatLabel} — Geometry Ready for Direct Manufacturing &amp; 3D Printing:
                     </strong>
                     <span className="font-mono text-emerald-800 font-medium whitespace-nowrap">
-                      {printAudit.oRingStandard} · Min. Duvar {printAudit.minWallThicknessMm} mm
+                      {printAudit.oRingStandard} · Min. Wall {printAudit.minWallThicknessMm} mm
                     </span>
                   </div>
                   <p>
-                    <span className="text-slate-800 font-medium">Gövde Uyumluluğu:</span>{' '}
-                    {printAudit.housingCompatibility}. Dışa aktarılan Binary STL dosyası gerçek 1:1 milimetre
-                    ölçeğinde, kesitsiz (%100 kapalı 360°) ve Z-yukarı baskı tablası yöneliminde üretilir;
-                    PrusaSlicer, Bambu Studio, Cura veya SolidWorks üzerinde ölçekleme gerektirmeden hemen
-                    basılıp tesise takılabilir.
+                    <span className="text-slate-800 font-medium">Housing Fit:</span>{' '}
+                    {printAudit.housingCompatibility}. The exported binary STL is at true 1:1 millimetre
+                    scale, uncut (fully closed 360°) and oriented Z-up for the print bed;
+                    it can be printed straight from PrusaSlicer, Bambu Studio, Cura or SolidWorks without rescaling
+                    and fitted to the plant.
                   </p>
                 </div>
               ) : cadMode === 'patch' ? (
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <strong className="text-slate-900">Membran Mikro-Yama Yapısı (2.0 × 2.0 µm):</strong>{' '}
-                    Üstte seçici aktif deri ({metrics.activeSkinUm} µm), ortada asimetrik faz-inversiyon sünger tabakası, altta mekanik destek katmanı ({metrics.supportLayerUm} µm) ve paslanmaz AISI 316L laboratuvar test kelepçesi.
+                    <strong className="text-slate-900">Membrane Micro-Patch Structure (2.0 × 2.0 µm):</strong>{' '}
+                    Selective active skin on top ({metrics.activeSkinUm} µm), an asymmetric phase-inversion sponge layer in the middle, a mechanical support layer at the bottom ({metrics.supportLayerUm} µm) and a stainless AISI 316L lab test clamp.
                   </div>
                   <span className="font-mono text-slate-500 whitespace-nowrap">
-                    Döndür: Sol Tık · Yakınlaştır: Tekerlek
+                    Rotate: Left Click · Zoom: Wheel
                   </span>
                 </div>
               ) : (
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <strong className="text-slate-900">Ajan Gözenek Geometrisi:</strong>{' '}
-                    Yarı kesitli katı blok içerisinde kıvrımlı (τ={genome.tortuosity.toFixed(2)}) ve daralan (koniklik={genome.taperRatio.toFixed(2)}) kanal, bakır kritik boğaz halkası (d={metrics.throatDiameterNm} nm), üst kenarda θ={metrics.contactAngleDeg}° temas açılı damla ve besleme kolloidi ({feed.particleMeanNm} nm).
+                    <strong className="text-slate-900">Agent Pore Geometry:</strong>{' '}
+                    A tortuous (τ={genome.tortuosity.toFixed(2)}) and narrowing (taper={genome.taperRatio.toFixed(2)}) channel inside a half-cut solid block, a copper critical-throat ring (d={metrics.throatDiameterNm} nm), a droplet with θ={metrics.contactAngleDeg}° contact angle on the top edge and a feed colloid ({feed.particleMeanNm} nm).
                   </div>
                   <span className="font-mono text-slate-500 whitespace-nowrap">
-                    λ = {metrics.stericRatioLambda} ({metrics.stericRatioLambda >= 0.92 ? 'Sterik Tutulum' : 'Kısmi Geçiş'})
+                    λ = {metrics.stericRatioLambda} ({metrics.stericRatioLambda >= 0.92 ? 'Steric Retention' : 'Partial Pass'})
                   </span>
                 </div>
               )}
@@ -530,54 +530,54 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
               >
                 <div className="flex items-baseline justify-between border-b border-emerald-200 pb-2 mb-2.5">
                   <span className="text-xs font-semibold text-emerald-950">
-                    1:1 Üretim &amp; 3D Baskı (DFM) Denetimi
+                    1:1 Manufacturing &amp; 3D Print (DFM) Audit
                   </span>
                   <span className="text-[11px] font-mono font-semibold text-emerald-700">
-                    {printAudit.watertightReady ? 'BASKIYA HAZIR ✓' : 'KONTROL'}
+                    {printAudit.watertightReady ? 'PRINT READY ✓' : 'KONTROL'}
                   </span>
                 </div>
                 <table className="w-full text-xs">
                   <tbody className="divide-y divide-emerald-100 font-mono tabular-nums text-slate-800">
                     <tr>
-                      <td className="py-1.5 font-sans text-slate-600">1:1 Dış Ölçü (X×Y×Z)</td>
+                      <td className="py-1.5 font-sans text-slate-600">1:1 Outer Size (X×Y×Z)</td>
                       <td className="py-1.5 text-right font-semibold">
                         {printAudit.boundingBoxMm.x} × {printAudit.boundingBoxMm.z} ×{' '}
                         {printAudit.boundingBoxMm.y} mm
                       </td>
                     </tr>
                     <tr>
-                      <td className="py-1.5 font-sans text-slate-600">Katı Hacim · Tahmini Kütle</td>
+                      <td className="py-1.5 font-sans text-slate-600">Solid Volume · Est. Mass</td>
                       <td className="py-1.5 text-right">
                         {printAudit.volumeCm3} cm³ · <strong>{printAudit.estimatedMassGrams} g</strong>
                       </td>
                     </tr>
                     <tr>
-                      <td className="py-1.5 font-sans text-slate-600">Min. Duvar · Aktif Alan</td>
+                      <td className="py-1.5 font-sans text-slate-600">Min. Wall · Active Area</td>
                       <td className="py-1.5 text-right">
                         {printAudit.minWallThicknessMm} mm · {printAudit.activeFiltrationAreaCm2} cm²
                       </td>
                     </tr>
                     <tr>
-                      <td className="py-1.5 font-sans text-slate-600">Kanal / Kanat Sayısı</td>
+                      <td className="py-1.5 font-sans text-slate-600">Channel / Fin Count</td>
                       <td className="py-1.5 text-right">
-                        {printAudit.channelCount} kanal · {printAudit.pleatOrRibCount} destek
+                        {printAudit.channelCount} channels · {printAudit.pleatOrRibCount} supports
                       </td>
                     </tr>
                     <tr>
-                      <td className="py-1.5 font-sans text-slate-600">Sızdırmazlık O-Ring</td>
+                      <td className="py-1.5 font-sans text-slate-600">Sealing O-Ring</td>
                       <td className="py-1.5 text-right">{printAudit.oRingStandard}</td>
                     </tr>
                     <tr>
-                      <td className="py-1.5 font-sans text-slate-600">Önerilen Katman / STL</td>
+                      <td className="py-1.5 font-sans text-slate-600">Suggested Layer / STL</td>
                       <td className="py-1.5 text-right">
                         {printAudit.recommendedLayerHeightMm.toFixed(2)} mm ·{' '}
-                        {printAudit.triangleCount.toLocaleString('tr-TR')} üçgen
+                        {printAudit.triangleCount.toLocaleString('en-US')} triangles
                       </td>
                     </tr>
                   </tbody>
                 </table>
                 <div className="mt-2.5 pt-2 border-t border-emerald-200 text-[11px] text-slate-700 leading-relaxed">
-                  <strong className="text-slate-900">Üretim Yöntemi:</strong>{' '}
+                  <strong className="text-slate-900">Manufacturing Route:</strong>{' '}
                   {printAudit.recommendedProcess}
                 </div>
               </div>
@@ -587,17 +587,17 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
             <div className="border border-slate-200 bg-slate-50 p-4">
               <div className="flex items-baseline justify-between border-b border-slate-200 pb-2.5 mb-3">
                 <span className="text-xs font-semibold text-slate-900">
-                  CAD Geometrik Metroloji
+                  CAD Geometric Metrology
                 </span>
                 <span className="text-[11px] font-mono text-slate-500 tabular-nums" data-testid="cad-tri-count">
-                  {metrics.triangleCount.toLocaleString('tr-TR')} üçgen
+                  {metrics.triangleCount.toLocaleString('en-US')} triangles
                 </span>
               </div>
 
               <table className="w-full text-xs">
                 <tbody className="divide-y divide-slate-200 font-mono tabular-nums text-slate-800">
                   <tr>
-                    <td className="py-1.5 font-sans text-slate-600">Giriş / Boğaz / Çıkış Çapı</td>
+                    <td className="py-1.5 font-sans text-slate-600">Inlet / Throat / Outlet Diameter</td>
                     <td className="py-1.5 text-right font-semibold">
                       {metrics.inletDiameterNm} /{' '}
                       <span className="text-amber-700">{metrics.throatDiameterNm}</span> /{' '}
@@ -605,37 +605,37 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
                     </td>
                   </tr>
                   <tr>
-                    <td className="py-1.5 font-sans text-slate-600">Etkin Kanal Boyu (δ · τ)</td>
+                    <td className="py-1.5 font-sans text-slate-600">Effective Channel Length (δ · τ)</td>
                     <td className="py-1.5 text-right">{metrics.poreChannelLengthUm} µm</td>
                   </tr>
                   <tr>
-                    <td className="py-1.5 font-sans text-slate-600">Yüzey Gözenek Yoğunluğu</td>
+                    <td className="py-1.5 font-sans text-slate-600">Surface Pore Density</td>
                     <td className="py-1.5 text-right">
-                      {metrics.surfacePoreDensityPerUm2.toLocaleString('tr-TR')} /µm²
+                      {metrics.surfacePoreDensityPerUm2.toLocaleString('en-US')} /µm²
                     </td>
                   </tr>
                   <tr>
-                    <td className="py-1.5 font-sans text-slate-600">Özgül İç Yüzey Alanı (Sᵥ)</td>
+                    <td className="py-1.5 font-sans text-slate-600">Specific Internal Surface Area (Sᵥ)</td>
                     <td className="py-1.5 text-right">{metrics.specificSurfaceAreaM2PerCm3} m²/cm³</td>
                   </tr>
                   <tr>
-                    <td className="py-1.5 font-sans text-slate-600">Sterik Oran (d_part / d_boğaz)</td>
+                    <td className="py-1.5 font-sans text-slate-600">Steric Ratio (d_part / d_throat)</td>
                     <td className="py-1.5 text-right">
-                      λ = {metrics.stericRatioLambda} (%{metrics.stericRejectionPct})
+                      λ = {metrics.stericRatioLambda} ({metrics.stericRejectionPct}%)
                     </td>
                   </tr>
                   <tr>
-                    <td className="py-1.5 font-sans text-slate-600">Temas Açısı (Menisküs θ)</td>
+                    <td className="py-1.5 font-sans text-slate-600">Contact Angle (Meniscus θ)</td>
                     <td className="py-1.5 text-right">{metrics.contactAngleDeg}°</td>
                   </tr>
                   <tr>
-                    <td className="py-1.5 font-sans text-slate-600">ASTM F316 d₅₀ / dₘₐₓ (Kabarcık)</td>
+                    <td className="py-1.5 font-sans text-slate-600">ASTM F316 d₅₀ / dₘₐₓ (Bubble Point)</td>
                     <td className="py-1.5 text-right font-semibold">
                       {audit.meanFlowPoreNm} / {audit.maxPoreBubblePointNm} nm ({audit.poreUniformityRatio}×)
                     </td>
                   </tr>
                   <tr>
-                    <td className="py-1.5 font-sans text-slate-600">Kabarcık Noktası P_BP · MWCO</td>
+                    <td className="py-1.5 font-sans text-slate-600">Bubble Point P_BP · MWCO</td>
                     <td className="py-1.5 text-right">
                       {audit.bubblePointPressureBar} bar · {audit.mwcoKda} kDa
                     </td>
@@ -647,15 +647,15 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
                     </td>
                   </tr>
                   <tr>
-                    <td className="py-1.5 font-sans text-slate-600">Loeb-Sourirajan Deri / Destek</td>
+                    <td className="py-1.5 font-sans text-slate-600">Loeb-Sourirajan Skin / Support</td>
                     <td className="py-1.5 text-right">
                       {metrics.activeSkinUm} / {metrics.supportLayerUm} µm
                     </td>
                   </tr>
                   <tr>
-                    <td className="py-1.5 font-sans text-slate-600">Analitik 24s Akı &amp; Giderim</td>
+                    <td className="py-1.5 font-sans text-slate-600">Analytical 24 h Flux &amp; Rejection</td>
                     <td className="py-1.5 text-right">
-                      {lowFi.flux24hLmh.toFixed(1)} LMH · %{lowFi.rejectionPct.toFixed(1)}
+                      {lowFi.flux24hLmh.toFixed(1)} LMH · {lowFi.rejectionPct.toFixed(1)}%
                     </td>
                   </tr>
                 </tbody>
@@ -666,7 +666,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
             <div className="border border-slate-200 bg-white p-4">
               <div className="flex items-baseline justify-between border-b border-slate-200 pb-2 mb-2.5">
                 <span className="text-xs font-semibold text-slate-900">
-                  Endüstriyel Gözenek Standart Denetimi
+                  Industrial Pore Standards Audit (proxy)
                 </span>
                 <span
                   data-testid="cad-industrial-grade"
@@ -679,10 +679,10 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
                   }`}
                 >
                   {audit.grade === 'ISO_ASTM_A'
-                    ? 'ISO/ASTM Sınıf A'
+                    ? 'ISO/ASTM Class A'
                     : audit.grade === 'COMMERCIAL_B'
-                      ? 'Ticari Sınıf B'
-                      : 'Ar-Ge Prototip'}{' '}
+                      ? 'Commercial Class B'
+                      : 'R&amp;D Prototype'}{' '}
                   ({audit.passedCount}/{audit.totalGates})
                 </span>
               </div>
@@ -713,15 +713,15 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
             <div className="border border-slate-200 bg-white p-4 space-y-3">
               <div className="flex items-center justify-between border-b border-slate-200 pb-2">
                 <span className="text-xs font-semibold text-slate-900">
-                  Canlı Parametrik Geometri Ayarı
+                  Live Parametric Geometry Tuning
                 </span>
-                <span className="text-[11px] text-slate-500">CAD + CFD Eşzamanlı</span>
+                <span className="text-[11px] text-slate-500">CAD + CFD in Sync</span>
               </div>
 
               <div className="space-y-2.5 text-xs">
                 <div>
                   <div className="flex justify-between mb-1">
-                    <span className="text-slate-600">Gözenek Çapı (d_p)</span>
+                    <span className="text-slate-600">Pore Diameter (d_p)</span>
                     <span className="font-mono tabular-nums font-medium">
                       {genome.poreDiameterNm.toFixed(1)} nm
                     </span>
@@ -741,7 +741,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
 
                 <div>
                   <div className="flex justify-between mb-1">
-                    <span className="text-slate-600">Gözeneklilik (ε)</span>
+                    <span className="text-slate-600">Porosity (ε)</span>
                     <span className="font-mono tabular-nums font-medium">
                       {(genome.porosity * 100).toFixed(1)}%
                     </span>
@@ -759,7 +759,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
 
                 <div>
                   <div className="flex justify-between mb-1">
-                    <span className="text-slate-600">Membran Kalınlığı (δ)</span>
+                    <span className="text-slate-600">Membrane Thickness (δ)</span>
                     <span className="font-mono tabular-nums font-medium">
                       {genome.thicknessUm.toFixed(0)} µm
                     </span>
@@ -777,7 +777,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
 
                 <div>
                   <div className="flex justify-between mb-1">
-                    <span className="text-slate-600">Kıvrımlılık (τ · Tortuosity)</span>
+                    <span className="text-slate-600">Tortuosity (τ)</span>
                     <span className="font-mono tabular-nums font-medium">
                       {genome.tortuosity.toFixed(2)}
                     </span>
@@ -795,7 +795,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
 
                 <div>
                   <div className="flex justify-between mb-1">
-                    <span className="text-slate-600">Boğaz Konikliği (Taper Oranı)</span>
+                    <span className="text-slate-600">Throat Taper (Taper Ratio)</span>
                     <span className="font-mono tabular-nums font-medium">
                       {genome.taperRatio.toFixed(2)}
                     </span>
@@ -813,7 +813,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
 
                 <div>
                   <div className="flex justify-between mb-1">
-                    <span className="text-slate-600">Aktif Seçici Deri (δ_deri)</span>
+                    <span className="text-slate-600">Active Selective Skin (δ_skin)</span>
                     <span className="font-mono tabular-nums font-medium">
                       {genome.skinThicknessUm.toFixed(2)} µm
                     </span>
@@ -833,7 +833,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
 
                 <div>
                   <div className="flex justify-between mb-1">
-                    <span className="text-slate-600">Gözenek Dağılımı (σ_p · ASTM F316)</span>
+                    <span className="text-slate-600">Pore Size Spread (σ_p · ASTM F316)</span>
                     <span className="font-mono tabular-nums font-medium">
                       {genome.poreSizeSigma.toFixed(2)}
                     </span>
@@ -853,7 +853,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
 
                 <div>
                   <div className="flex justify-between mb-1">
-                    <span className="text-slate-600">Yüzey Temas Açısı (θ)</span>
+                    <span className="text-slate-600">Surface Contact Angle (θ)</span>
                     <span className="font-mono tabular-nums font-medium">
                       {genome.surfaceHydrophilicityDeg.toFixed(0)}°
                     </span>
@@ -873,7 +873,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
 
                 <div>
                   <div className="flex justify-between mb-1">
-                    <span className="text-slate-600">Yüzey Zeta Potansiyeli (ζ)</span>
+                    <span className="text-slate-600">Surface Zeta Potential (ζ)</span>
                     <span className="font-mono tabular-nums font-medium">
                       {genome.zetaPotentialMv.toFixed(0)} mV
                     </span>
@@ -899,7 +899,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
                     onClick={onJumpToMachineCad}
                     className="px-3 py-1.5 text-xs font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 rounded whitespace-nowrap shrink-0 transition-colors"
                   >
-                    Makine Simülasyonunda Çalıştır →
+                    Run in Machine Simulation →
                   </button>
                 )}
                 <button
@@ -907,7 +907,7 @@ export const CadStudioView: React.FC<CadStudioViewProps> = ({
                   onClick={onJumpToCfd}
                   className="px-3 py-1.5 text-xs font-medium text-sky-800 bg-sky-50 border border-sky-200 hover:bg-sky-100 rounded whitespace-nowrap shrink-0 transition-colors ml-auto"
                 >
-                  CFD Doğrulamaya Geç →
+                  Go to CFD Validation →
                 </button>
               </div>
             </div>

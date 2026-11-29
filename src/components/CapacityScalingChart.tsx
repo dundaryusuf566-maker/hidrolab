@@ -149,10 +149,10 @@ export const CapacityScalingChart: React.FC<CapacityScalingChartProps> = ({
           <TrendingDown className="w-4 h-4 text-sky-700 shrink-0 mt-0.5" />
           <div>
             <h2 className="text-sm font-semibold text-slate-900">
-              Günlük İşleme Kapasitesi &amp; Non-Lineer CapEx / OpEx Ölçek Ekonomisi Analizi
+              Daily Capacity &amp; Non-Linear CapEx / OpEx Economies of Scale
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Altı-Onda Kuralı (C ∝ Q^α) + kademeli skid/modül artışı: Kapasite arttıkça birim yatırım ve işletme maliyeti doğrusal olmayan biçimde düşer.
+              Six-tenths rule (C ∝ Q^α) + stepwise skid/module additions: as capacity grows, unit investment and operating cost fall non-linearly.
             </p>
           </div>
         </div>
@@ -168,7 +168,7 @@ export const CapacityScalingChart: React.FC<CapacityScalingChartProps> = ({
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Toplam Maliyet ($)
+            Total Cost ($)
           </button>
           <button
             type="button"
@@ -180,7 +180,7 @@ export const CapacityScalingChart: React.FC<CapacityScalingChartProps> = ({
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Birim Maliyet ($/m³)
+            Unit Cost ($/m³)
           </button>
         </div>
       </div>
@@ -193,16 +193,16 @@ export const CapacityScalingChart: React.FC<CapacityScalingChartProps> = ({
               htmlFor="capacity-scaling-slider"
               className="text-xs font-semibold text-slate-800"
             >
-              Tesis Günlük İşleme Kapasitesi:
+              Plant Daily Capacity:
             </label>
             <span
               data-testid="capacity-scaling-value"
               className="text-base font-mono font-bold tabular-nums text-sky-800"
             >
-              {capacityM3Day.toLocaleString('tr-TR')} m³/gün
+              {capacityM3Day.toLocaleString('en-US')} m³/day
             </span>
             <span className="text-[11px] font-mono tabular-nums text-slate-500">
-              ({active.ufModuleCount} UF modül · {active.ufSkidCount} skid)
+              ({active.ufModuleCount} UF modules · {active.ufSkidCount} skids)
             </span>
           </div>
 
@@ -220,7 +220,7 @@ export const CapacityScalingChart: React.FC<CapacityScalingChartProps> = ({
                       : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'
                   }`}
                 >
-                  {preset.toLocaleString('tr-TR')}
+                  {preset.toLocaleString('en-US')}
                 </button>
               );
             })}
@@ -237,21 +237,21 @@ export const CapacityScalingChart: React.FC<CapacityScalingChartProps> = ({
           value={capacityM3Day}
           onChange={(e) => onCapacityChange(Number(e.target.value))}
           className="w-full h-2 accent-sky-700 cursor-pointer"
-          aria-label="Tesis günlük işleme kapasitesi (m³/gün)"
+          aria-label="Plant daily treatment capacity (m³/day)"
         />
 
         <div className="flex justify-between text-[10px] font-mono tabular-nums text-slate-400">
-          <span>500 m³/gün (Pilot)</span>
-          <span>2.500 m³/gün (Orta OSB)</span>
-          <span>5.000 m³/gün (Endüstriyel)</span>
-          <span>10.000 m³/gün (Büyük Tesis)</span>
+          <span>500 m³/day (Pilot)</span>
+          <span>2,500 m³/day (Mid-size Industrial Zone)</span>
+          <span>5,000 m³/day (Industrial)</span>
+          <span>10,000 m³/day (Large Plant)</span>
         </div>
       </div>
 
       {/* 4-Column Non-Linear Scaling KPI Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="border border-slate-200 bg-white px-3 py-2.5">
-          <div className="text-[11px] text-slate-500">Seçili Kapasite CapEx</div>
+          <div className="text-[11px] text-slate-500">Selected Capacity CapEx</div>
           <div
             data-testid="scaling-active-capex"
             className="mt-0.5 text-base font-mono font-semibold tabular-nums text-sky-800"
@@ -259,47 +259,47 @@ export const CapacityScalingChart: React.FC<CapacityScalingChartProps> = ({
             {formatCompactUsd(active.totalCapexUsd)}
           </div>
           <div className="text-[10px] font-mono tabular-nums text-slate-500">
-            Ölçek Üssü α = {curve.capexScaleExponent.toFixed(2)} · Birim ${active.unitCapexPerM3Day.toLocaleString('tr-TR')}/(m³/g)
+            Scale Exponent α = {curve.capexScaleExponent.toFixed(2)} · Unit ${active.unitCapexPerM3Day.toLocaleString('en-US')}/(m³/d)
           </div>
         </div>
 
         <div className="border border-slate-200 bg-white px-3 py-2.5">
-          <div className="text-[11px] text-slate-500">Seçili Kapasite Yıllık OpEx</div>
+          <div className="text-[11px] text-slate-500">Selected Capacity Annual OpEx</div>
           <div
             data-testid="scaling-active-opex"
             className="mt-0.5 text-base font-mono font-semibold tabular-nums text-emerald-700"
           >
-            {formatCompactUsd(active.totalAnnualOpexUsdYr)}/yıl
+            {formatCompactUsd(active.totalAnnualOpexUsdYr)}/yr
           </div>
           <div className="text-[10px] font-mono tabular-nums text-slate-500">
-            Ölçek Üssü α = {curve.opexScaleExponent.toFixed(2)} · Birim ${active.unitOpexUsdM3.toFixed(3)}/m³
+            Scale Exponent α = {curve.opexScaleExponent.toFixed(2)} · Unit ${active.unitOpexUsdM3.toFixed(3)}/m³
           </div>
         </div>
 
         <div className="border border-slate-200 bg-white px-3 py-2.5">
-          <div className="text-[11px] text-slate-500">Doğrusal Ölçeğe Göre CapEx Tasarrufu</div>
+          <div className="text-[11px] text-slate-500">CapEx Savings vs. Linear Scaling</div>
           <div
             data-testid="scaling-savings-pct"
             className="mt-0.5 text-base font-mono font-semibold tabular-nums text-emerald-700"
           >
-            -%{curve.capexScaleSavingsPct.toFixed(1)}
+            -{curve.capexScaleSavingsPct.toFixed(1)}%
           </div>
           <div className="text-[10px] font-mono tabular-nums text-slate-500">
-            Doğrusal Ref: {formatCompactUsd(active.linearBaselineCapexUsd)} · OpEx -%{curve.opexScaleSavingsPct.toFixed(1)}
+            Linear Ref: {formatCompactUsd(active.linearBaselineCapexUsd)} · OpEx -{curve.opexScaleSavingsPct.toFixed(1)}%
           </div>
         </div>
 
         <div className="border border-slate-200 bg-white px-3 py-2.5">
-          <div className="text-[11px] text-slate-500">LCOE &amp; Basit Amortisman</div>
+          <div className="text-[11px] text-slate-500">Levelized Cost &amp; Simple Payback</div>
           <div className="mt-0.5 text-base font-mono font-semibold tabular-nums text-slate-900">
             ${active.levelizedWaterCostUsdM3.toFixed(3)}/m³
           </div>
           <div className="text-[10px] font-mono tabular-nums text-slate-500">
-            Geri Ödeme:{' '}
+            Payback:{' '}
             <strong className="text-slate-700">
               {active.simplePaybackYears !== null
-                ? `${active.simplePaybackYears.toFixed(2)} yıl`
-                : 'Geri Ödeme Yok'}
+                ? `${active.simplePaybackYears.toFixed(2)} yr`
+                : 'No Payback'}
             </strong>
           </div>
         </div>
@@ -310,19 +310,19 @@ export const CapacityScalingChart: React.FC<CapacityScalingChartProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2 text-[11px] font-mono">
           {chartMode === 'total' ? (
             <div className="flex flex-wrap items-center gap-4">
-              <span className="text-sky-700 font-semibold">━ Non-Lineer CapEx ($)</span>
-              <span className="text-slate-500">╌ Doğrusal Ölçek Ref. (CapEx)</span>
-              <span className="text-emerald-700 font-semibold">━ Yıllık OpEx ($/yıl)</span>
+              <span className="text-sky-700 font-semibold">━ Non-Linear CapEx ($)</span>
+              <span className="text-slate-500">╌ Linear Scaling Ref. (CapEx)</span>
+              <span className="text-emerald-700 font-semibold">━ Annual OpEx ($/yr)</span>
             </div>
           ) : (
             <div className="flex flex-wrap items-center gap-4">
-              <span className="text-sky-700 font-semibold">━ Birim CapEx ($/(m³/gün))</span>
-              <span className="text-emerald-700 font-semibold">━ Birim OpEx ($/m³)</span>
-              <span className="text-amber-700 font-medium">╌ Seviyelendirilmiş LCOE ($/m³)</span>
+              <span className="text-sky-700 font-semibold">━ Unit CapEx ($/(m³/day))</span>
+              <span className="text-emerald-700 font-semibold">━ Unit OpEx ($/m³)</span>
+              <span className="text-amber-700 font-medium">╌ Levelized Cost ($/m³)</span>
             </div>
           )}
           <span className="text-slate-500 font-sans">
-            Grafik noktalarına tıklayarak kapasite seçebilirsiniz
+            Click chart points to select a capacity
           </span>
         </div>
 
@@ -331,7 +331,7 @@ export const CapacityScalingChart: React.FC<CapacityScalingChartProps> = ({
           viewBox={`0 0 ${geom.width} ${geom.height}`}
           className="w-full h-auto block"
           role="img"
-          aria-label="Günlük işleme kapasitesinin CapEx ve OpEx maliyetleri üzerindeki non-lineer etkisi grafiği"
+          aria-label="Chart of the non-linear effect of daily capacity on CapEx and OpEx"
         >
           {/* Horizontal gridlines + dual Y-axis ticks */}
           {[0, 0.25, 0.5, 0.75, 1].map((frac) => {
@@ -471,9 +471,9 @@ export const CapacityScalingChart: React.FC<CapacityScalingChartProps> = ({
                 onClick={() => onCapacityChange(pt.capacityM3Day)}
               >
                 <title>
-                  {pt.capacityM3Day.toLocaleString('tr-TR')} m³/gün · CapEx{' '}
+                  {pt.capacityM3Day.toLocaleString('en-US')} m³/day · CapEx{' '}
                   {formatCompactUsd(pt.totalCapexUsd)} · OpEx{' '}
-                  {formatCompactUsd(pt.totalAnnualOpexUsdYr)}/yıl
+                  {formatCompactUsd(pt.totalAnnualOpexUsdYr)}/yr
                 </title>
               </rect>
             );
@@ -527,7 +527,7 @@ export const CapacityScalingChart: React.FC<CapacityScalingChartProps> = ({
             fontWeight="600"
             fontFamily="monospace"
           >
-            Q = {capacityM3Day.toLocaleString('tr-TR')} m³/g
+            Q = {capacityM3Day.toLocaleString('en-US')} m³/g
           </text>
 
           {/* X-Axis Capacity Ticks */}
@@ -541,7 +541,7 @@ export const CapacityScalingChart: React.FC<CapacityScalingChartProps> = ({
               fontSize="10"
               fontFamily="monospace"
             >
-              {tick.toLocaleString('tr-TR')} m³/g
+              {tick.toLocaleString('en-US')} m³/g
             </text>
           ))}
         </svg>

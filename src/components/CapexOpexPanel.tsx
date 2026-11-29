@@ -36,7 +36,7 @@ function formatCompactUsd(val: number): string {
 
 function formatSignedUsd(val: number): string {
   const prefix = val > 0 ? '+$' : val < 0 ? '-$' : '$';
-  return `${prefix}${Math.abs(Math.round(val)).toLocaleString('tr-TR')}`;
+  return `${prefix}${Math.abs(Math.round(val)).toLocaleString('en-US')}`;
 }
 
 export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
@@ -56,15 +56,15 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
     polishingStage === 'ro' ? 'RO' : polishingStage === 'nf' ? 'NF' : 'Bypass';
 
   const complianceMultiplierLabel = reuseCompliant
-    ? 'Proses Geri Kullanım (%100 değer)'
+    ? 'Process Reuse (100% value)'
     : dischargeCompliant
-      ? 'SKKY Deşarj Uyumu (%64 değer)'
-      : 'Limit Aşımı Cezalı (%28 değer)';
+      ? 'Discharge Compliant (64% value)'
+      : 'Limit Exceeded, Penalized (28% value)';
 
   const paybackDisplay = useMemo(() => {
     if (economics.breakEvenYear !== null) {
       return {
-        text: `${economics.breakEvenYear.toFixed(1)} Yıl`,
+        text: `${economics.breakEvenYear.toFixed(1)} Years`,
         tone:
           economics.breakEvenYear <= 4.5
             ? 'text-emerald-700'
@@ -75,12 +75,12 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
     }
     if (economics.simplePaybackYears !== null) {
       return {
-        text: `>${inputs.horizonYears} Yıl (${economics.simplePaybackYears.toFixed(1)}y)`,
+        text: `>${inputs.horizonYears} Years (${economics.simplePaybackYears.toFixed(1)}y)`,
         tone: 'text-amber-700',
       };
     }
     return {
-      text: 'Geri Ödeme Yok',
+      text: 'No Payback',
       tone: 'text-rose-700',
     };
   }, [economics.breakEvenYear, economics.simplePaybackYears, inputs.horizonYears]);
@@ -172,27 +172,27 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
 
   const capexRows = [
     {
-      label: `UF Membran Modülleri (${economics.ufModuleCount} adet)`,
+      label: `UF Membrane Modules (${economics.ufModuleCount} pcs)`,
       value: economics.capex.ufMembraneUsd,
       barClass: 'bg-sky-700',
     },
     {
-      label: `Skid, VFD Pompa & Borulama (${economics.ufSkidCount} skid)`,
+      label: `Skids, VFD Pumps & Piping (${economics.ufSkidCount} skids)`,
       value: economics.capex.skidsPumpsPipingUsd,
       barClass: 'bg-slate-700',
     },
     {
-      label: 'Ön Arıtma (Koagülasyon / Flokülasyon)',
+      label: 'Pre-treatment (Coagulation / Flocculation)',
       value: economics.capex.pretreatmentUsd,
       barClass: 'bg-slate-500',
     },
     {
-      label: `İyonik Parlatma (${polishShort}${economics.polishingElementCount > 0 ? ` · ${economics.polishingElementCount} el.` : ''})`,
+      label: `Ionic Polishing (${polishShort}${economics.polishingElementCount > 0 ? ` · ${economics.polishingElementCount} el.` : ''})`,
       value: economics.capex.polishingStageUsd,
       barClass: 'bg-emerald-700',
     },
     {
-      label: 'SCADA, PLC & Enstrümantasyon (%11)',
+      label: 'SCADA, PLC & Instrumentation (11%)',
       value: economics.capex.scadaInstrumentationUsd,
       barClass: 'bg-slate-400',
     },
@@ -200,27 +200,27 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
 
   const opexRows = [
     {
-      label: `Enerji Tüketimi (+%${inputs.energyEscalationPct}/yıl art.)`,
+      label: `Energy (+${inputs.energyEscalationPct}%/yr escalation)`,
       value: economics.opex.energyUsdYr,
       barClass: 'bg-amber-600',
     },
     {
-      label: 'Kimyasal (Koagülant + CIP + Antiskalant)',
+      label: 'Chemicals (Coagulant + CIP + Antiscalant)',
       value: economics.opex.chemicalUsdYr,
       barClass: 'bg-sky-600',
     },
     {
-      label: `Membran Yenileme Karşılığı (${economics.membraneLifetimeYears}y)`,
+      label: `Membrane Replacement Reserve (${economics.membraneLifetimeYears}y)`,
       value: economics.opex.membraneReplacementUsdYr,
       barClass: 'bg-slate-700',
     },
     {
-      label: 'Bakım, Yedek Parça & İşçilik',
+      label: 'Maintenance, Spares & Labor',
       value: economics.opex.maintenanceLaborUsdYr,
       barClass: 'bg-slate-500',
     },
     {
-      label: 'Çamur Susuzlaştırma & Bertaraf',
+      label: 'Sludge Dewatering & Disposal',
       value: economics.opex.sludgeDisposalUsdYr,
       barClass: 'bg-slate-400',
     },
@@ -238,12 +238,12 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
       <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-slate-200">
         <div>
           <h2 className="text-sm font-semibold text-slate-900">
-            CapEx / OpEx &amp; Amortisman Analiz Paneli
+            CapEx / OpEx &amp; Amortization Analysis
           </h2>
           <p className="text-xs text-slate-500 mt-0.5 font-mono tabular-nums">
-            Aktif Membran: {membraneId} ({materialLabel}) · Öngörülen Akı J₂₄ ={' '}
-            {flux24hLmh.toFixed(1)} LMH · Yıllık Net Su:{' '}
-            {economics.annualNetWaterM3.toLocaleString('tr-TR')} m³/yıl
+            Active Membrane: {membraneId} ({materialLabel}) · Predicted Flux J₂₄ ={' '}
+            {flux24hLmh.toFixed(1)} LMH · Annual Net Water:{' '}
+            {economics.annualNetWaterM3.toLocaleString('en-US')} m³/yr
           </p>
         </div>
         <div className="text-[11px] font-mono tabular-nums text-slate-500">
@@ -256,7 +256,7 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
         <div>
           <div className="flex justify-between text-xs mb-1">
             <label htmlFor="econ-tariff-slider" className="text-slate-600">
-              Elektrik Tarifesi ($/kWh)
+              Electricity Tariff ($/kWh)
             </label>
             <span className="font-mono tabular-nums font-semibold text-slate-900">
               ${inputs.electricityTariffUsdKwh.toFixed(2)}/kWh
@@ -275,8 +275,7 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
             className="w-full h-1.5"
           />
           <div className="text-[10px] font-mono tabular-nums text-slate-500 mt-1">
-            Yıllık enerji artışı +%
-            {inputs.energyEscalationPct} · {inputs.horizonYears}y toplam enerji:{' '}
+            Annual energy escalation +{inputs.energyEscalationPct}% · {inputs.horizonYears}y total energy:{' '}
             {formatCompactUsd(finalYearPoint?.cumulativeEnergyUsd ?? 0)}
           </div>
         </div>
@@ -284,7 +283,7 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
         <div>
           <div className="flex justify-between text-xs mb-1">
             <label htmlFor="econ-water-slider" className="text-slate-600">
-              Su / Geri Kazanım Değeri ($/m³)
+              Water / Recovery Value ($/m³)
             </label>
             <span className="font-mono tabular-nums font-semibold text-slate-900">
               ${inputs.waterValueUsdM3.toFixed(2)}/m³
@@ -303,16 +302,16 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
             className="w-full h-1.5"
           />
           <div className="text-[10px] font-mono tabular-nums text-slate-500 mt-1">
-            Yıllık brüt tasarruf: $
-            {economics.annualGrossBenefitUsdYr.toLocaleString('tr-TR')}/yıl
+            Annual gross savings: $
+            {economics.annualGrossBenefitUsdYr.toLocaleString('en-US')}/yr
           </div>
         </div>
 
         <div>
           <div className="flex justify-between text-xs mb-1.5">
-            <span className="text-slate-600">Projeksiyon Ufku</span>
+            <span className="text-slate-600">Projection Horizon</span>
             <span className="font-mono tabular-nums text-slate-500">
-              İskonto %{inputs.discountRatePct}
+              Discount {inputs.discountRatePct}%
             </span>
           </div>
           <div className="grid grid-cols-3 gap-1 p-0.5 bg-slate-200/75 rounded">
@@ -327,7 +326,7 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                {yr} Yıl
+                {yr} Years
               </button>
             ))}
           </div>
@@ -338,7 +337,7 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
         <div className="bg-slate-50/70 border border-slate-200 p-3.5">
           <div className="text-[11px] font-medium text-slate-500">
-            Toplam Modül &amp; Membran Alanı
+            Total Modules &amp; Membrane Area
           </div>
           <div className="mt-1 flex items-baseline">
             <span
@@ -347,57 +346,57 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
             >
               {economics.totalModuleCount}
             </span>
-            <span className="text-xs font-mono text-slate-500 ml-1.5">Modül</span>
+            <span className="text-xs font-mono text-slate-500 ml-1.5">Modules</span>
           </div>
           <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-600">
             {economics.ufModuleCount} UF ({economics.ufModuleAreaM2} m²)
             {economics.polishingElementCount > 0
               ? ` + ${economics.polishingElementCount} ${polishShort}`
               : ''}{' '}
-            · {economics.requiredUfAreaM2.toLocaleString('tr-TR')} m²
+            · {economics.requiredUfAreaM2.toLocaleString('en-US')} m²
           </div>
         </div>
 
         <div className="bg-slate-50/70 border border-slate-200 p-3.5">
           <div className="text-[11px] font-medium text-slate-500">
-            Toplam Yatırım Maliyeti (CapEx)
+            Total Investment (CapEx)
           </div>
           <div className="mt-1 flex items-baseline">
             <span
               data-testid="econ-capex"
               className="text-2xl font-mono font-semibold tabular-nums text-slate-900"
             >
-              ${economics.capex.totalCapexUsd.toLocaleString('tr-TR')}
+              ${economics.capex.totalCapexUsd.toLocaleString('en-US')}
             </span>
           </div>
           <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-600">
-            ${economics.unitCapexPerM3Day.toFixed(0)} / (m³/gün) ·{' '}
+            ${economics.unitCapexPerM3Day.toFixed(0)} / (m³/day) ·{' '}
             {economics.ufSkidCount} UF Skid
           </div>
         </div>
 
         <div className="bg-slate-50/70 border border-slate-200 p-3.5">
           <div className="text-[11px] font-medium text-slate-500">
-            Yıllık OpEx &amp; Enerji Maliyeti
+            Annual OpEx &amp; Energy Cost
           </div>
           <div className="mt-1 flex items-baseline">
             <span
               data-testid="econ-opex"
               className="text-2xl font-mono font-semibold tabular-nums text-slate-900"
             >
-              ${economics.opex.totalAnnualOpexUsdYr.toLocaleString('tr-TR')}
+              ${economics.opex.totalAnnualOpexUsdYr.toLocaleString('en-US')}
             </span>
-            <span className="text-xs font-mono text-slate-500 ml-1">/yıl</span>
+            <span className="text-xs font-mono text-slate-500 ml-1">/yr</span>
           </div>
           <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-600">
-            Enerji ${economics.opex.energyUsdYr.toLocaleString('tr-TR')}/yıl · Birim $
+            Energy ${economics.opex.energyUsdYr.toLocaleString('en-US')}/yr · Unit $
             {economics.unitTreatmentCostUsdM3.toFixed(2)}/m³
           </div>
         </div>
 
         <div className="bg-slate-50/70 border border-slate-200 p-3.5">
           <div className="text-[11px] font-medium text-slate-500">
-            Amortisman Süresi (Geri Ödeme)
+            Payback Period
           </div>
           <div className="mt-1 flex items-baseline">
             <span
@@ -422,16 +421,16 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
             <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 mb-2 border-b border-slate-200">
               <div>
                 <h3 className="text-xs font-semibold text-slate-900">
-                  {inputs.horizonYears} Yıllık Nakit Akışı, Enerji Maliyeti Projeksiyonu &amp; Başabaş Analizi
+                  {inputs.horizonYears}-Year Cash Flow, Energy Cost Projection &amp; Break-even Analysis
                 </h3>
                 <p className="text-[11px] text-slate-500 mt-0.5">
-                  Kümülatif net nakit akışı ($), kümülatif enerji gideri ve yıllık artan enerji faturası
+                  Cumulative net cash flow ($), cumulative energy cost and escalating annual energy bill
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-3 text-[10.5px] font-mono">
-                <span className="text-emerald-700 font-medium">━ Küm. Net Nakit</span>
-                <span className="text-amber-700 font-medium">┄ Küm. Enerji</span>
-                <span className="text-amber-600">▮ Yıllık Enerji</span>
+                <span className="text-emerald-700 font-medium">━ Cum. Net Cash</span>
+                <span className="text-amber-700 font-medium">┄ Cum. Energy</span>
+                <span className="text-amber-600">▮ Annual Energy</span>
               </div>
             </div>
 
@@ -439,7 +438,7 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
               viewBox={`0 0 ${chart.width} ${chart.height}`}
               className="w-full h-auto block select-none"
               role="img"
-              aria-label="Çok yıllı nakit akışı, enerji maliyeti projeksiyonu ve amortisman grafiği"
+              aria-label="Multi-year cash flow, energy cost projection and amortization chart"
             >
               {/* Horizontal Gridlines & Left Y-Axis Labels */}
               {chart.yTicks.map((tick, idx) => (
@@ -525,7 +524,7 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
                 strokeWidth="3"
                 paintOrder="stroke"
               >
-                $0 Başabaş
+                $0 Break-even
               </text>
 
               {/* Cumulative Energy Cost Curve */}
@@ -595,7 +594,7 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
                     fontWeight="700"
                     fontFamily="monospace"
                   >
-                    Amortisman: {economics.breakEvenYear.toFixed(1)} Yıl
+                    Payback: {economics.breakEvenYear.toFixed(1)} Years
                   </text>
                 </g>
               )}
@@ -625,26 +624,26 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
           {/* Compact Engineering & Financial Summary Strip */}
           <div className="mt-3 pt-3 border-t border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
             <div className="bg-slate-50 border border-slate-200 px-2.5 py-2">
-              <div className="text-[10px] text-slate-500">Membran Ömrü</div>
+              <div className="text-[10px] text-slate-500">Membrane Life</div>
               <div className="font-mono tabular-nums font-semibold text-slate-900 mt-0.5">
-                {economics.membraneLifetimeYears.toFixed(1)} yıl
+                {economics.membraneLifetimeYears.toFixed(1)} yr
               </div>
             </div>
             <div className="bg-slate-50 border border-slate-200 px-2.5 py-2">
-              <div className="text-[10px] text-slate-500">Tahmini CIP Periyodu</div>
+              <div className="text-[10px] text-slate-500">Estimated CIP Interval</div>
               <div className="font-mono tabular-nums font-semibold text-slate-900 mt-0.5">
-                {cipIntervalDays} gün
+                {cipIntervalDays} days
               </div>
             </div>
             <div className="bg-slate-50 border border-slate-200 px-2.5 py-2">
-              <div className="text-[10px] text-slate-500">Yıllık Enerji</div>
+              <div className="text-[10px] text-slate-500">Annual Energy</div>
               <div className="font-mono tabular-nums font-semibold text-amber-800 mt-0.5">
-                {(economics.annualEnergyKwh / 1000).toFixed(0)} MWh/yıl
+                {(economics.annualEnergyKwh / 1000).toFixed(0)} MWh/yr
               </div>
             </div>
             <div className="bg-slate-50 border border-slate-200 px-2.5 py-2">
               <div className="text-[10px] text-slate-500">
-                {inputs.horizonYears} Yıllık Küm. ROI
+                {inputs.horizonYears}-Year Cum. ROI
               </div>
               <div
                 className={`font-mono tabular-nums font-semibold mt-0.5 ${
@@ -664,10 +663,10 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
           <div>
             <div className="flex items-baseline justify-between pb-1.5 mb-2 border-b border-slate-200">
               <h3 className="text-xs font-semibold text-slate-900">
-                CapEx Yatırım Kırılımı
+                CapEx Breakdown
               </h3>
               <span className="text-xs font-mono tabular-nums font-semibold text-slate-900">
-                ${economics.capex.totalCapexUsd.toLocaleString('tr-TR')}
+                ${economics.capex.totalCapexUsd.toLocaleString('en-US')}
               </span>
             </div>
             <div className="space-y-2">
@@ -681,7 +680,7 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-slate-700 truncate">{row.label}</span>
                       <span className="font-mono tabular-nums text-slate-900 whitespace-nowrap shrink-0">
-                        ${row.value.toLocaleString('tr-TR')}{' '}
+                        ${row.value.toLocaleString('en-US')}{' '}
                         <span className="text-slate-400">({pct.toFixed(0)}%)</span>
                       </span>
                     </div>
@@ -701,10 +700,10 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
           <div className="pt-2 border-t border-slate-200">
             <div className="flex items-baseline justify-between pb-1.5 mb-2 border-b border-slate-200">
               <h3 className="text-xs font-semibold text-slate-900">
-                Yıllık OpEx Kırılımı (1. Yıl)
+                Annual OpEx Breakdown (Year 1)
               </h3>
               <span className="text-xs font-mono tabular-nums font-semibold text-slate-900">
-                ${economics.opex.totalAnnualOpexUsdYr.toLocaleString('tr-TR')}/yıl
+                ${economics.opex.totalAnnualOpexUsdYr.toLocaleString('en-US')}/yr
               </span>
             </div>
             <div className="space-y-2">
@@ -718,7 +717,7 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-slate-700 truncate">{row.label}</span>
                       <span className="font-mono tabular-nums text-slate-900 whitespace-nowrap shrink-0">
-                        ${row.value.toLocaleString('tr-TR')}{' '}
+                        ${row.value.toLocaleString('en-US')}{' '}
                         <span className="text-slate-400">({pct.toFixed(0)}%)</span>
                       </span>
                     </div>
@@ -737,7 +736,7 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
           {/* Bottom Cash-Flow & CFD Reconciliation Strip */}
           <div className="pt-2.5 border-t border-slate-200 space-y-1 text-[11px] font-mono tabular-nums">
             <div className="flex justify-between">
-              <span className="font-sans text-slate-600">Yıllık Net Nakit Akışı (1. Yıl)</span>
+              <span className="font-sans text-slate-600">Annual Net Cash Flow (Year 1)</span>
               <span
                 className={`font-semibold ${
                   economics.annualNetCashFlowUsdYr >= 0
@@ -745,15 +744,15 @@ export const CapexOpexPanel: React.FC<CapexOpexPanelProps> = ({
                     : 'text-rose-700'
                 }`}
               >
-                {formatSignedUsd(economics.annualNetCashFlowUsdYr)}/yıl
+                {formatSignedUsd(economics.annualNetCashFlowUsdYr)}/yr
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="font-sans text-slate-600">CFD Akı Doğrulama Sapması</span>
+              <span className="font-sans text-slate-600">CFD Flux Validation Deviation</span>
               <span className="text-slate-800 font-medium">
                 {cfdDeltaPct != null
                   ? `${cfdDeltaPct > 0 ? '+' : ''}${cfdDeltaPct.toFixed(1)}%`
-                  : 'Bekliyor'}
+                  : 'Pending'}
               </span>
             </div>
           </div>

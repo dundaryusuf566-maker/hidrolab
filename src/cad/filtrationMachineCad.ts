@@ -173,7 +173,7 @@ export function drawHmiScreenCanvas(
     ctx.strokeRect(12, 12, 488, 360);
     ctx.fillStyle = '#334155';
     ctx.font = 'bold 20px monospace';
-    ctx.fillText('ANA SALTER KAPALI (OFF)', 118, 198);
+    ctx.fillText('MAIN SWITCH OFF', 118, 198);
     return;
   }
 
@@ -192,14 +192,14 @@ export function drawHmiScreenCanvas(
   ctx.fillText('HIDROLAB UF-SKID PLC', 16, 31);
 
   const modeLabel = eStopActive
-    ? 'ACIL DURDURMA'
+    ? 'EMERGENCY STOP'
     : hasCritical
-      ? 'KRITIK ALARM'
+      ? 'CRITICAL ALARM'
       : mode === 'filtration'
-        ? 'SUZME AKTIF'
+        ? 'FILTRATION ACTIVE'
         : mode === 'backwash'
-          ? 'GERI YIKAMA'
-          : 'CIP YIKAMA';
+          ? 'BACKWASH'
+          : 'CIP CLEANING';
   const modeColor =
     eStopActive || hasCritical
       ? '#f43f5e'
@@ -223,7 +223,7 @@ export function drawHmiScreenCanvas(
   ctx.fillStyle = '#94a3b8';
   ctx.font = '12px monospace';
   ctx.fillText(
-    `MEMBRAN: ${genome.id} (${MATERIAL_SPECS[genome.material].shortLabel})`,
+    `MEMBRANE: ${genome.id} (${MATERIAL_SPECS[genome.material].shortLabel})`,
     26,
     80
   );
@@ -231,7 +231,7 @@ export function drawHmiScreenCanvas(
   ctx.font = 'bold 16px monospace';
   const rpmVal = telemetry ? telemetry.pumpRpm : 2560;
   ctx.fillText(
-    `VFD: ${freqHz.toFixed(1)} Hz | ${rpmVal} RPM | ${plc?.valveControlMode === 'manual' ? 'MANUEL' : 'OTO'}`,
+    `VFD: ${freqHz.toFixed(1)} Hz | ${rpmVal} RPM | ${plc?.valveControlMode === 'manual' ? 'MANUAL' : 'AUTO'}`,
     26,
     101
   );
@@ -240,10 +240,10 @@ export function drawHmiScreenCanvas(
   const fluxStr = (telemetry ? telemetry.fluxLmh : lowFi.flux24hLmh).toFixed(1);
   const tmpStr = (telemetry ? telemetry.tmpBar : feed.operatingTmpBar).toFixed(2);
   const flowStr = telemetry ? telemetry.flowM3Hr.toFixed(1) : lowFi.rejectionPct.toFixed(1);
-  const thirdLabel = telemetry ? 'DEBI m3/sa' : 'GIDERIM %';
+  const thirdLabel = telemetry ? 'FLOW m3/h' : 'REJECTION %';
 
   const boxes = [
-    { label: 'AKI (LMH)', val: fluxStr, color: '#38bdf8' },
+    { label: 'FLUX (LMH)', val: fluxStr, color: '#38bdf8' },
     {
       label: 'TMP (bar)',
       val: tmpStr,
@@ -268,7 +268,7 @@ export function drawHmiScreenCanvas(
   // 5 Live Pneumatic Valve Status Indicators (XV-101..105)
   ctx.fillStyle = '#94a3b8';
   ctx.font = '12px monospace';
-  ctx.fillText('PNOMATIK VANA DURUMU (XV-101 .. XV-105)', 16, 228);
+  ctx.fillText('PNEUMATIC VALVE STATUS (XV-101 .. XV-105)', 16, 228);
 
   const valves: Array<{ code: string; open: boolean }> = [
     { code: 'XV-101', open: telemetry ? telemetry.effectiveValves.feed : mode !== 'backwash' },
@@ -289,7 +289,7 @@ export function drawHmiScreenCanvas(
     ctx.fillText(v.code, vx + 16, 256);
     ctx.fillStyle = v.open ? '#34d399' : '#94a3b8';
     ctx.font = 'bold 12px monospace';
-    ctx.fillText(v.open ? 'ACIK' : 'KAPALI', vx + 18, 274);
+    ctx.fillText(v.open ? 'OPEN' : 'CLOSED', vx + 18, 274);
   });
 
   // Bottom Interactive Touch Prompt / Alarm Ticker
@@ -301,20 +301,20 @@ export function drawHmiScreenCanvas(
   ctx.fillStyle = eStopActive || hasCritical ? '#fecdd3' : '#7dd3fc';
   ctx.font = 'bold 14px monospace';
   if (eStopActive) {
-    ctx.fillText('! ACIL DURDURMA AKTIF — KIRMIZI BUTONU AC', 28, 326);
+    ctx.fillText('! EMERGENCY STOP ACTIVE — RELEASE RED BUTTON', 28, 326);
     ctx.fillStyle = '#fda4af';
     ctx.font = '12px monospace';
-    ctx.fillText('VFD POMPA KESILDI · TUM VANALAR KAPALI', 28, 350);
+    ctx.fillText('VFD PUMP STOPPED · ALL VALVES CLOSED', 28, 350);
   } else if (telemetry && telemetry.alarms.length > 0) {
-    ctx.fillText(`! ${telemetry.alarms[0].code}: INTERLOCK UYARISI`, 28, 326);
+    ctx.fillText(`! ${telemetry.alarms[0].code}: INTERLOCK WARNING`, 28, 326);
     ctx.fillStyle = '#fde68a';
     ctx.font = '12px monospace';
-    ctx.fillText('OPERATOR KONSOLU ICIN EKRANA TIKLA', 28, 350);
+    ctx.fillText('CLICK SCREEN FOR OPERATOR CONSOLE', 28, 350);
   } else {
     ctx.fillText(
       simOverlay
-        ? `GECIRGENLIK: %${simOverlay.permeabilityPct.toFixed(0)} | ARITILAN: ${simOverlay.cumulativePermeateM3.toFixed(1)} m3`
-        : 'HMI KONSOLUNU ACMAK ICIN EKRANA TIKLA',
+        ? `PERMEABILITY: ${simOverlay.permeabilityPct.toFixed(0)}% | TREATED: ${simOverlay.cumulativePermeateM3.toFixed(1)} m3`
+        : 'CLICK SCREEN TO OPEN HMI CONSOLE',
       28,
       326
     );
@@ -322,8 +322,8 @@ export function drawHmiScreenCanvas(
     ctx.font = '12px monospace';
     ctx.fillText(
       simOverlay
-        ? `TIKANMA: %${simOverlay.foulingIndexPct.toFixed(0)} · KONSOL ICIN EKRANA TIKLA`
-        : 'VFD Frekans · Manuel Vana Testi · E-Stop',
+        ? `FOULING: ${simOverlay.foulingIndexPct.toFixed(0)}% · CLICK FOR CONSOLE`
+        : 'VFD Frequency · Manual Valve Test · E-Stop',
       28,
       350
     );
@@ -503,7 +503,7 @@ function createNameplateTexture(genome: MembraneGenome): THREE.CanvasTexture | n
 
   ctx.fillStyle = '#f8fafc';
   ctx.font = 'bold 16px monospace';
-  ctx.fillText(`GENOM: ${genome.id}`, 18, 60);
+  ctx.fillText(`GENOME: ${genome.id}`, 18, 60);
 
   ctx.fillStyle = '#cbd5e1';
   ctx.font = '14px monospace';
@@ -1785,7 +1785,7 @@ export function buildFiltrationMachineCad(
   interactiveControls.push({
     mesh: hmiScreen,
     action: 'hmi',
-    label: '12" Dokunmatik HMI Ekranı — Operatör Konsolunu Aç',
+    label: '12" Touch HMI Screen — Open Operator Console',
     highlightMat: hmiScreenMat,
     baseEmissiveHex: 0x0c4a6e,
   });
@@ -1816,7 +1816,7 @@ export function buildFiltrationMachineCad(
   interactiveControls.push({
     mesh: estopBtn,
     action: 'estop',
-    label: 'Acil Durdurma (E-Stop) — Sistemi Durdur / Sıfırla',
+    label: 'Emergency Stop (E-Stop) — Stop / Reset System',
     highlightMat: estopBtnMat,
     baseEmissiveHex: 0x3b0712,
   });
@@ -1849,7 +1849,7 @@ export function buildFiltrationMachineCad(
   interactiveControls.push({
     mesh: disconnectHandleGroup,
     action: 'disconnect',
-    label: 'Ana Şalter (Main Disconnect) — Enerjiyi Aç / Kes',
+    label: 'Main Disconnect — Power On / Off',
     highlightMat: discSwitchMat,
     baseEmissiveHex: 0x000000,
   });
@@ -2008,8 +2008,8 @@ export function computeMachineCadSpecs(
   const bom: MachineBomItem[] = [
     {
       code: 'SKD-01',
-      name: 'Ana Çelik Şasi, Damlama Tavası & Kazan Portali',
-      spec: '3400 × 1500 mm · RAL 7016 + AISI 304 Tepsi',
+      name: 'Main Steel Frame, Drip Tray & Vessel Gantry',
+      spec: '3400 × 1500 mm · RAL 7016 + AISI 304 Tray',
       material: 'AISI 304 / S235JR',
       qty: 1,
       unitMassKg: 410,
@@ -2017,8 +2017,8 @@ export function computeMachineCadSpecs(
     },
     {
       code: 'UFV-02',
-      name: `8" Basınçlı UF Membran Kazanları (${genome.id})`,
-      spec: `Ø224 × 1620 mm · ASME Sec VIII · PN10 (${sizing.moduleAreaM2} m²/modül)`,
+      name: `8" Pressurized UF Membrane Vessels (${genome.id})`,
+      spec: `Ø224 × 1620 mm · ASME Sec VIII · PN10 (${sizing.moduleAreaM2} m²/module)`,
       material: `FRP + ${matSpec.shortLabel}`,
       qty: vesselCountOnSkid,
       unitMassKg: isCeramicMaterial(genome.material) ? 78 : 54,
@@ -2026,7 +2026,7 @@ export function computeMachineCadSpecs(
     },
     {
       code: 'PMP-03',
-      name: 'VFD Santrifüj Besleme Pompası + IE4 Motor',
+      name: 'VFD Centrifugal Feed Pump + IE4 Motor',
       spec: `${motorPowerKw} kW · 2900 RPM · EN 733 · IP55`,
       material: 'AISI 316L / GG25',
       qty: 1,
@@ -2035,8 +2035,8 @@ export function computeMachineCadSpecs(
     },
     {
       code: 'STR-04',
-      name: 'Simpleks Sepet Ön Filtre (200 µm Elek)',
-      spec: 'DN100 PN16 · Hızlı Açılır Flanşlı Kapak',
+      name: 'Simplex Basket Strainer (200 µm Screen)',
+      spec: 'DN100 PN16 · Quick-Open Flanged Cover',
       material: 'AISI 316L',
       qty: 1,
       unitMassKg: 46,
@@ -2044,8 +2044,8 @@ export function computeMachineCadSpecs(
     },
     {
       code: 'PIP-05',
-      name: 'Süreç Kolektörleri, Flanşlar & Victaulic Kelepçeler',
-      spec: 'Sch 10S · DN100 Besleme / DN80 Permeat / DN65 Tahliye',
+      name: 'Process Headers, Flanges & Victaulic Couplings',
+      spec: 'Sch 10S · DN100 Feed / DN80 Permeate / DN65 Drain',
       material: 'AISI 316L / EPDM',
       qty: 1,
       unitMassKg: 165,
@@ -2053,17 +2053,17 @@ export function computeMachineCadSpecs(
     },
     {
       code: 'VLV-06',
-      name: 'Pnömatik Aktüatörlü Kelebek Vanalar (XV-101..105)',
-      spec: 'DN80/DN65 · Çift Etkili 6 bar · Konum Göstergeli',
-      material: 'AISI 316L / Al-Eloksal',
+      name: 'Pneumatic Butterfly Valves (XV-101..105)',
+      spec: 'DN80/DN65 · Double-Acting 6 bar · Position Indicator',
+      material: 'AISI 316L / Anodized Al',
       qty: 5,
       unitMassKg: 14,
       totalMassKg: 70,
     },
     {
       code: 'INS-07',
-      name: 'Gliserinli Basınç Manometreleri & Akrilik Rotametre',
-      spec: '3× PI (0–6 bar) + FT-101 Değişken Alanlı Debimetre',
+      name: 'Glycerin-Filled Pressure Gauges & Acrylic Rotameter',
+      spec: '3× PI (0–6 bar) + FT-101 Variable-Area Flowmeter',
       material: 'AISI 316L / PMMA',
       qty: 4,
       unitMassKg: 4.5,
@@ -2071,8 +2071,8 @@ export function computeMachineCadSpecs(
     },
     {
       code: 'TNK-08',
-      name: 'Entegre CIP / Geri Yıkama Denge Tankı & Dozaj Pompası',
-      spec: '650 L · Seviye Göstergeli · Kimyasal Dozaj Kafalı',
+      name: 'Integrated CIP / Backwash Buffer Tank & Dosing Pump',
+      spec: '650 L · Level Gauge · Chemical Dosing Head',
       material: 'AISI 316L',
       qty: 1,
       unitMassKg: 92,
@@ -2080,8 +2080,8 @@ export function computeMachineCadSpecs(
     },
     {
       code: 'PLC-09',
-      name: 'IP65 PLC / 12" Dokunmatik HMI Otomasyon Panosu',
-      spec: 'NEMA 4X · E-Stop · Ana Şalter · 3 Renkli İkaz Kulesi',
+      name: 'IP65 PLC / 12" Touch HMI Automation Panel',
+      spec: 'NEMA 4X · E-Stop · Main Switch · 3-Color Stack Light',
       material: 'AISI 304',
       qty: 1,
       unitMassKg: 84,
@@ -2125,10 +2125,10 @@ export function computeMachineCadSpecs(
  */
 export function exportMachineBomCsv(specs: MachineCadSpecs): string {
   const header = [
-    `# HidroLab 1:1 Uretim Makinesi BOM - ${specs.machineModelCode}`,
-    `# Aktif Membran: ${specs.activeMembraneId} (${specs.membraneMaterialLabel})`,
-    `# Boyutlar (mm): ${specs.dimensionsMm.length}x${specs.dimensionsMm.width}x${specs.dimensionsMm.height} | Bos Kutle: ${specs.dryWeightKg} kg | Isletme Kutlesi: ${specs.operatingWeightKg} kg`,
-    'Kod,Bilesen,Teknik_Ozellik,Malzeme,Adet,Birim_Kutle_kg,Toplam_Kutle_kg',
+    `# HidroLab 1:1 Production Machine BOM - ${specs.machineModelCode}`,
+    `# Active Membrane: ${specs.activeMembraneId} (${specs.membraneMaterialLabel})`,
+    `# Dimensions (mm): ${specs.dimensionsMm.length}x${specs.dimensionsMm.width}x${specs.dimensionsMm.height} | Dry Mass: ${specs.dryWeightKg} kg | Operating Mass: ${specs.operatingWeightKg} kg`,
+    'Code,Component,Specification,Material,Qty,Unit_Mass_kg,Total_Mass_kg',
   ];
   const rows = specs.bom.map(
     (b) =>

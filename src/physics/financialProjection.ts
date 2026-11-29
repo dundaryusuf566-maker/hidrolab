@@ -111,10 +111,10 @@ function classifyRoiRating(paybackYears: number | null, annualNetSavingsUsd: num
 function formatYearsMonths(years: number): string {
   const wholeYears = Math.floor(years);
   const remMonths = Math.round((years - wholeYears) * 12);
-  if (remMonths === 12) return `${wholeYears + 1} yıl`;
-  if (wholeYears <= 0) return `${Math.max(remMonths, 1)} ay`;
-  if (remMonths === 0) return `${wholeYears} yıl`;
-  return `${wholeYears} yıl ${remMonths} ay`;
+  if (remMonths === 12) return `${wholeYears + 1} yr`;
+  if (wholeYears <= 0) return `${Math.max(remMonths, 1)} mo`;
+  if (remMonths === 0) return `${wholeYears} yr`;
+  return `${wholeYears} yr ${remMonths} mo`;
 }
 
 /**
@@ -189,43 +189,43 @@ export function computeFinancialProjection(
   const opexBreakdown: OpexCostComponent[] = [
     {
       key: 'energy',
-      label: 'Enerji Tüketimi (Pompa & Parlatma)',
+      label: 'Energy (Pumps & Polishing)',
       annualUsd: annualEnergyCostUsd,
       monthlyUsd: Math.round(annualEnergyCostUsd / 12),
       sharePct: energySharePct,
-      detail: `${annualEnergyMwh.toLocaleString('tr-TR')} MWh/yıl · $${electricityTariffUsdKwh.toFixed(2)}/kWh`,
+      detail: `${annualEnergyMwh.toLocaleString('en-US')} MWh/yr · $${electricityTariffUsdKwh.toFixed(2)}/kWh`,
     },
     {
       key: 'membrane',
-      label: 'Membran Ömrü Yenileme Rezervi',
+      label: 'Membrane Life Replacement Reserve',
       annualUsd: annualMembraneReplacementUsd,
       monthlyUsd: Math.round(annualMembraneReplacementUsd / 12),
       sharePct: membraneSharePct,
-      detail: `${membraneLifetimeDays.toLocaleString('tr-TR')} gün (${membraneLifetimeYears.toFixed(2)} yıl) ömür bazlı`,
+      detail: `based on ${membraneLifetimeDays.toLocaleString('en-US')} days (${membraneLifetimeYears.toFixed(2)} yr) life`,
     },
     {
       key: 'labor',
-      label: 'Bakım, İşçilik & Otomasyon',
+      label: 'Maintenance, Labor & Automation',
       annualUsd: annualMaintenanceLaborUsd,
       monthlyUsd: Math.round(annualMaintenanceLaborUsd / 12),
       sharePct: laborSharePct,
-      detail: `${economics.ufSkidCount} skid · 355 gün/yıl işletme`,
+      detail: `${economics.ufSkidCount} skids · 355 operating days/yr`,
     },
     {
       key: 'chemical',
-      label: 'Kimyasal (Koagülant & CIP)',
+      label: 'Chemicals (Coagulant & CIP)',
       annualUsd: annualChemicalCostUsd,
       monthlyUsd: Math.round(annualChemicalCostUsd / 12),
       sharePct: chemicalSharePct,
-      detail: `${config.coagulantDoseMgL} mg/L PAC + ${poreFatigue.effectiveCipIntervalDays} gün CIP`,
+      detail: `${config.coagulantDoseMgL} mg/L PAC + CIP every ${poreFatigue.effectiveCipIntervalDays} days`,
     },
     {
       key: 'sludge',
-      label: 'Çamur & Konsantre Bertarafı',
+      label: 'Sludge & Concentrate Disposal',
       annualUsd: annualSludgeDisposalUsd,
       monthlyUsd: Math.round(annualSludgeDisposalUsd / 12),
       sharePct: sludgeSharePct,
-      detail: `Giriş TSS ${twinState.inletTssMgL} mg/L bazlı`,
+      detail: `based on inlet TSS ${twinState.inletTssMgL} mg/L`,
     },
   ];
 
@@ -265,7 +265,7 @@ export function computeFinancialProjection(
 
     return {
       month,
-      label: `Ay ${month}`,
+      label: `Month ${month}`,
       cumulativeOpexUsd,
       cumulativeEnergyUsd,
       cumulativeMembraneReserveUsd,
@@ -322,22 +322,22 @@ export function computeFinancialProjection(
   const sensitivityScenarios: RoiSensitivityScenario[] = [
     buildScenario(
       'baseline',
-      'Mevcut İşletme',
-      `$${electricityTariffUsdKwh.toFixed(2)}/kWh · ${membraneLifetimeDays.toLocaleString('tr-TR')} gün ömür`,
+      'Current Operation',
+      `$${electricityTariffUsdKwh.toFixed(2)}/kWh · ${membraneLifetimeDays.toLocaleString('en-US')}-day life`,
       electricityTariffUsdKwh,
       membraneLifetimeDays
     ),
     buildScenario(
       'energy_surge',
-      'Elektrik Tarifesi +%25',
-      `$${(electricityTariffUsdKwh * 1.25).toFixed(2)}/kWh · aynı membran ömrü`,
+      'Electricity Tariff +25%',
+      `$${(electricityTariffUsdKwh * 1.25).toFixed(2)}/kWh · same membrane life`,
       electricityTariffUsdKwh * 1.25,
       membraneLifetimeDays
     ),
     buildScenario(
       'short_life_shock',
-      'Ağır Şok / Kısa Ömür',
-      `$${electricityTariffUsdKwh.toFixed(2)}/kWh · ${stressedLifeDays.toLocaleString('tr-TR')} gün ömür`,
+      'Heavy Shock / Short Life',
+      `$${electricityTariffUsdKwh.toFixed(2)}/kWh · ${stressedLifeDays.toLocaleString('en-US')}-day life`,
       electricityTariffUsdKwh,
       stressedLifeDays
     ),
@@ -346,18 +346,18 @@ export function computeFinancialProjection(
   // 8. Engineering Insight
   const dominantCostDriver =
     annualEnergyCostUsd >= annualMembraneReplacementUsd
-      ? `enerji tüketimi (%${energySharePct.toFixed(1)}, ${twinState.specificEnergyKwhM3.toFixed(2)} kWh/m³)`
-      : `membran yenileme rezervi (%${membraneSharePct.toFixed(1)}, ${membraneLifetimeDays.toLocaleString('tr-TR')} gün ömür)`;
+      ? `energy use (${energySharePct.toFixed(1)}%, ${twinState.specificEnergyKwhM3.toFixed(2)} kWh/m³)`
+      : `membrane replacement reserve (${membraneSharePct.toFixed(1)}%, ${membraneLifetimeDays.toLocaleString('en-US')}-day life)`;
 
   let financialInsight: string;
   if (estimatedPaybackYears !== null) {
     financialInsight =
-      `1 yıllık $${annualOpex1YrUsd.toLocaleString('tr-TR')} OPEX bütçesinin %${energyPlusMembraneSharePct.toFixed(1)}’i enerji ve membran ömrü amortismanından oluşuyor; baskın maliyet sürücüsü ${dominantCostDriver}. ` +
-      `Yıllık $${annualNetSavingsUsd.toLocaleString('tr-TR')} net tasarruf ile $${totalCapexUsd.toLocaleString('tr-TR')} yatırımın tahmini geri dönüş süresi ${formatYearsMonths(estimatedPaybackYears)} (1. yıl ROI %${firstYearRoiPct.toFixed(1)}).`;
+      `Energy and membrane-life amortization make up ${energyPlusMembraneSharePct.toFixed(1)}% of the 1-year $${annualOpex1YrUsd.toLocaleString('en-US')} OPEX budget; the dominant cost driver is ${dominantCostDriver}. ` +
+      `With $${annualNetSavingsUsd.toLocaleString('en-US')} net savings per year, the $${totalCapexUsd.toLocaleString('en-US')} investment pays back in about ${formatYearsMonths(estimatedPaybackYears)} (year-1 ROI ${firstYearRoiPct.toFixed(1)}%).`;
   } else {
     financialInsight =
-      `Mevcut $${inputs.waterValueUsdM3.toFixed(2)}/m³ su değeri ve deşarj uyumu altında yıllık OPEX ($${annualOpex1YrUsd.toLocaleString('tr-TR')}) brüt su kazancını ($${annualGrossBenefitUsd.toLocaleString('tr-TR')}) aşıyor. ` +
-      `Geri kazanım uyumu için parlatma kademesini (NF/RO) etkinleştirin veya ${dominantCostDriver} kalemini iyileştirin.`;
+      `At the current $${inputs.waterValueUsdM3.toFixed(2)}/m³ water value and discharge compliance, annual OPEX ($${annualOpex1YrUsd.toLocaleString('en-US')}) exceeds the gross water benefit ($${annualGrossBenefitUsd.toLocaleString('en-US')}). ` +
+      `Enable the polishing stage (NF/RO) for reuse compliance, or reduce ${dominantCostDriver}.`;
   }
 
   return {

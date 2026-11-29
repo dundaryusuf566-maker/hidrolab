@@ -24,30 +24,30 @@ const RATING_META: Record<
 > = {
   optimal: {
     symbol: '●',
-    label: 'Uzun Ömürlü (Endüstriyel Hedef)',
+    label: 'Long-Lived (Industrial Target)',
     toneClass: 'text-emerald-700',
   },
   moderate: {
     symbol: '●',
-    label: 'Standart İşletme Ömrü',
+    label: 'Standard Service Life',
     toneClass: 'text-sky-700',
   },
   accelerated: {
     symbol: '▲',
-    label: 'Hızlanmış Gözenek Yorgunluğu',
+    label: 'Accelerated Pore Fatigue',
     toneClass: 'text-amber-700',
   },
   critical: {
     symbol: '✖',
-    label: 'Kritik Yorgunluk — Erken Değişim Riski',
+    label: 'Critical Fatigue — Early Replacement Risk',
     toneClass: 'text-rose-700',
   },
 };
 
 const MECHANISM_LABELS: Record<PoreFatigueMechanism, string> = {
-  irreversible_fouling: 'Kalıcı İç Gözenek Tıkanması',
-  chemical_cip: 'Kimyasal CIP Oksidasyonu (NaOCl)',
-  cyclic_hydraulic: 'Hidrolik Basınç & Geri Yıkama Çevrimi',
+  irreversible_fouling: 'Irreversible Internal Pore Clogging',
+  chemical_cip: 'Chemical CIP Oxidation (NaOCl)',
+  cyclic_hydraulic: 'Hydraulic Pressure & Backwash Cycling',
 };
 
 export const PoreFatigueCard: React.FC<PoreFatigueCardProps> = ({
@@ -130,7 +130,7 @@ export const PoreFatigueCard: React.FC<PoreFatigueCardProps> = ({
       sharePct: analysis.foulingSharePct,
       limitDays: analysis.foulingLimitDays,
       barColor: 'bg-sky-700',
-      detail: `Koniklik ${genome.taperRatio.toFixed(2)}× · Kıvrımlılık ${genome.tortuosity.toFixed(2)}`,
+      detail: `Taper ${genome.taperRatio.toFixed(2)}× · Tortuosity ${genome.tortuosity.toFixed(2)}`,
     },
     {
       key: 'chemical_cip',
@@ -138,7 +138,7 @@ export const PoreFatigueCard: React.FC<PoreFatigueCardProps> = ({
       sharePct: analysis.chemicalSharePct,
       limitDays: analysis.chemicalLimitDays,
       barColor: 'bg-amber-600',
-      detail: `${analysis.chlorineExposurePpmHrYr.toLocaleString('tr-TR')} / ${(
+      detail: `${analysis.chlorineExposurePpmHrYr.toLocaleString('en-US')} / ${(
         analysis.materialChlorineBudgetPpmHr / 1000
       ).toFixed(0)}k ppm·s`,
     },
@@ -148,7 +148,7 @@ export const PoreFatigueCard: React.FC<PoreFatigueCardProps> = ({
       sharePct: analysis.mechanicalSharePct,
       limitDays: analysis.mechanicalLimitDays,
       barColor: 'bg-slate-700',
-      detail: `Çevrim Gerilimi %${analysis.cyclicStressRatioPct.toFixed(1)} · ${analysis.cumulativeBackwashCyclesToEol.toLocaleString('tr-TR')} BW`,
+      detail: `Cyclic Stress ${analysis.cyclicStressRatioPct.toFixed(1)}% · ${analysis.cumulativeBackwashCyclesToEol.toLocaleString('en-US')} BW`,
     },
   ];
 
@@ -170,13 +170,13 @@ export const PoreFatigueCard: React.FC<PoreFatigueCardProps> = ({
           <ShieldAlert className="w-4 h-4 text-sky-700 shrink-0 mt-0.5" />
           <div>
             <h2 className="text-sm font-semibold text-slate-900">
-              Gözenek Yorgunluk Analizi
+              Pore Fatigue Analysis
             </h2>
             <p className="text-xs text-slate-500 mt-0.5 font-mono tabular-nums">
               {genome.id} ({materialLabel}) · d_p {genome.poreDiameterNm.toFixed(0)} nm · σ{' '}
-              {genome.poreSizeSigma.toFixed(2)} · Koniklik {genome.taperRatio.toFixed(2)}× · Besleme:{' '}
+              {genome.poreSizeSigma.toFixed(2)} · Taper {genome.taperRatio.toFixed(2)}× · Feed:{' '}
               {feed.shortName}
-              {cfdGuided ? ' · CFD Tıkanma Kalibrasyonu Aktif' : ''}
+              {cfdGuided ? ' · CFD Fouling Calibration Active' : ''}
             </p>
           </div>
         </div>
@@ -186,7 +186,7 @@ export const PoreFatigueCard: React.FC<PoreFatigueCardProps> = ({
             {ratingMeta.symbol} {ratingMeta.label}
           </div>
           <div className="text-[11px] font-mono tabular-nums text-slate-500 mt-0.5">
-            Baskın Mekanizma: {MECHANISM_LABELS[analysis.dominantMechanism]}
+            Dominant Mechanism: {MECHANISM_LABELS[analysis.dominantMechanism]}
           </div>
         </div>
       </div>
@@ -195,38 +195,38 @@ export const PoreFatigueCard: React.FC<PoreFatigueCardProps> = ({
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
         <div className="border border-slate-200 bg-slate-50 px-3.5 py-3">
           <div className="text-[11px] font-medium text-slate-500">
-            Beklenen Gözenek Ömrü (Aktif Yük)
+            Expected Pore Lifetime (Active Load)
           </div>
           <div className="mt-1 flex items-baseline">
             <span
               data-testid="fatigue-lifetime-days"
               className="text-2xl font-mono font-semibold tabular-nums text-slate-900"
             >
-              {analysis.expectedLifetimeDays.toLocaleString('tr-TR')}
+              {analysis.expectedLifetimeDays.toLocaleString('en-US')}
             </span>
-            <span className="text-xs font-mono text-slate-500 ml-1.5">gün</span>
+            <span className="text-xs font-mono text-slate-500 ml-1.5">days</span>
           </div>
           <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-600">
-            ≈ <strong className="text-slate-900">{analysis.expectedLifetimeYears.toFixed(2)} yıl</strong> ·
-            Eşik %{analysis.eolIntegrityThresholdPct} bütünlük
+            ≈ <strong className="text-slate-900">{analysis.expectedLifetimeYears.toFixed(2)} yr</strong> ·
+            Threshold {analysis.eolIntegrityThresholdPct}% integrity
           </div>
         </div>
 
         <div className="border border-slate-200 bg-white px-3.5 py-3">
           <div className="text-[11px] font-medium text-slate-500">
-            Tipik Atık Su Yükü Referansı (1.0×)
+            Typical Wastewater Load Reference (1.0×)
           </div>
           <div className="mt-1 flex items-baseline">
             <span
               data-testid="fatigue-typical-days"
               className="text-2xl font-mono font-semibold tabular-nums text-sky-800"
             >
-              {analysis.typicalLoadLifetimeDays.toLocaleString('tr-TR')}
+              {analysis.typicalLoadLifetimeDays.toLocaleString('en-US')}
             </span>
-            <span className="text-xs font-mono text-slate-400 ml-1.5">gün</span>
+            <span className="text-xs font-mono text-slate-400 ml-1.5">days</span>
           </div>
           <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-500">
-            Aktif Şok ({activeShockLoadFactor.toFixed(1)}×):{' '}
+            Active Shock ({activeShockLoadFactor.toFixed(1)}×):{' '}
             <strong
               className={
                 analysis.lifetimeDeltaVsTypicalPct < -5
@@ -237,15 +237,15 @@ export const PoreFatigueCard: React.FC<PoreFatigueCardProps> = ({
               }
             >
               {analysis.lifetimeDeltaVsTypicalPct === 0
-                ? 'Baz Senaryo'
-                : `${analysis.lifetimeDeltaVsTypicalPct > 0 ? '+' : '-'}%${Math.abs(analysis.lifetimeDeltaVsTypicalPct).toFixed(1)}`}
+                ? 'Base Scenario'
+                : `${analysis.lifetimeDeltaVsTypicalPct > 0 ? '+' : '-'}${Math.abs(analysis.lifetimeDeltaVsTypicalPct).toFixed(1)}%`}
             </strong>
           </div>
         </div>
 
         <div className="border border-slate-200 bg-white px-3.5 py-3">
           <div className="text-[11px] font-medium text-slate-500">
-            Kimyasal CIP Sıklığı &amp; Klor Bütçesi
+            Chemical CIP Frequency &amp; Chlorine Budget
           </div>
           <div className="mt-1 flex items-baseline">
             <span
@@ -254,26 +254,25 @@ export const PoreFatigueCard: React.FC<PoreFatigueCardProps> = ({
             >
               {analysis.effectiveCipIntervalDays.toFixed(1)}
             </span>
-            <span className="text-xs font-mono text-slate-400 ml-1.5">gün / CIP</span>
+            <span className="text-xs font-mono text-slate-400 ml-1.5">days / CIP</span>
           </div>
           <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-500">
-            Ömür Boyu {analysis.cumulativeCipCyclesToEol} CIP · Klor %{chlorineUtilPct.toFixed(0)}
+            Lifetime {analysis.cumulativeCipCyclesToEol} CIP · Chlorine {chlorineUtilPct.toFixed(0)}%
           </div>
         </div>
 
         <div className="border border-slate-200 bg-white px-3.5 py-3">
           <div className="text-[11px] font-medium text-slate-500">
-            Özgül Kirlilik Yükü &amp; Hidrolik Çevrim
+            Specific Pollution Load &amp; Hydraulic Cycling
           </div>
           <div className="mt-1 flex items-baseline">
             <span className="text-2xl font-mono font-semibold tabular-nums text-slate-900">
               {analysis.dailyPollutionLoadKgM2.toFixed(2)}
             </span>
-            <span className="text-xs font-mono text-slate-400 ml-1.5">kg/m²·gün</span>
+            <span className="text-xs font-mono text-slate-400 ml-1.5">kg/m²·day</span>
           </div>
           <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-500">
-            {analysis.cumulativeBackwashCyclesToEol.toLocaleString('tr-TR')} geri yıkama · Gerilim %
-            {analysis.cyclicStressRatioPct.toFixed(0)}
+            {analysis.cumulativeBackwashCyclesToEol.toLocaleString('en-US')} backwashes · Stress {analysis.cyclicStressRatioPct.toFixed(0)}%
           </div>
         </div>
       </div>
@@ -285,10 +284,10 @@ export const PoreFatigueCard: React.FC<PoreFatigueCardProps> = ({
           <div className="space-y-3">
             <div className="flex items-baseline justify-between">
               <h3 className="text-xs font-semibold text-slate-900">
-                Palmgren–Miner Yorgunluk Dağılımı
+                Palmgren–Miner Fatigue Breakdown
               </h3>
               <span className="text-[11px] font-mono text-slate-500">
-                Mekanizma Payı / Bireysel Limit
+                Mechanism Share / Individual Limit
               </span>
             </div>
 
@@ -306,9 +305,9 @@ export const PoreFatigueCard: React.FC<PoreFatigueCardProps> = ({
                         {m.label}
                       </span>
                       <span className="font-mono tabular-nums text-[11px] text-slate-700 whitespace-nowrap shrink-0">
-                        <strong>%{m.sharePct.toFixed(1)}</strong> ·{' '}
+                        <strong>{m.sharePct.toFixed(1)}%</strong> ·{' '}
                         <span className="text-slate-500">
-                          {m.limitDays.toLocaleString('tr-TR')} gün
+                          {m.limitDays.toLocaleString('en-US')} days
                         </span>
                       </span>
                     </div>
@@ -331,10 +330,10 @@ export const PoreFatigueCard: React.FC<PoreFatigueCardProps> = ({
           <div className="pt-3 border-t border-slate-200 space-y-2">
             <div className="flex items-baseline justify-between">
               <h3 className="text-xs font-semibold text-slate-900">
-                Atık Su Kirlilik Yükü Senaryoları
+                Wastewater Pollution Load Scenarios
               </h3>
               <span className="text-[10px] text-slate-500">
-                Tıklayarak aktif yüke uygula
+                Click to apply as active load
               </span>
             </div>
 
@@ -355,11 +354,11 @@ export const PoreFatigueCard: React.FC<PoreFatigueCardProps> = ({
                   >
                     <div className="text-[11px] font-semibold whitespace-nowrap">{sc.label}</div>
                     <div className="mt-1 font-mono tabular-nums text-sm font-bold text-slate-900">
-                      {sc.expectedDays.toLocaleString('tr-TR')}{' '}
-                      <span className="text-[10px] font-normal text-slate-500">gün</span>
+                      {sc.expectedDays.toLocaleString('en-US')}{' '}
+                      <span className="text-[10px] font-normal text-slate-500">days</span>
                     </div>
                     <div className="mt-0.5 text-[10px] font-mono tabular-nums text-slate-500">
-                      TSS {sc.tssMgL} · KOİ {sc.codMgL}
+                      TSS {sc.tssMgL} · COD {sc.codMgL}
                     </div>
                   </button>
                 );
@@ -373,16 +372,16 @@ export const PoreFatigueCard: React.FC<PoreFatigueCardProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
             <div>
               <h3 className="text-xs font-semibold text-slate-900">
-                Ömür Boyu Gözenek Bütünlüğü &amp; Kalıcı Tıkanma Projeksiyonu
+                Lifetime Pore Integrity &amp; Irreversible Clogging Projection
               </h3>
               <p className="text-[11px] text-slate-500">
-                Kümülatif yorgunluk altında yapısal/hidrolik bütünlük düşüşü ve değişim eşiği (EOL)
+                Structural/hydraulic integrity decline under cumulative fatigue and the replacement threshold (EOL)
               </p>
             </div>
             <div className="flex items-center gap-3 text-[11px] font-mono">
-              <span className="text-sky-700 font-semibold">━ Bütünlük (%)</span>
-              <span className="text-amber-700 font-medium">╌ Kalıcı Tıkanma (%)</span>
-              <span className="text-rose-700">┆ EOL (%{analysis.eolIntegrityThresholdPct})</span>
+              <span className="text-sky-700 font-semibold">━ Integrity (%)</span>
+              <span className="text-amber-700 font-medium">╌ Irreversible Clogging (%)</span>
+              <span className="text-rose-700">┆ EOL ({analysis.eolIntegrityThresholdPct}%)</span>
             </div>
           </div>
 
@@ -391,7 +390,7 @@ export const PoreFatigueCard: React.FC<PoreFatigueCardProps> = ({
             viewBox={`0 0 ${chartGeom.width} ${chartGeom.height}`}
             className="w-full h-auto block"
             role="img"
-            aria-label="Seçilen membran gözenek yapısının gün cinsinden yorgunluk ve bütünlük düşüş grafiği"
+            aria-label="Fatigue and integrity decline of the selected membrane's pore structure over days"
           >
             {/* Horizontal gridlines & Y ticks */}
             {[0, 25, 50, 75, 100].map((val) => {
@@ -414,7 +413,7 @@ export const PoreFatigueCard: React.FC<PoreFatigueCardProps> = ({
                     fontSize="10"
                     fontFamily="monospace"
                   >
-                    %{val}
+                    {val}%
                   </text>
                 </g>
               );
@@ -439,7 +438,7 @@ export const PoreFatigueCard: React.FC<PoreFatigueCardProps> = ({
               fontWeight="600"
               fontFamily="monospace"
             >
-              Değişim Eşiği (%{analysis.eolIntegrityThresholdPct})
+              Replacement Threshold ({analysis.eolIntegrityThresholdPct}%)
             </text>
 
             {/* Usable service life envelope shading */}
@@ -493,7 +492,7 @@ export const PoreFatigueCard: React.FC<PoreFatigueCardProps> = ({
               fontWeight="700"
               fontFamily="monospace"
             >
-              EOL: {analysis.expectedLifetimeDays.toLocaleString('tr-TR')} gün
+              EOL: {analysis.expectedLifetimeDays.toLocaleString('en-US')} days
             </text>
 
             {/* X-Axis Day Ticks */}
@@ -513,7 +512,7 @@ export const PoreFatigueCard: React.FC<PoreFatigueCardProps> = ({
                 fontSize="10"
                 fontFamily="monospace"
               >
-                {dayTick.toLocaleString('tr-TR')} g
+                {dayTick.toLocaleString('en-US')} g
               </text>
             ))}
           </svg>
@@ -522,7 +521,7 @@ export const PoreFatigueCard: React.FC<PoreFatigueCardProps> = ({
 
       {/* Concise Engineering Takeaway Footer */}
       <div className="pt-3 border-t border-slate-200 text-xs text-slate-600 leading-relaxed">
-        <span className="font-semibold text-slate-900">Mühendislik Değerlendirmesi: </span>
+        <span className="font-semibold text-slate-900">Engineering Assessment: </span>
         {analysis.engineeringInsight}
       </div>
     </section>

@@ -896,13 +896,13 @@ export const MachineCadViewport3D = React.forwardRef<
             data-testid="machine-cabinet-hover-tip"
             className="pointer-events-none absolute bottom-3 left-3 px-3 py-1.5 bg-slate-900/95 border border-slate-700 text-[11px] font-mono text-slate-100"
           >
-            [Tıkla] {hoveredControl.label}
+            [Click] {hoveredControl.label}
           </div>
         )}
 
         {contextLost && (
           <div className="absolute inset-0 flex items-center justify-center bg-slate-100 text-xs text-slate-700 font-medium">
-            WebGL bağlamı yeniden başlatılıyor...
+            Restarting WebGL context...
           </div>
         )}
       </div>

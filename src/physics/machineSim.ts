@@ -28,38 +28,38 @@ export interface MachineFaultSpec {
 export const MACHINE_FAULT_CATALOG: MachineFaultSpec[] = [
   {
     id: 'none',
-    label: 'Normal İşletme',
+    label: 'Normal Operation',
     shortLabel: 'Normal',
     severity: 'none',
-    description: 'Tüm mekanik, hidrolik ve sensör alt sistemleri nominal aralıkta.',
+    description: 'All mechanical, hydraulic and sensor subsystems are within nominal range.',
   },
   {
     id: 'fiber_break',
-    label: 'Membran Fiber Kopması',
-    shortLabel: 'Fiber Kopması',
+    label: 'Membrane Fiber Break',
+    shortLabel: 'Fiber Break',
     severity: 'critical',
-    description: 'V-01 kartuşunda fiber yırtılması — giderim çöker, çıkış bulanıklığı/AKM fırlar.',
+    description: 'Fiber rupture in the V-01 cartridge — rejection collapses, effluent turbidity/TSS spikes.',
   },
   {
     id: 'feed_shock',
-    label: 'Ani KOİ / AKM Şoku (2.4×)',
-    shortLabel: 'Kirlilik Şoku',
+    label: 'Sudden COD / TSS Shock (2.4×)',
+    shortLabel: 'Pollution Shock',
     severity: 'warning',
-    description: 'Ham besleme hattında ani organik/askıda katı yük dalgası — hızlı kek ve TMP artışı.',
+    description: 'Sudden organic/suspended-solids surge in the raw feed — rapid cake build-up and TMP rise.',
   },
   {
     id: 'strainer_clog',
-    label: 'Ön Filtre Tıkanması / Kavitasyon',
+    label: 'Strainer Clog / Cavitation',
     shortLabel: 'Kavitasyon',
     severity: 'critical',
-    description: '200 µm sepet ön filtre tıkandı — emiş vakumu düşer, debi %38 çöker, pompa kavitasyona girer.',
+    description: '200 µm basket strainer clogged — suction vacuum drops, flow falls 38%, the pump cavitates.',
   },
   {
     id: 'sensor_drift',
-    label: 'TMP Sensör Sapması (+0.72 bar)',
-    shortLabel: 'Sensör Sapması',
+    label: 'TMP Sensor Drift (+0.72 bar)',
+    shortLabel: 'Sensor Drift',
     severity: 'warning',
-    description: 'PT-101/102 fark basınç transmitteri kalibrasyon kayması — sahte yüksek TMP okuması.',
+    description: 'PT-101/102 differential pressure transmitter calibration drift — false high TMP reading.',
   },
 ];
 
@@ -455,7 +455,7 @@ export function stepMachineSimulation(
         pointEvent = 'cip';
         lastCycleEvent = {
           mode: 'cip',
-          message: `Otomatik CIP başlatıldı (Geçirgenlik %${nextPermPct.toFixed(0)} ≤ %${params.autoCipPermThresholdPct})`,
+          message: `Automatic CIP started (permeability ${nextPermPct.toFixed(0)}% ≤ ${params.autoCipPermThresholdPct}%)`,
           atMin: Number(nextMin.toFixed(1)),
         };
       } else if (estTmp >= params.autoBackwashTmpBar && rev > 0.08) {
@@ -465,7 +465,7 @@ export function stepMachineSimulation(
         pointEvent = 'backwash';
         lastCycleEvent = {
           mode: 'backwash',
-          message: `Otomatik Geri Yıkama başlatıldı (TMP ${estTmp.toFixed(2)} bar ≥ ${params.autoBackwashTmpBar.toFixed(1)} bar)`,
+          message: `Automatic backwash started (TMP ${estTmp.toFixed(2)} bar ≥ ${params.autoBackwashTmpBar.toFixed(1)} bar)`,
           atMin: Number(nextMin.toFixed(1)),
         };
       }
@@ -561,25 +561,25 @@ export function mergeDynamicTelemetry(
     alarms.push({
       code: 'ALM-FBR-BRK',
       severity: 'critical',
-      message: `KRİTİK: Membran fiber kopması! Çıkış bulanıklığı ${sim.effluentTurbidityNtu.toFixed(1)} NTU (TSS ${sim.effluentTssMgL} mg/L) — Permeat tahliyeye yönlendirildi.`,
+      message: `CRITICAL: membrane fiber break! Effluent turbidity ${sim.effluentTurbidityNtu.toFixed(1)} NTU (TSS ${sim.effluentTssMgL} mg/L) — permeate diverted to drain.`,
     });
   } else if (sim.activeFault === 'strainer_clog') {
     alarms.push({
       code: 'ALM-PMP-CAV',
       severity: 'critical',
-      message: `KRİTİK: 200 µm ön filtre tıkalı — Pompa emiş vakumu düştü, kavitasyon riski! Debi %38 azaldı.`,
+      message: `CRITICAL: 200 µm strainer clogged — pump suction vacuum dropped, cavitation risk! Flow down 38%.`,
     });
   } else if (sim.activeFault === 'feed_shock') {
     alarms.push({
       code: 'WRN-FEED-SHK',
       severity: 'warning',
-      message: `UYARI: Ham beslemede 2.4× ani KOİ/AKM şoku (TSS ${sim.inletTssMgL} mg/L) — Hızlandırılmış tıkanma aktif.`,
+      message: `WARNING: 2.4× sudden COD/TSS shock in raw feed (TSS ${sim.inletTssMgL} mg/L) — accelerated fouling active.`,
     });
   } else if (sim.activeFault === 'sensor_drift') {
     alarms.push({
       code: 'WRN-SNS-DRF',
       severity: 'warning',
-      message: `UYARI: PT-101/102 fark basınç transmitteri +0.72 bar sapma gösteriyor — Kalibrasyon gerekli.`,
+      message: `WARNING: PT-101/102 differential pressure transmitter drifting +0.72 bar — calibration required.`,
     });
   }
 
@@ -587,14 +587,14 @@ export function mergeDynamicTelemetry(
     alarms.push({
       code: 'WRN-HI-TMP',
       severity: 'warning',
-      message: `Yüksek TMP (${sim.effectiveTmpBar.toFixed(2)} bar) — Membran tıkanması arttı, geri yıkama önerilir.`,
+      message: `High TMP (${sim.effectiveTmpBar.toFixed(2)} bar) — membrane fouling increased, backwash recommended.`,
     });
   }
   if (sim.permeabilityPct < 55 && !alarms.some((a) => a.code === 'WRN-LOW-PERM')) {
     alarms.push({
       code: 'WRN-LOW-PERM',
       severity: 'warning',
-      message: `Membran geçirgenliği düştü (%${sim.permeabilityPct.toFixed(0)}) — Kimyasal CIP önerilir.`,
+      message: `Membrane permeability dropped (${sim.permeabilityPct.toFixed(0)}%) — chemical CIP recommended.`,
     });
   }
 
@@ -618,9 +618,9 @@ export function mergeDynamicTelemetry(
       : plc.operatingMode;
   const statusLabel =
     sim.activeFault === 'fiber_break'
-      ? 'KRİTİK: Fiber Kopması (Bulanıklık)'
+      ? 'CRITICAL: Fiber Break (Turbidity)'
       : sim.activeFault === 'strainer_clog'
-        ? 'KRİTİK: Ön Filtre Tıkalı / Kavitasyon'
+        ? 'CRITICAL: Strainer Clogged / Cavitation'
         : base.statusLabel;
 
   return {

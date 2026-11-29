@@ -494,7 +494,7 @@ export default function App() {
     setCustomFeed(nextCustom);
     setFeedId('custom');
     resetLab(nextCustom, populationSize, weights);
-    showSessionNotice(`Özel atık su profili uygulandı (${nextCustom.tssMgL} mg/L TSS · ${nextCustom.codMgL} mg/L KOİ)`);
+    showSessionNotice(`Custom wastewater profile applied (${nextCustom.tssMgL} mg/L TSS · ${nextCustom.codMgL} mg/L COD)`);
   };
 
   const handleExportProjectJson = () => {
@@ -516,7 +516,7 @@ export default function App() {
       materialCostOverrides: materialCosts,
       allowedMaterials,
     });
-    const filename = `hidrolab-proje-g${generation}-${feedId}.json`;
+    const filename = `hidrolab-project-g${generation}-${feedId}.json`;
     const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -526,13 +526,13 @@ export default function App() {
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    showSessionNotice(`Proje kaydedildi: ${filename}`);
+    showSessionNotice(`Project saved: ${filename}`);
   };
 
   const handleImportProjectJson = (raw: string) => {
     const restored = parseProjectSession(raw);
     if (!restored) {
-      showSessionNotice('Geçersiz proje dosyası (hidrolab-project-v1 JSON bekleniyor).');
+      showSessionNotice('Invalid project file (expected hidrolab-project-v1 JSON).');
       return;
     }
     setIsEvolving(false);
@@ -570,7 +570,7 @@ export default function App() {
     solverRef.current = freshSolver;
     setCfdResult(chosen.cfd ?? extractCfdValidation(freshSolver));
     setRenderTick((t) => t + 1);
-    showSessionNotice(`Proje yüklendi: Nesil #${restored.generation} · ${chosen.genome.id}`);
+    showSessionNotice(`Project loaded: Generation #${restored.generation} · ${chosen.genome.id}`);
   };
 
   const handlePopulationSizeChange = (newSize: number) => {
@@ -606,8 +606,8 @@ export default function App() {
     const changed = Object.keys(applied).length;
     showSessionNotice(
       changed > 0
-        ? `Malzeme maliyetleri güncellendi (${changed} malzemede özel fiyat) · popülasyon yeniden değerlendirildi`
-        : 'Malzeme maliyetleri katalog varsayılanlarına döndü'
+        ? `Material costs updated (custom price on ${changed} materials) · population re-evaluated`
+        : 'Material costs reset to catalogue defaults'
     );
   };
 
@@ -616,7 +616,7 @@ export default function App() {
     const sanitized = sanitizeAllowedMaterials(next);
     setAllowedMaterials(sanitized);
     resetLab(feed, populationSize, weights, sanitized);
-    showSessionNotice(`Evrim ajanı ${sanitized.length} malzemeyi tarayacak · laboratuvar yeniden başlatıldı`);
+    showSessionNotice(`Evolution agent will explore ${sanitized.length} materials · lab restarted`);
   };
 
   // Manual genome slider adjustment creates an edited candidate immediately evaluated in Low-Fi + CFD
@@ -648,12 +648,12 @@ export default function App() {
   };
 
   const cfdStatusLabel = !cfdResult
-    ? 'CFD Bekliyor'
+    ? 'CFD Pending'
     : cfdResult.status === 'validated'
-      ? 'CFD Doğrulandı'
+      ? 'CFD Validated'
       : cfdResult.status === 'warning'
-        ? 'Model Sapması'
-        : 'Iraksadı';
+        ? 'Model Deviation'
+        : 'Diverged';
 
   const cfdStatusTone = !cfdResult
     ? 'text-slate-500'
@@ -682,16 +682,16 @@ export default function App() {
         </a>
 
         <nav
-          aria-label="Ana laboratuvar bölümleri"
+          aria-label="Main lab sections"
           className="flex items-center gap-6 overflow-x-auto text-sm font-medium"
         >
           {[
-            { id: 'lab' as const, label: 'Evrim Motoru' },
-            { id: 'cad' as const, label: 'CAD Modeli' },
-            { id: 'machine' as const, label: 'Makine Simülasyonu' },
-            { id: 'cfd' as const, label: 'CFD Doğrulama' },
-            { id: 'pareto' as const, label: 'Pareto Arşivi' },
-            { id: 'plant' as const, label: 'Tesis İkizi' },
+            { id: 'lab' as const, label: 'Evolution Engine' },
+            { id: 'cad' as const, label: 'CAD Model' },
+            { id: 'machine' as const, label: 'Machine Simulation' },
+            { id: 'cfd' as const, label: 'CFD Validation' },
+            { id: 'pareto' as const, label: 'Pareto Archive' },
+            { id: 'plant' as const, label: 'Plant Twin' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -722,12 +722,12 @@ export default function App() {
             {isEvolving ? (
               <>
                 <Pause className="w-3.5 h-3.5" />
-                Evrimi Durdur
+                Stop Evolution
               </>
             ) : (
               <>
                 <Play className="w-3.5 h-3.5" />
-                Evrimi Başlat
+                Start Evolution
               </>
             )}
           </button>
@@ -774,7 +774,7 @@ export default function App() {
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
                 <div className="bg-white border border-slate-200 p-3.5">
                   <div className="text-[11px] font-medium text-slate-500">
-                    24s İşletme Akısı (J)
+                    24 h Operating Flux (J)
                   </div>
                   <div className="mt-1 flex items-baseline">
                     <span
@@ -795,7 +795,7 @@ export default function App() {
 
                 <div className="bg-white border border-slate-200 p-3.5">
                   <div className="text-[11px] font-medium text-slate-500">
-                    Kirletici Giderimi (R)
+                    Contaminant Rejection (R)
                   </div>
                   <div className="mt-1 flex items-baseline">
                     <span
@@ -808,14 +808,13 @@ export default function App() {
                   </div>
                   <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-500">
                     LRV {selectedCandidate.lowFi.industrialAudit.lrv100Nm.toFixed(2)} · MWCO{' '}
-                    {selectedCandidate.lowFi.industrialAudit.mwcoKda} kDa · Hedef %
-                    {feed.targetRejectionPct.toFixed(0)}
+                    {selectedCandidate.lowFi.industrialAudit.mwcoKda} kDa · Target {feed.targetRejectionPct.toFixed(0)}%
                   </div>
                 </div>
 
                 <div className="bg-white border border-slate-200 p-3.5">
                   <div className="text-[11px] font-medium text-slate-500">
-                    Tıkanma Direnci (J₂₄/J₀)
+                    Fouling Resistance (J₂₄/J₀)
                   </div>
                   <div className="mt-1 flex items-baseline">
                     <span className="text-2xl font-mono font-semibold tabular-nums text-slate-900">
@@ -824,18 +823,18 @@ export default function App() {
                     <span className="text-xs font-mono text-slate-400 ml-1">%</span>
                   </div>
                   <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-500">
-                    Geri Yıkama %{selectedCandidate.lowFi.backwashRecoveryPct.toFixed(0)} ·{' '}
+                    Backwash {selectedCandidate.lowFi.backwashRecoveryPct.toFixed(0)}% ·{' '}
                     {selectedCandidate.lowFi.poreArchitectureClass === 'surface_sieving'
-                      ? 'Yüzey Eleme'
+                      ? 'Surface Sieving'
                       : selectedCandidate.lowFi.poreArchitectureClass === 'balanced'
-                        ? 'Dengeli'
-                        : 'Derin Kıvrımlı'}
+                        ? 'Balanced'
+                        : 'Deep Tortuous'}
                   </div>
                 </div>
 
                 <div className="bg-white border border-slate-200 p-3.5">
                   <div className="text-[11px] font-medium text-slate-500">
-                    Emniyet (SF) & Enerji (SEC)
+                    Safety (SF) & Energy (SEC)
                   </div>
                   <div className="mt-1 flex items-baseline">
                     <span
@@ -851,7 +850,7 @@ export default function App() {
                   </div>
                   <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-500 flex items-center justify-between gap-2">
                     <span>
-                      Uygunluk: <strong className="text-sky-800">{selectedCandidate.lowFi.fitness.toFixed(1)}</strong>
+                      Fitness: <strong className="text-sky-800">{selectedCandidate.lowFi.fitness.toFixed(1)}</strong>
                     </span>
                     <span
                       className={
@@ -863,9 +862,9 @@ export default function App() {
                       }
                     >
                       {selectedCandidate.lowFi.industrialAudit.grade === 'ISO_ASTM_A'
-                        ? 'ISO/ASTM Sınıf A'
+                        ? 'ISO/ASTM Class A'
                         : selectedCandidate.lowFi.industrialAudit.grade === 'COMMERCIAL_B'
-                          ? 'Sınıf B'
+                          ? 'Class B'
                           : 'Prototip'}{' '}
                       ({selectedCandidate.lowFi.industrialAudit.passedCount}/5)
                     </span>
@@ -878,17 +877,17 @@ export default function App() {
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-3 mb-3 border-b border-slate-200">
                   <div>
                     <div className="flex items-center gap-2.5 text-sm font-semibold text-slate-900">
-                      <span>2D Gözenek Akışkanlar Mekaniği (D2Q9-{collisionScheme} CFD)</span>
+                      <span>2D Pore-Scale Fluid Mechanics (D2Q9-{collisionScheme} CFD)</span>
                       <span className="text-slate-300" aria-hidden="true">·</span>
                       <span className={`text-xs font-mono font-medium ${cfdStatusTone}`}>
                         {cfdStatusLabel}
                       </span>
                     </div>
                     <div className="text-xs text-slate-500 mt-0.5 font-mono tabular-nums">
-                      {selectedCandidate.genome.id} · {MATERIAL_SPECS[selectedCandidate.genome.material].shortLabel} · d_p={selectedCandidate.genome.poreDiameterNm.toFixed(1)} nm · ε={(selectedCandidate.genome.porosity * 100).toFixed(1)}% · İterasyon #{solverRef.current.iteration}
+                      {selectedCandidate.genome.id} · {MATERIAL_SPECS[selectedCandidate.genome.material].shortLabel} · d_p={selectedCandidate.genome.poreDiameterNm.toFixed(1)} nm · ε={(selectedCandidate.genome.porosity * 100).toFixed(1)}% · Iteration #{solverRef.current.iteration}
                       {cfdResult?.amr.enabled && (
                         <span>
-                          {' '}· AMR 2×: {cfdResult.amr.activeBlocks} blok ({cfdResult.amr.speedupFactor.toFixed(1)}×)
+                          {' '}· AMR 2×: {cfdResult.amr.activeBlocks} blocks ({cfdResult.amr.speedupFactor.toFixed(1)}×)
                         </span>
                       )}
                     </div>
@@ -907,7 +906,7 @@ export default function App() {
                               : 'text-slate-600 hover:text-slate-900'
                           }`}
                         >
-                          {mode === 'velocity' ? 'Hız |u|' : mode === 'pressure' ? 'Basınç ΔP' : 'Girdap'}
+                          {mode === 'velocity' ? 'Velocity |u|' : mode === 'pressure' ? 'Pressure ΔP' : 'Girdap'}
                         </button>
                       ))}
                     </div>
@@ -934,7 +933,7 @@ export default function App() {
                           : 'border-slate-200 bg-white text-slate-500'
                       }`}
                     >
-                      AMR Ağı
+                      AMR Grid
                     </button>
 
                     <button
@@ -946,7 +945,7 @@ export default function App() {
                           : 'border-slate-200 bg-white text-slate-500'
                       }`}
                     >
-                      Vektörler
+                      Vectors
                     </button>
 
                     <button
@@ -958,7 +957,7 @@ export default function App() {
                           : 'border-slate-200 bg-white text-slate-500'
                       }`}
                     >
-                      Kolloidler
+                      Colloids
                     </button>
 
                     <button
@@ -977,14 +976,14 @@ export default function App() {
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-sky-700 hover:bg-sky-800 disabled:opacity-60 rounded whitespace-nowrap shrink-0 transition-colors"
                     >
                       <FlaskConical className="w-3.5 h-3.5" />
-                      {isSolvingCfd ? 'CFD Çözülüyor...' : 'CFD Doğrula'}
+                      {isSolvingCfd ? 'Solving CFD...' : 'Validate CFD'}
                     </button>
                   </div>
                 </div>
 
                 {!selectedCandidate.lowFi.feasible && selectedCandidate.lowFi.failureReason && (
                   <div className="mb-3 px-3 py-2 bg-rose-50 border border-rose-200 text-xs text-rose-800">
-                    Endüstriyel Kısıt Uyarısı: {selectedCandidate.lowFi.failureReason}
+                    Industrial Constraint Warning: {selectedCandidate.lowFi.failureReason}
                   </div>
                 )}
 

@@ -64,8 +64,8 @@ export function computeMicrostructureDescriptor(
     const rq = Number((ra * 1.28).toFixed(1));
     return {
       materialClass: 'ceramic',
-      classLabel: 'Seramik',
-      morphologyTitle: 'Sinterlenmiş α-Al₂O₃ Polikristalin Taneli',
+      classLabel: 'Ceramic',
+      morphologyTitle: 'Sintered Polycrystalline α-Al₂O₃ Grains',
       surfaceRoughnessRaNm: ra,
       rmsRoughnessRqNm: rq,
       poreDensityPerUm2,
@@ -77,7 +77,7 @@ export function computeMicrostructureDescriptor(
       primaryTintHex: 0xefe2cf,
       accentTintHex: 0xc2783a,
       poreContrastHex: 0x5c2d0e,
-      legendSummary: `Polikristalin tane sınırı (${grainOrFibrilSizeNm} nm) · Yüksek yüzey rölyefi`,
+      legendSummary: `Polycrystalline grain boundaries (${grainOrFibrilSizeNm} nm) · high surface relief`,
     };
   }
 
@@ -88,8 +88,8 @@ export function computeMicrostructureDescriptor(
     const rq = Number((ra * 1.24).toFixed(1));
     return {
       materialClass: 'composite',
-      classLabel: 'Kompozit',
-      morphologyTitle: 'Nano-Al₂O₃ Takviyeli Karma Matris + PET Örgü',
+      classLabel: 'Composite',
+      morphologyTitle: 'Nano-Al₂O₃ Reinforced Mixed Matrix + PET Mesh',
       surfaceRoughnessRaNm: ra,
       rmsRoughnessRqNm: rq,
       poreDensityPerUm2,
@@ -101,7 +101,7 @@ export function computeMicrostructureDescriptor(
       primaryTintHex: 0xd9f2ec,
       accentTintHex: 0x0f766e,
       poreContrastHex: 0x064e3b,
-      legendSummary: `%18 Nano-Al₂O₃ nodül (${grainOrFibrilSizeNm} nm) · Çift fazlı dokusuz kafes`,
+      legendSummary: `18% nano-Al₂O₃ nodules (${grainOrFibrilSizeNm} nm) · dual-phase non-woven lattice`,
     };
   }
 
@@ -111,8 +111,8 @@ export function computeMicrostructureDescriptor(
   const rq = Number((ra * 1.21).toFixed(1));
   return {
     materialClass: 'polymer',
-    classLabel: 'Polimer',
-    morphologyTitle: 'NIPS/TIPS Asimetrik Sünger & Fibril Ağı',
+    classLabel: 'Polymer',
+    morphologyTitle: 'NIPS/TIPS Asymmetric Sponge & Fibril Network',
     surfaceRoughnessRaNm: ra,
     rmsRoughnessRqNm: rq,
     poreDensityPerUm2,
@@ -124,7 +124,7 @@ export function computeMicrostructureDescriptor(
     primaryTintHex: 0xe0f2fe,
     accentTintHex: 0x0284c7,
     poreContrastHex: 0x0c4a6e,
-    legendSummary: `Asimetrik faz-inversiyon nodül (${grainOrFibrilSizeNm} nm) · Pürüzsüz aktif deri`,
+    legendSummary: `Asymmetric phase-inversion nodules (${grainOrFibrilSizeNm} nm) · smooth active skin`,
   };
 }
 

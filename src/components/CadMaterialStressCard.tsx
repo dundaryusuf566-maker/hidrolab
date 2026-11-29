@@ -18,9 +18,9 @@ interface CadMaterialStressCardProps {
 }
 
 const CLASS_TABS: Array<{ id: MaterialClassId; label: string }> = [
-  { id: 'polymer', label: 'Polimer' },
-  { id: 'ceramic', label: 'Seramik' },
-  { id: 'composite', label: 'Kompozit' },
+  { id: 'polymer', label: 'Polymer' },
+  { id: 'ceramic', label: 'Ceramic' },
+  { id: 'composite', label: 'Composite' },
 ];
 
 function formatModulus(mpa: number): string {
@@ -92,7 +92,7 @@ export const CadMaterialStressCard: React.FC<CadMaterialStressCardProps> = ({
           <div className="flex flex-wrap items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-sky-700 shrink-0" />
             <h3 className="text-sm font-semibold text-slate-900">
-              Materyal Üretilebilirlik &amp; Mekanik Stres Direnci Analizi
+              Material Manufacturability &amp; Mechanical Stress Analysis
             </h3>
             <span
               data-testid="material-stress-verdict"
@@ -111,7 +111,7 @@ export const CadMaterialStressCard: React.FC<CadMaterialStressCardProps> = ({
         <div
           className="flex items-center gap-1 p-0.5 bg-slate-100 border border-slate-200 rounded"
           role="tablist"
-          aria-label="Membran materyal sınıfı seçimi"
+          aria-label="Membrane material class selection"
         >
           {CLASS_TABS.map((tab) => {
             const isSelected = selectedClass === tab.id;
@@ -139,7 +139,7 @@ export const CadMaterialStressCard: React.FC<CadMaterialStressCardProps> = ({
       {/* 4-Column Mechanical Stress & Manufacturability KPI Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
         <div className="border border-slate-200 bg-slate-50/70 px-3 py-2">
-          <div className="text-[10.5px] font-medium text-slate-500">Pik von Mises Stresi</div>
+          <div className="text-[10.5px] font-medium text-slate-500">Peak von Mises Stress</div>
           <div
             data-testid="material-stress-vonmises"
             className="text-lg font-mono font-semibold tabular-nums text-slate-900 mt-0.5"
@@ -153,7 +153,7 @@ export const CadMaterialStressCard: React.FC<CadMaterialStressCardProps> = ({
         </div>
 
         <div className="border border-slate-200 bg-slate-50/70 px-3 py-2">
-          <div className="text-[10.5px] font-medium text-slate-500">Patlama Basıncı &amp; SF</div>
+          <div className="text-[10.5px] font-medium text-slate-500">Burst Pressure &amp; SF</div>
           <div
             data-testid="material-stress-burst"
             className={`text-lg font-mono font-semibold tabular-nums mt-0.5 ${sfTone}`}
@@ -167,7 +167,7 @@ export const CadMaterialStressCard: React.FC<CadMaterialStressCardProps> = ({
         </div>
 
         <div className="border border-slate-200 bg-slate-50/70 px-3 py-2">
-          <div className="text-[10.5px] font-medium text-slate-500">Etkin Modül &amp; Sıkışma</div>
+          <div className="text-[10.5px] font-medium text-slate-500">Effective Modulus &amp; Compaction</div>
           <div
             data-testid="material-stress-modulus"
             className="text-lg font-mono font-semibold tabular-nums text-slate-900 mt-0.5"
@@ -175,20 +175,20 @@ export const CadMaterialStressCard: React.FC<CadMaterialStressCardProps> = ({
             {formatModulus(active.effectiveModulusMPa)}
           </div>
           <div className="text-[10.5px] font-mono tabular-nums text-slate-500">
-            Sıkışma %{active.compactionStrainPct.toFixed(3)} · {active.backwashFatigueCyclesK.toFixed(0)}k BW
+            Compaction {active.compactionStrainPct.toFixed(3)}% · {active.backwashFatigueCyclesK.toFixed(0)}k BW
           </div>
         </div>
 
         <div className="border border-slate-200 bg-slate-50/70 px-3 py-2">
-          <div className="text-[10.5px] font-medium text-slate-500">Üretim Verimi &amp; Termal</div>
+          <div className="text-[10.5px] font-medium text-slate-500">Production Yield &amp; Thermal</div>
           <div
             data-testid="material-stress-yield"
             className="text-lg font-mono font-semibold tabular-nums text-slate-900 mt-0.5"
           >
-            %{active.estimatedYieldPct.toFixed(1)}
+            {active.estimatedYieldPct.toFixed(1)}%
           </div>
           <div className="text-[10.5px] font-mono tabular-nums text-slate-500 whitespace-nowrap">
-            Maks {active.maxProcessTempC} °C · {active.relativeUnitCostIndex.toFixed(2)}× maliyet
+            Max {active.maxProcessTempC} °C · {active.relativeUnitCostIndex.toFixed(2)}× cost
           </div>
         </div>
       </div>
@@ -200,7 +200,7 @@ export const CadMaterialStressCard: React.FC<CadMaterialStressCardProps> = ({
           <div className="border border-slate-200 p-3 space-y-2.5">
             <div className="flex items-baseline justify-between gap-2">
               <span className="text-xs font-semibold text-slate-800 whitespace-nowrap">
-                Hidrolik Yük Zarfı
+                Hydraulic Load Envelope
               </span>
               <span className="text-[10.5px] font-mono text-slate-500 whitespace-nowrap">
                 σ_izin = {active.effectiveStrengthMPa.toFixed(1)} MPa
@@ -230,7 +230,7 @@ export const CadMaterialStressCard: React.FC<CadMaterialStressCardProps> = ({
                         <span className="font-mono text-slate-400">({pt.pressureBar} bar)</span>
                       </span>
                       <span className={`font-mono tabular-nums ${pctText}`}>
-                        {pt.vonMisesMPa.toFixed(2)} MPa · %{pt.utilizationPct.toFixed(1)}
+                        {pt.vonMisesMPa.toFixed(2)} MPa · {pt.utilizationPct.toFixed(1)}%
                       </span>
                     </div>
                     <div className="h-2 bg-slate-100 border border-slate-200 overflow-hidden rounded-xs">
@@ -247,10 +247,10 @@ export const CadMaterialStressCard: React.FC<CadMaterialStressCardProps> = ({
 
           <div className="border border-slate-200 bg-slate-50/60 p-3 space-y-1.5 text-[11px] text-slate-600 leading-relaxed">
             <div>
-              <strong className="text-slate-900">Üretim Prosesi:</strong> {active.fabricationRoute}
+              <strong className="text-slate-900">Manufacturing Process:</strong> {active.fabricationRoute}
             </div>
             <div>
-              <strong className="text-slate-900">Kimyasal / CIP Dayanımı:</strong>{' '}
+              <strong className="text-slate-900">Chemical / CIP Resistance:</strong>{' '}
               <span className="font-mono text-slate-800">{active.chemicalWindow}</span>
             </div>
             <p className="pt-1 border-t border-slate-200 text-slate-700">
@@ -263,10 +263,10 @@ export const CadMaterialStressCard: React.FC<CadMaterialStressCardProps> = ({
         <div className="lg:col-span-6 border border-slate-200 p-3">
           <div className="flex items-baseline justify-between border-b border-slate-200 pb-2 mb-2">
             <span className="text-xs font-semibold text-slate-800">
-              {active.classLabel} Üretilebilirlik (DFM) Kriterleri
+              {active.classLabel} Manufacturability (DFM) Criteria
             </span>
             <span className="text-[10.5px] font-mono text-slate-500">
-              {active.gates.filter((g) => g.status === 'pass').length}/{active.gates.length} uygun
+              {active.gates.filter((g) => g.status === 'pass').length}/{active.gates.length} passed
             </span>
           </div>
 
@@ -298,13 +298,13 @@ export const CadMaterialStressCard: React.FC<CadMaterialStressCardProps> = ({
         <table className="w-full text-[11px]">
           <thead>
             <tr className="border-b border-slate-200 text-slate-500 text-left">
-              <th className="py-1.5 pl-2 pr-2 font-medium">Materyal Sınıfı</th>
-              <th className="py-1.5 px-2 font-medium text-right">Üretilebilirlik</th>
-              <th className="py-1.5 px-2 font-medium text-right">Etkin Modül</th>
-              <th className="py-1.5 px-2 font-medium text-right">Pik Stres</th>
-              <th className="py-1.5 px-2 font-medium text-right">Patlama</th>
-              <th className="py-1.5 px-2 font-medium text-right">Emniyet (SF)</th>
-              <th className="py-1.5 pl-2 pr-2 font-medium text-right">Verim</th>
+              <th className="py-1.5 pl-2 pr-2 font-medium">Material Class</th>
+              <th className="py-1.5 px-2 font-medium text-right">Manufacturability</th>
+              <th className="py-1.5 px-2 font-medium text-right">Effective Modulus</th>
+              <th className="py-1.5 px-2 font-medium text-right">Peak Stress</th>
+              <th className="py-1.5 px-2 font-medium text-right">Burst</th>
+              <th className="py-1.5 px-2 font-medium text-right">Safety (SF)</th>
+              <th className="py-1.5 pl-2 pr-2 font-medium text-right">Yield</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 font-mono tabular-nums">
@@ -325,7 +325,7 @@ export const CadMaterialStressCard: React.FC<CadMaterialStressCardProps> = ({
                     </span>
                     {tab.id === suite.defaultClass && (
                       <span className="ml-1.5 text-[10px] font-mono text-slate-400">
-                        (aktif genom)
+                        (active genome)
                       </span>
                     )}
                   </td>
@@ -344,7 +344,7 @@ export const CadMaterialStressCard: React.FC<CadMaterialStressCardProps> = ({
                   >
                     {row.structuralSafetyFactor.toFixed(2)}×
                   </td>
-                  <td className="py-1.5 pl-2 pr-2 text-right">%{row.estimatedYieldPct.toFixed(1)}</td>
+                  <td className="py-1.5 pl-2 pr-2 text-right">{row.estimatedYieldPct.toFixed(1)}%</td>
                 </tr>
               );
             })}

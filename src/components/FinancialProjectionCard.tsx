@@ -23,22 +23,22 @@ const ROI_RATING_META: Record<
 > = {
   attractive: {
     symbol: '●',
-    label: 'Hızlı Yatırım Geri Dönüşü',
+    label: 'Fast Payback',
     toneClass: 'text-emerald-700',
   },
   viable: {
     symbol: '●',
-    label: 'Ekonomik & Uygulanabilir',
+    label: 'Economical & Viable',
     toneClass: 'text-sky-700',
   },
   marginal: {
     symbol: '▲',
-    label: 'Uzun Geri Dönüş Süresi',
+    label: 'Long Payback',
     toneClass: 'text-amber-700',
   },
   unprofitable: {
     symbol: '✖',
-    label: 'Negatif Net Nakit Akışı',
+    label: 'Negative Net Cash Flow',
     toneClass: 'text-rose-700',
   },
 };
@@ -54,7 +54,7 @@ const BAR_COLORS: Record<OpexCostComponent['key'], string> = {
 function formatUsd(val: number): string {
   const abs = Math.abs(Math.round(val));
   const sign = val < 0 ? '-' : '';
-  return `${sign}$${abs.toLocaleString('tr-TR')}`;
+  return `${sign}$${abs.toLocaleString('en-US')}`;
 }
 
 function formatUsdCompact(val: number): string {
@@ -66,12 +66,12 @@ function formatUsdCompact(val: number): string {
 }
 
 function formatPayback(years: number | null, months: number | null): string {
-  if (years === null || months === null) return 'Geri Dönüş Yok';
+  if (years === null || months === null) return 'No Payback';
   const wholeYr = Math.floor(months / 12);
   const remMo = months % 12;
-  if (wholeYr <= 0) return `${Math.max(remMo, 1)} ay`;
-  if (remMo === 0) return `${wholeYr} yıl`;
-  return `${wholeYr} yıl ${remMo} ay`;
+  if (wholeYr <= 0) return `${Math.max(remMo, 1)} mo`;
+  if (remMo === 0) return `${wholeYr} yr`;
+  return `${wholeYr} yr ${remMo} mo`;
 }
 
 export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = ({
@@ -170,18 +170,18 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
           <div className="flex items-center gap-2">
             <TrendingUp className="w-4 h-4 text-sky-700 shrink-0" aria-hidden="true" />
             <h2 className="text-sm font-semibold text-slate-900">
-              Finansal Projeksiyon — 1 Yıllık OPEX &amp; Yatırım Geri Dönüşü (ROI)
+              Financial Projection — 1-Year OPEX &amp; Return on Investment (ROI)
             </h2>
           </div>
           <p className="text-xs text-slate-500 mt-1">
             <span>{materialLabel}</span>
             <span className="mx-1.5" aria-hidden="true">·</span>
             <span className="font-mono tabular-nums">
-              {designFlowM3Day.toLocaleString('tr-TR')} m³/gün kapasite
+              {designFlowM3Day.toLocaleString('en-US')} m³/day capacity
             </span>
             <span className="mx-1.5" aria-hidden="true">·</span>
             <span className="font-mono tabular-nums">
-              Ömür: {projection.membraneLifetimeDays.toLocaleString('tr-TR')} gün
+              Life: {projection.membraneLifetimeDays.toLocaleString('en-US')} days
             </span>
             <span className="mx-1.5" aria-hidden="true">·</span>
             <span className="font-mono tabular-nums">
@@ -206,13 +206,13 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
           className="bg-slate-50 border border-slate-200 p-3"
         >
           <div className="text-[11px] font-medium text-slate-500">
-            1 Yıllık İşletme Maliyeti (OPEX)
+            1-Year Operating Cost (OPEX)
           </div>
           <div className="mt-1 flex items-baseline gap-1.5">
             <span className="text-xl font-mono tabular-nums font-semibold text-slate-900">
               {formatUsd(projection.annualOpex1YrUsd)}
             </span>
-            <span className="text-[11px] font-mono text-slate-500">/yıl</span>
+            <span className="text-[11px] font-mono text-slate-500">/yr</span>
           </div>
           <div className="mt-1.5 text-[11px] font-mono tabular-nums text-slate-600">
             {formatUsd(projection.monthlyOpexUsd)}/ay · ${projection.unitOpexUsdM3.toFixed(3)}/m³
@@ -224,7 +224,7 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
           className="bg-slate-50 border border-slate-200 p-3"
         >
           <div className="text-[11px] font-medium text-slate-500">
-            Tahmini Geri Dönüş Süresi (ROI)
+            Estimated Payback (ROI)
           </div>
           <div className="mt-1 flex items-baseline gap-1.5">
             <span
@@ -242,8 +242,8 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
             </span>
           </div>
           <div className="mt-1.5 text-[11px] font-mono tabular-nums text-slate-600">
-            1. Yıl ROI: {projection.firstYearRoiPct >= 0 ? '+' : ''}
-            %{projection.firstYearRoiPct.toFixed(1)} · CapEx {formatUsdCompact(projection.totalCapexUsd)}
+            Year-1 ROI: {projection.firstYearRoiPct >= 0 ? '+' : ''}
+            {projection.firstYearRoiPct.toFixed(1)}% · CapEx {formatUsdCompact(projection.totalCapexUsd)}
           </div>
         </div>
 
@@ -252,16 +252,16 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
           className="bg-slate-50 border border-slate-200 p-3"
         >
           <div className="text-[11px] font-medium text-slate-500">
-            Yıllık Enerji Tüketimi &amp; Maliyeti
+            Annual Energy Use &amp; Cost
           </div>
           <div className="mt-1 flex items-baseline gap-1.5">
             <span className="text-xl font-mono tabular-nums font-semibold text-sky-800">
               {formatUsd(projection.annualEnergyCostUsd)}
             </span>
-            <span className="text-[11px] font-mono text-slate-500">/yıl</span>
+            <span className="text-[11px] font-mono text-slate-500">/yr</span>
           </div>
           <div className="mt-1.5 text-[11px] font-mono tabular-nums text-slate-600">
-            {projection.annualEnergyMwh.toLocaleString('tr-TR')} MWh · OPEX Payı %{projection.energySharePct.toFixed(1)}
+            {projection.annualEnergyMwh.toLocaleString('en-US')} MWh · OPEX Share {projection.energySharePct.toFixed(1)}%
           </div>
         </div>
 
@@ -270,16 +270,16 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
           className="bg-slate-50 border border-slate-200 p-3"
         >
           <div className="text-[11px] font-medium text-slate-500">
-            Membran Ömrü Yenileme Rezervi
+            Membrane Life Replacement Reserve
           </div>
           <div className="mt-1 flex items-baseline gap-1.5">
             <span className="text-xl font-mono tabular-nums font-semibold text-amber-700">
               {formatUsd(projection.annualMembraneReplacementUsd)}
             </span>
-            <span className="text-[11px] font-mono text-slate-500">/yıl</span>
+            <span className="text-[11px] font-mono text-slate-500">/yr</span>
           </div>
           <div className="mt-1.5 text-[11px] font-mono tabular-nums text-slate-600">
-            {projection.membraneLifetimeYears.toFixed(2)} yıl ömür · OPEX Payı %{projection.membraneSharePct.toFixed(1)}
+            {projection.membraneLifetimeYears.toFixed(2)} yr life · OPEX Share {projection.membraneSharePct.toFixed(1)}%
           </div>
         </div>
       </div>
@@ -292,23 +292,23 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
               <h3 className="text-xs font-semibold text-slate-800">
-                12 Aylık Kümülatif OPEX ve Su Kazancı Akışı
+                12-Month Cumulative OPEX vs Water Benefit
               </h3>
               <div className="flex items-center gap-3 text-[11px] text-slate-600">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-3 h-0.5 bg-emerald-600 inline-block" aria-hidden="true" />
-                  Brüt Kazanç
+                  Gross Benefit
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-3 h-0.5 bg-sky-700 inline-block" aria-hidden="true" />
-                  Toplam OPEX
+                  Total OPEX
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span
                     className="w-3 h-0.5 border-t border-dashed border-amber-600 inline-block"
                     aria-hidden="true"
                   />
-                  Enerji + Membran
+                  Energy + Membrane
                 </span>
               </div>
             </div>
@@ -318,7 +318,7 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
                 viewBox={`0 0 ${chartGeom.width} ${chartGeom.height}`}
                 className="w-full h-auto block"
                 role="img"
-                aria-label="12 aylık kümülatif OPEX ve su kazancı grafiği"
+                aria-label="12-month cumulative OPEX and water benefit chart"
               >
                 {/* Horizontal gridlines */}
                 {chartGeom.yTicks.map((val, idx) => {
@@ -437,7 +437,7 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
                     fontSize="10"
                     fontFamily="monospace"
                   >
-                    Ay {m}
+                    M{m}
                   </text>
                 ))}
               </svg>
@@ -447,10 +447,10 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
             <div className="mt-2.5 pt-2.5 border-t border-slate-100">
               <div className="flex items-center justify-between text-[11px] mb-1">
                 <span className="text-slate-600 font-medium">
-                  1. Yıl Net Nakit Akışı ile CapEx Geri Kazanım Oranı
+                  CapEx Recovered by Year-1 Net Cash Flow
                 </span>
                 <span className="font-mono tabular-nums font-semibold text-slate-900">
-                  %{projection.capexRecoveryIn1YrPct.toFixed(1)} ({formatUsd(projection.annualNetSavingsUsd)} / {formatUsd(projection.totalCapexUsd)})
+                  {projection.capexRecoveryIn1YrPct.toFixed(1)}% ({formatUsd(projection.annualNetSavingsUsd)} / {formatUsd(projection.totalCapexUsd)})
                 </span>
               </div>
               <div className="h-2 w-full bg-slate-100 overflow-hidden">
@@ -468,10 +468,10 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
           <div className="pt-3 border-t border-slate-200">
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-xs font-semibold text-slate-800">
-                1 Yıllık OPEX Maliyet Kalemleri
+                1-Year OPEX Cost Items
               </h3>
               <span className="text-[11px] font-mono tabular-nums text-slate-500">
-                Enerji + Membran Payı: %{projection.energyPlusMembraneSharePct.toFixed(1)}
+                Energy + Membrane Share: {projection.energyPlusMembraneSharePct.toFixed(1)}%
               </span>
             </div>
 
@@ -482,7 +482,7 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
                     <span className="text-slate-700 font-medium truncate">{item.label}</span>
                     <span className="font-mono tabular-nums text-slate-900 shrink-0">
                       {formatUsd(item.annualUsd)}
-                      <span className="text-slate-500 ml-1.5">(%{item.sharePct.toFixed(1)})</span>
+                      <span className="text-slate-500 ml-1.5">({item.sharePct.toFixed(1)}%)</span>
                     </span>
                   </div>
                   <div className="mt-1 h-1.5 w-full bg-slate-100 overflow-hidden">
@@ -507,10 +507,10 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
           <div>
             <div className="flex items-baseline justify-between mb-2.5">
               <h3 className="text-xs font-semibold text-slate-800">
-                Projeksiyon Varsayımları (Canlı Senkron)
+                Projection Assumptions (Live Sync)
               </h3>
               <span className="text-[11px] font-mono tabular-nums text-slate-500">
-                {projection.annualNetWaterM3.toLocaleString('tr-TR')} m³/yıl net su
+                {projection.annualNetWaterM3.toLocaleString('en-US')} m³/yr net water
               </span>
             </div>
 
@@ -521,7 +521,7 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
                     htmlFor="fin-proj-tariff-slider"
                     className="text-xs font-medium text-slate-700"
                   >
-                    Elektrik Tarifesi
+                    Electricity Tariff
                   </label>
                   <span
                     data-testid="fin-proj-tariff-val"
@@ -545,7 +545,7 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
                 />
                 <div className="flex justify-between text-[10px] font-mono text-slate-400 mt-1">
                   <span>$0.05</span>
-                  <span>Ortalama güç: {projection.averagePowerKw.toFixed(1)} kW</span>
+                  <span>Average power: {projection.averagePowerKw.toFixed(1)} kW</span>
                   <span>$0.28</span>
                 </div>
               </div>
@@ -556,7 +556,7 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
                     htmlFor="fin-proj-water-slider"
                     className="text-xs font-medium text-slate-700"
                   >
-                    Su Geri Kazanım Değeri
+                    Water Recovery Value
                   </label>
                   <span
                     data-testid="fin-proj-water-val"
@@ -578,7 +578,7 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
                 />
                 <div className="flex justify-between text-[10px] font-mono text-slate-400 mt-1">
                   <span>$0.60</span>
-                  <span>Brüt: {formatUsdCompact(projection.annualGrossBenefitUsd)}/yıl</span>
+                  <span>Gross: {formatUsdCompact(projection.annualGrossBenefitUsd)}/yr</span>
                   <span>$3.00</span>
                 </div>
               </div>
@@ -588,19 +588,19 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
           {/* CapEx & 1-Year Net Cash Flow Bridge */}
           <div className="grid grid-cols-3 gap-2.5 pt-3 border-t border-slate-200">
             <div className="bg-slate-50 border border-slate-200 px-3 py-2">
-              <div className="text-[10px] font-medium text-slate-500">Toplam Yatırım (CapEx)</div>
+              <div className="text-[10px] font-medium text-slate-500">Total Investment (CapEx)</div>
               <div className="mt-0.5 text-sm font-mono tabular-nums font-semibold text-slate-900">
                 {formatUsd(projection.totalCapexUsd)}
               </div>
             </div>
             <div className="bg-slate-50 border border-slate-200 px-3 py-2">
-              <div className="text-[10px] font-medium text-slate-500">1 Yıllık Brüt Kazanç</div>
+              <div className="text-[10px] font-medium text-slate-500">1-Year Gross Benefit</div>
               <div className="mt-0.5 text-sm font-mono tabular-nums font-semibold text-emerald-700">
                 {formatUsd(projection.annualGrossBenefitUsd)}
               </div>
             </div>
             <div className="bg-slate-50 border border-slate-200 px-3 py-2">
-              <div className="text-[10px] font-medium text-slate-500">1 Yıllık Net Tasarruf</div>
+              <div className="text-[10px] font-medium text-slate-500">1-Year Net Savings</div>
               <div
                 className={`mt-0.5 text-sm font-mono tabular-nums font-semibold ${
                   projection.annualNetSavingsUsd >= 0 ? 'text-emerald-700' : 'text-rose-700'
@@ -615,7 +615,7 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
           <div className="pt-3 border-t border-slate-200">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
               <h3 className="text-xs font-semibold text-slate-800">
-                Enerji &amp; Membran Ömrü ROI Duyarlılık Matrisi
+                Energy &amp; Membrane Life ROI Sensitivity Matrix
               </h3>
               <button
                 type="button"
@@ -624,8 +624,8 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
                 className="px-2.5 py-1 text-[11px] font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {activeShockLoadFactor >= 2.0
-                  ? 'Normal Yüke Dön (1.0×)'
-                  : 'Ağır Şok Uygula (2.2×)'}
+                  ? 'Back to Normal Load (1.0×)'
+                  : 'Apply Heavy Shock (2.2×)'}
               </button>
             </div>
 
@@ -633,11 +633,11 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
               <table className="w-full text-xs">
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 text-left">
-                    <th className="py-2 px-2.5 font-medium">Senaryo</th>
-                    <th className="py-2 px-2.5 font-medium text-right">1 Yıllık OPEX</th>
-                    <th className="py-2 px-2.5 font-medium text-right">Net Tasarruf</th>
-                    <th className="py-2 px-2.5 font-medium text-right">Geri Dönüş</th>
-                    <th className="py-2 px-2.5 font-medium text-right">1. Yıl ROI</th>
+                    <th className="py-2 px-2.5 font-medium">Scenario</th>
+                    <th className="py-2 px-2.5 font-medium text-right">1-Year OPEX</th>
+                    <th className="py-2 px-2.5 font-medium text-right">Net Savings</th>
+                    <th className="py-2 px-2.5 font-medium text-right">Payback</th>
+                    <th className="py-2 px-2.5 font-medium text-right">Year-1 ROI</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 font-mono tabular-nums">
@@ -656,7 +656,7 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
                         <div>{formatUsd(scen.annualOpex1YrUsd)}</div>
                         {scen.id !== 'baseline' && (
                           <div className="text-[10px] text-amber-700">
-                            {scen.opexDeltaPct >= 0 ? '+' : ''}%{scen.opexDeltaPct.toFixed(1)}
+                            {scen.opexDeltaPct >= 0 ? '+' : ''}{scen.opexDeltaPct.toFixed(1)}%
                           </div>
                         )}
                       </td>
@@ -668,7 +668,7 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
                         {formatUsd(scen.annualNetSavingsUsd)}
                       </td>
                       <td className="py-2 px-2.5 text-right font-semibold text-slate-900">
-                        {scen.paybackYears !== null ? `${scen.paybackYears.toFixed(2)} yıl` : '—'}
+                        {scen.paybackYears !== null ? `${scen.paybackYears.toFixed(2)} yr` : '—'}
                       </td>
                       <td
                         className={`py-2 px-2.5 text-right ${
@@ -679,7 +679,7 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
                               : 'text-rose-700'
                         }`}
                       >
-                        {scen.firstYearRoiPct >= 0 ? '+' : ''}%{scen.firstYearRoiPct.toFixed(1)}
+                        {scen.firstYearRoiPct >= 0 ? '+' : ''}{scen.firstYearRoiPct.toFixed(1)}%
                       </td>
                     </tr>
                   ))}
@@ -691,7 +691,7 @@ export const FinancialProjectionCard: React.FC<FinancialProjectionCardProps> = (
           {/* Engineering Financial Summary */}
           <div className="bg-slate-50 border border-slate-200 p-3">
             <div className="text-[11px] font-semibold text-slate-700 mb-1">
-              Finansal Fizibilite Değerlendirmesi
+              Financial Feasibility Assessment
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
               {projection.financialInsight}

@@ -1476,7 +1476,7 @@ test('Mathematical & Dimensional Verification Audit: closed-form identities, NIS
 test('1:1 Print-Ready Membrane Cartridge CAD (47mm & 2510), Z-Up Binary STL, Custom Lab Feed, Field Fault Injection, and Project JSON Session', () => {
   // 1. Custom Lab Feed sanitization, VFT viscosity, and low-fidelity evaluation
   const customFeed = sanitizeCustomFeed({
-    name: 'Organize Sanayi Deri Atık Suyu',
+    name: 'Industrial Zone Tannery Wastewater',
     tssMgL: 480,
     codMgL: 2450,
     dissolvedHeavyMetalsMgL: 18.5,
@@ -2226,7 +2226,7 @@ test('11-material catalogue: complete physical specs, temperature gate, user cos
   const ca = evaluateLowFidelity({ ...BASE_GENOME, material: 'CA' }, hotFeed, DEFAULT_WEIGHTS);
   const pesHot = evaluateLowFidelity({ ...BASE_GENOME, material: 'PES' }, hotFeed, DEFAULT_WEIGHTS);
   assert.equal(ca.feasible, false);
-  assert.match(ca.failureReason ?? '', /sıcaklı/);
+  assert.match(ca.failureReason ?? '', /temperature/);
   assert.equal(pesHot.feasible, true);
 
   // 3. User cost overrides flow into module cost, lifecycle $/m³ and fitness; reset restores defaults

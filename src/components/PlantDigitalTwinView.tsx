@@ -45,15 +45,15 @@ interface PlantDigitalTwinViewProps {
 }
 
 const ARCH_LABELS = {
-  surface_sieving: 'Yüzey Eleme (Geri Yıkanabilir)',
-  balanced: 'Dengeli Asimetrik',
-  deep_tortuous: 'Derin Kıvrımlı',
+  surface_sieving: 'Surface Sieving (Backwashable)',
+  balanced: 'Balanced Asymmetric',
+  deep_tortuous: 'Deep Tortuous',
 } as const;
 
 const POLISH_LABELS: Record<PolishingStageMode, { short: string; title: string; pressure: string }> = {
-  bypass: { short: 'Bypass (UF)', title: 'Yalnızca UF', pressure: '0 bar' },
+  bypass: { short: 'Bypass (UF)', title: 'UF Only', pressure: '0 bar' },
   nf: { short: 'NF (8 bar)', title: 'Nanofiltrasyon', pressure: '8.2 bar' },
-  ro: { short: 'RO (18 bar)', title: 'Ters Osmoz', pressure: '18.5 bar' },
+  ro: { short: 'RO (18 bar)', title: 'Reverse Osmosis', pressure: '18.5 bar' },
 };
 
 export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
@@ -242,7 +242,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `hidrolab-tesis-ikizi-${candidate.genome.id.toLowerCase()}.json`;
+    a.download = `hidrolab-plant-twin-${candidate.genome.id.toLowerCase()}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -287,10 +287,10 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
   }, [twinState.history, mat.maxTmpBar]);
 
   const qualityStatus = twinState.reuseCompliant
-    ? { label: 'Proses Geri Kullanım Uygun', tone: 'text-emerald-700' }
+    ? { label: 'Process Reuse Compliant', tone: 'text-emerald-700' }
     : twinState.dischargeCompliant
-      ? { label: 'SKKY / OSB Deşarj Uygun', tone: 'text-sky-700' }
-      : { label: 'Deşarj Limiti Aşıldı', tone: 'text-rose-700' };
+      ? { label: 'Discharge Limits Met', tone: 'text-sky-700' }
+      : { label: 'Discharge Limit Exceeded', tone: 'text-rose-700' };
 
   const pipeDashOffset = -flowPhase * 2;
   const polishSpec = POLISH_LABELS[config.polishingStage];
@@ -301,12 +301,12 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
       <section className="bg-white border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-base font-semibold text-slate-900">
-            Endüstriyel Arıtma Tesisi — Canlı Dijital İkiz (SCADA)
+            Industrial Treatment Plant — Live Digital Twin (SCADA)
           </h1>
           <p className="text-xs text-slate-500 mt-0.5 font-mono tabular-nums">
-            Aktif Membran: {candidate.genome.id} ({mat.shortLabel}) ·{' '}
-            {ARCH_LABELS[candidate.lowFi.poreArchitectureClass]} · Geri Yıkama Kurtarma %
-            {candidate.lowFi.backwashRecoveryPct.toFixed(0)} · Besleme: {feed.name}
+            Active Membrane: {candidate.genome.id} ({mat.shortLabel}) ·{' '}
+            {ARCH_LABELS[candidate.lowFi.poreArchitectureClass]} · Backwash Recovery{' '}
+            {candidate.lowFi.backwashRecoveryPct.toFixed(0)}% · Feed: {feed.name}
           </p>
         </div>
 
@@ -323,12 +323,12 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
             {isRunning ? (
               <>
                 <Pause className="w-3.5 h-3.5" />
-                İkizi Duraklat
+                Pause Twin
               </>
             ) : (
               <>
                 <Play className="w-3.5 h-3.5" />
-                İkizi Başlat
+                Start Twin
               </>
             )}
           </button>
@@ -339,7 +339,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
             className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 rounded whitespace-nowrap shrink-0 transition-colors"
           >
             <FastForward className="w-3.5 h-3.5" />
-            +4 Saat
+            +4 Hours
           </button>
 
           <button
@@ -348,7 +348,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
             className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-sky-900 bg-sky-50 border border-sky-300 hover:bg-sky-100 rounded whitespace-nowrap shrink-0 transition-colors"
           >
             <RefreshCw className="w-3.5 h-3.5" />
-            Geri Yıkama
+            Backwash
           </button>
 
           <button
@@ -357,7 +357,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
             className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-amber-900 bg-amber-50 border border-amber-300 hover:bg-amber-100 rounded whitespace-nowrap shrink-0 transition-colors"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            CIP Başlat
+            Start CIP
           </button>
 
           <button
@@ -366,7 +366,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
             className="inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded whitespace-nowrap shrink-0 transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            Sıfırla
+            Reset
           </button>
 
           <button
@@ -375,7 +375,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
             className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded whitespace-nowrap shrink-0 transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
-            Rapor (.json)
+            Report (.json)
           </button>
         </div>
       </section>
@@ -388,7 +388,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
         >
           <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
           <div className="space-y-0.5">
-            <div className="font-semibold">Aktif Proses Alarmı ({twinState.activeAlarms.length})</div>
+            <div className="font-semibold">Active Process Alarms ({twinState.activeAlarms.length})</div>
             {twinState.activeAlarms.map((alarm) => (
               <div key={alarm} className="font-mono text-[11px] tabular-nums">
                 {alarm}
@@ -401,18 +401,18 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
       {/* 4-Column Live SCADA KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
         <div className="bg-white border border-slate-200 p-3.5">
-          <div className="text-[11px] font-medium text-slate-500">Net Permeat Üretimi</div>
+          <div className="text-[11px] font-medium text-slate-500">Net Permeate Production</div>
           <div className="mt-1 flex items-baseline">
             <span
               data-testid="twin-flow"
               className="text-2xl font-mono font-semibold tabular-nums text-slate-900"
             >
-              {twinState.currentFlowM3Day.toLocaleString('tr-TR')}
+              {twinState.currentFlowM3Day.toLocaleString('en-US')}
             </span>
-            <span className="text-xs font-mono text-slate-400 ml-1.5">m³/gün</span>
+            <span className="text-xs font-mono text-slate-400 ml-1.5">m³/day</span>
           </div>
           <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-500">
-            Geri Kazanım %{twinState.netRecoveryPct.toFixed(1)} · Saat{' '}
+            Recovery {twinState.netRecoveryPct.toFixed(1)}% · Hour{' '}
             <strong data-testid="twin-hours" className="text-slate-800">
               {twinState.simHours.toFixed(1)}
             </strong>{' '}
@@ -421,7 +421,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
         </div>
 
         <div className="bg-white border border-slate-200 p-3.5">
-          <div className="text-[11px] font-medium text-slate-500">Ortalama TMP & Geçirgenlik</div>
+          <div className="text-[11px] font-medium text-slate-500">Average TMP & Permeability</div>
           <div className="mt-1 flex items-baseline">
             <span
               data-testid="twin-tmp"
@@ -431,17 +431,17 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
             </span>
             <span className="text-xs font-mono text-slate-400 ml-1.5">bar</span>
             <span className="text-xs font-mono tabular-nums text-emerald-700 ml-auto font-medium">
-              %{twinState.avgPermeabilityPct.toFixed(1)}
+              {twinState.avgPermeabilityPct.toFixed(1)}%
             </span>
           </div>
           <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-500">
-            Ort. Akı {twinState.avgFluxLmh.toFixed(1)} LMH · {twinState.backwashCount} BW ·{' '}
+            Avg. Flux {twinState.avgFluxLmh.toFixed(1)} LMH · {twinState.backwashCount} BW ·{' '}
             {twinState.cipCount} CIP
           </div>
         </div>
 
         <div className="bg-white border border-slate-200 p-3.5">
-          <div className="text-[11px] font-medium text-slate-500">Çıkış Su Kalitesi (SKKY/OSB)</div>
+          <div className="text-[11px] font-medium text-slate-500">Effluent Quality (Discharge Limits)</div>
           <div className="mt-1 flex items-baseline gap-2">
             <span
               data-testid="twin-metal"
@@ -452,7 +452,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
             <span className="text-xs font-mono text-slate-400">mg/L Metal</span>
           </div>
           <div className="mt-1 flex items-center justify-between gap-2 text-[11px] font-mono tabular-nums">
-            <span className="text-slate-500">KOİ {twinState.finalCodMgL} mg/L</span>
+            <span className="text-slate-500">COD {twinState.finalCodMgL} mg/L</span>
             <span className={`font-sans font-medium ${qualityStatus.tone}`}>
               {qualityStatus.label}
             </span>
@@ -460,7 +460,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
         </div>
 
         <div className="bg-white border border-slate-200 p-3.5">
-          <div className="text-[11px] font-medium text-slate-500">Anlık Güç & Günlük OPEX</div>
+          <div className="text-[11px] font-medium text-slate-500">Instant Power & Daily OPEX</div>
           <div className="mt-1 flex items-baseline">
             <span className="text-2xl font-mono font-semibold tabular-nums text-slate-900">
               {twinState.totalPowerKw.toFixed(1)}
@@ -469,8 +469,8 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
           </div>
           <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-500">
             {twinState.specificEnergyKwhM3.toFixed(2)} kWh/m³ · $
-            {(twinState.dailyEnergyCostUsd + twinState.dailyChemicalCostUsd).toLocaleString('tr-TR')}
-            /gün
+            {(twinState.dailyEnergyCostUsd + twinState.dailyChemicalCostUsd).toLocaleString('en-US')}
+            /day
           </div>
         </div>
       </div>
@@ -480,19 +480,19 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200">
           <div>
             <h2 className="text-sm font-semibold text-slate-900">
-              Canlı Endüstriyel Proses Akış Diyagramı (P&amp;ID)
+              Live Industrial Process Flow Diagram (P&amp;ID)
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              5 kademeli entegre arıtma hattı: Koagülasyon → VFD Pompa → Paralel UF Membran Skidleri →{' '}
-              {polishSpec.title} → Permeat Geri Kazanım
+              5-stage integrated treatment train: Coagulation → VFD Pump → Parallel UF Membrane Skids →{' '}
+              {polishSpec.title} → Permeate Recovery
             </p>
           </div>
           <div className="text-[11px] font-mono tabular-nums text-slate-600 flex items-center gap-3">
-            <span>Giriş Şoku: {config.shockLoadFactor.toFixed(1)}×</span>
+            <span>Inlet Shock: {config.shockLoadFactor.toFixed(1)}×</span>
             <span className="text-slate-300">|</span>
-            <span>Koagülant: {config.coagulantDoseMgL} mg/L</span>
+            <span>Coagulant: {config.coagulantDoseMgL} mg/L</span>
             <span className="text-slate-300">|</span>
-            <span>Parlatma: {polishSpec.short}</span>
+            <span>Polishing: {polishSpec.short}</span>
           </div>
         </div>
 
@@ -501,7 +501,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
             viewBox="0 0 1120 306"
             className="w-full min-w-[820px] h-auto block select-none"
             role="img"
-            aria-label="Endüstriyel arıtma tesisi canlı P&ID proses diyagramı"
+            aria-label="Industrial treatment plant live P&ID process diagram"
           >
             <defs>
               <marker
@@ -603,7 +603,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
               markerEnd="url(#arrow-amber)"
             />
             <text x="795" y="251" textAnchor="middle" fill="#92400e" fontSize="10" fontFamily="monospace">
-              Geri Yıkama / CIP Hattı ({twinState.backwashCount} BW · {twinState.cipCount} CIP)
+              Backwash / CIP Line ({twinState.backwashCount} BW · {twinState.cipCount} CIP)
             </text>
 
             {/* Concentrate / Sludge Reject Line */}
@@ -615,7 +615,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
               strokeDasharray="4 4"
             />
             <text x="370" y="294" textAnchor="middle" fill="#475569" fontSize="10" fontFamily="monospace">
-              Çamur Susuzlaştırma &amp; Konsantre Geri Devir Hattı (Geri Kazanım %{twinState.netRecoveryPct.toFixed(1)})
+              Sludge Dewatering &amp; Concentrate Recycle Line (Recovery {twinState.netRecoveryPct.toFixed(1)}%)
             </text>
 
             {/* UNIT U-101: Equalization & Coagulation */}
@@ -623,16 +623,16 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
               <rect width="184" height="156" rx="3" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.5" />
               <rect width="184" height="24" rx="2" fill="#0f172a" />
               <text x="10" y="16" fill="#f8fafc" fontSize="10.5" fontWeight="600" fontFamily="monospace">
-                U-101 · KOAGÜLASYON
+                U-101 · COAGULATION
               </text>
               <text x="10" y="42" fill="#334155" fontSize="10.5" fontWeight="600">
-                Ham Atık Su &amp; Flokülasyon
+                Raw Wastewater &amp; Flocculation
               </text>
               <text x="10" y="64" fill="#475569" fontSize="10.5" fontFamily="monospace">
                 TSS: {twinState.inletTssMgL} mg/L
               </text>
               <text x="10" y="82" fill="#475569" fontSize="10.5" fontFamily="monospace">
-                KOİ: {twinState.inletCodMgL} mg/L
+                COD: {twinState.inletCodMgL} mg/L
               </text>
               <text x="10" y="100" fill="#475569" fontSize="10.5" fontFamily="monospace">
                 Metal: {twinState.inletMetalMgL.toFixed(1)} mg/L
@@ -642,7 +642,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
                 PAC/FeCl3: {config.coagulantDoseMgL} mg/L
               </text>
               <text x="10" y="145" fill="#047857" fontSize="10" fontFamily="monospace">
-                Metal Çöktürme: %{coag.metalPrecipPct.toFixed(0)}
+                Metal Precipitation: {coag.metalPrecipPct.toFixed(0)}%
               </text>
             </g>
 
@@ -651,7 +651,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
               <rect width="138" height="134" rx="3" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.5" />
               <rect width="138" height="24" rx="2" fill="#0369a1" />
               <text x="10" y="16" fill="#ffffff" fontSize="10.5" fontWeight="600" fontFamily="monospace">
-                U-102 · VFD POMPA
+                U-102 · VFD PUMP
               </text>
               {/* Centrifugal pump symbol */}
               <circle cx="69" cy="60" r="18" fill="#f0f9ff" stroke="#0369a1" strokeWidth="1.8" />
@@ -669,11 +669,11 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
               <rect width="240" height="178" rx="3" fill="#ffffff" stroke="#0369a1" strokeWidth="1.8" />
               <rect width="240" height="26" rx="2" fill="#0c4a6e" />
               <text x="10" y="17" fill="#ffffff" fontSize="10.5" fontWeight="600" fontFamily="monospace">
-                U-103 · UF SKİDLERİ ({candidate.genome.id})
+                U-103 · UF SKIDS ({candidate.genome.id})
               </text>
 
               <text x="10" y="42" fill="#334155" fontSize="10" fontFamily="monospace">
-                {twinState.totalModules} Modül · {twinState.totalAreaM2} m² · Akı {twinState.avgFluxLmh.toFixed(1)} LMH
+                {twinState.totalModules} Modules · {twinState.totalAreaM2} m² · Flux {twinState.avgFluxLmh.toFixed(1)} LMH
               </text>
 
               {/* Live Individual Skid Bars */}
@@ -689,7 +689,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
                         ? '#e11d48'
                         : '#059669';
                 const modeTag =
-                  skid.mode === 'filtration' ? 'SÜZ' : skid.mode === 'backwash' ? 'BW' : 'CIP';
+                  skid.mode === 'filtration' ? 'FILT' : skid.mode === 'backwash' ? 'BW' : 'CIP';
 
                 return (
                   <g key={skid.id} transform={`translate(10, ${y})`}>
@@ -699,7 +699,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
                     <rect x="22" y="2" width="116" height="11" rx="1.5" fill="#e2e8f0" />
                     <rect x="22" y="2" width={Math.max(4, barW)} height="11" rx="1.5" fill={barColor} />
                     <text x="145" y="11" fill="#0f172a" fontSize="9.5" fontFamily="monospace">
-                      %{skid.permeabilityPct.toFixed(0)}
+                      {skid.permeabilityPct.toFixed(0)}%
                     </text>
                     <text x="184" y="11" fill={barColor} fontSize="9.5" fontWeight="600" fontFamily="monospace">
                       {modeTag}
@@ -709,7 +709,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
               })}
 
               <text x="10" y="170" fill="#475569" fontSize="9.5" fontFamily="monospace">
-                UF Çıkış: TSS {twinState.ufEffluentTssMgL} · Metal {twinState.ufEffluentMetalMgL} mg/L
+                UF Outlet: TSS {twinState.ufEffluentTssMgL} · Metal {twinState.ufEffluentMetalMgL} mg/L
               </text>
             </g>
 
@@ -731,27 +731,27 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
                 fill={config.polishingStage === 'bypass' ? '#64748b' : '#075985'}
               />
               <text x="10" y="16" fill="#ffffff" fontSize="10.5" fontWeight="600" fontFamily="monospace">
-                U-104 · PARLATMA
+                U-104 · POLISHING
               </text>
               <text x="10" y="46" fill="#0f172a" fontSize="11" fontWeight="600">
                 {polishSpec.title}
               </text>
               <text x="10" y="66" fill="#475569" fontSize="10" fontFamily="monospace">
-                Basınç: {polishSpec.pressure}
+                Pressure: {polishSpec.pressure}
               </text>
               <text x="10" y="84" fill="#475569" fontSize="9.5" fontFamily="monospace">
                 {config.polishingStage === 'bypass'
-                  ? 'İyonik Giderim: %0'
+                  ? 'Ionic Removal: 0%'
                   : config.polishingStage === 'nf'
-                    ? 'Metal %94 · TDS %58'
-                    : 'Metal %99.4 · TDS %97'}
+                    ? 'Metal 94% · TDS 58%'
+                    : 'Metal 99.4% · TDS 97%'}
               </text>
               <line x1="10" y1="98" x2="136" y2="98" stroke="#e2e8f0" />
               <text x="10" y="116" fill="#0369a1" fontSize="10" fontFamily="monospace">
-                Çıkış TDS: {twinState.finalTdsMgL}
+                Outlet TDS: {twinState.finalTdsMgL}
               </text>
               <text x="10" y="134" fill="#047857" fontSize="10" fontFamily="monospace">
-                Çıkış KOİ: {twinState.finalCodMgL} mg/L
+                Outlet COD: {twinState.finalCodMgL} mg/L
               </text>
             </g>
 
@@ -772,16 +772,16 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
                 fill={twinState.dischargeCompliant ? '#065f46' : '#9f1239'}
               />
               <text x="10" y="16" fill="#ffffff" fontSize="10.5" fontWeight="600" fontFamily="monospace">
-                U-105 · PERMEAT
+                U-105 · PERMEATE
               </text>
               <text x="10" y="45" fill="#0f172a" fontSize="11.5" fontWeight="700" fontFamily="monospace">
-                {twinState.currentFlowM3Day.toLocaleString('tr-TR')} m³/gün
+                {twinState.currentFlowM3Day.toLocaleString('en-US')} m³/day
               </text>
               <text x="10" y="66" fill="#334155" fontSize="10" fontFamily="monospace">
                 TSS: {twinState.finalTssMgL.toFixed(1)} mg/L
               </text>
               <text x="10" y="84" fill="#334155" fontSize="10" fontFamily="monospace">
-                KOİ: {twinState.finalCodMgL} mg/L
+                COD: {twinState.finalCodMgL} mg/L
               </text>
               <text x="10" y="102" fill="#334155" fontSize="10" fontFamily="monospace">
                 Metal: {twinState.finalMetalMgL.toFixed(2)} mg/L
@@ -797,10 +797,10 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
                 fontWeight="700"
               >
                 {twinState.reuseCompliant
-                  ? 'GERİ KULLANIM UYGUN'
+                  ? 'REUSE OK'
                   : twinState.dischargeCompliant
-                    ? 'OSB DEŞARJ UYGUN'
-                    : 'LİMİT AŞIMI!'}
+                    ? 'DISCHARGE OK'
+                    : 'LIMIT EXCEEDED!'}
               </text>
             </g>
           </svg>
@@ -812,8 +812,8 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
         {/* Operator Control Desk (5 cols) */}
         <section className="lg:col-span-5 bg-white border border-slate-200 p-4 space-y-4">
           <div className="flex items-baseline justify-between pb-2.5 border-b border-slate-200">
-            <h2 className="text-sm font-semibold text-slate-900">Operatör Kontrol Masası</h2>
-            <span className="text-[11px] font-mono text-slate-500">SCADA Set Noktaları</span>
+            <h2 className="text-sm font-semibold text-slate-900">Operator Control Desk</h2>
+            <span className="text-[11px] font-mono text-slate-500">SCADA Set Points</span>
           </div>
 
           <div className="space-y-3">
@@ -821,10 +821,10 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
             <div>
               <div className="flex justify-between text-xs mb-1">
                 <label htmlFor="twin-flow-slider" className="text-slate-600">
-                  Tesis Tasarım Debisi
+                  Plant Design Flow
                 </label>
                 <span className="font-mono tabular-nums font-medium text-slate-900">
-                  {config.designFlowM3Day.toLocaleString('tr-TR')} m³/gün
+                  {config.designFlowM3Day.toLocaleString('en-US')} m³/day
                 </span>
               </div>
               <input
@@ -843,7 +843,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
             <div>
               <div className="flex justify-between text-xs mb-1">
                 <label htmlFor="twin-coag-slider" className="text-slate-600">
-                  Koagülant Dozajı (PAC / FeCl₃)
+                  Coagulant Dose (PAC / FeCl₃)
                 </label>
                 <span className="font-mono tabular-nums font-medium text-slate-900">
                   {config.coagulantDoseMgL} mg/L
@@ -860,14 +860,14 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
                 className="w-full h-1.5"
               />
               <div className="text-[11px] font-mono tabular-nums text-slate-500 mt-1">
-                Metal Çöktürme %{coag.metalPrecipPct.toFixed(0)} · Tıkanma Çarpanı{' '}
+                Metal Precipitation {coag.metalPrecipPct.toFixed(0)}% · Fouling Multiplier{' '}
                 {coag.flocFoulingReduction.toFixed(2)}×
               </div>
             </div>
 
             {/* Ionic Polishing Stage */}
             <div>
-              <div className="text-xs text-slate-600 mb-1.5">İyonik Parlatma Kademesi (U-104)</div>
+              <div className="text-xs text-slate-600 mb-1.5">Ionic Polishing Stage (U-104)</div>
               <div className="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-md">
                 {(['bypass', 'nf', 'ro'] as PolishingStageMode[]).map((mode) => (
                   <button
@@ -888,12 +888,12 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
 
             {/* Shock Load Factor */}
             <div>
-              <div className="text-xs text-slate-600 mb-1.5">Giriş Kirlilik Şoku (Yük Faktörü)</div>
+              <div className="text-xs text-slate-600 mb-1.5">Inlet Pollution Shock (Load Factor)</div>
               <div className="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-md">
                 {[
                   { val: 1.0, label: '1.0× Normal' },
-                  { val: 1.5, label: '1.5× Pik' },
-                  { val: 2.2, label: '2.2× Ağır Şok' },
+                  { val: 1.5, label: '1.5× Peak' },
+                  { val: 2.2, label: '2.2× Heavy Shock' },
                 ].map((opt) => (
                   <button
                     key={opt.val}
@@ -915,10 +915,10 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
             <div>
               <div className="flex justify-between text-xs mb-1">
                 <label htmlFor="twin-bw-slider" className="text-slate-600">
-                  Otomatik Geri Yıkama Periyodu
+                  Automatic Backwash Interval
                 </label>
                 <span className="font-mono tabular-nums font-medium text-slate-900">
-                  Her {config.backwashIntervalHours} saatte
+                  Every {config.backwashIntervalHours} h
                 </span>
               </div>
               <input
@@ -939,17 +939,17 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
           {/* Compact Live UF Skid Telemetry Table */}
           <div className="pt-2 border-t border-slate-200">
             <div className="text-xs font-semibold text-slate-800 mb-2">
-              Paralel UF Skid Telemetrisi ({twinState.skids.length} Skid)
+              Parallel UF Skid Telemetry ({twinState.skids.length} Skids)
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-[11px] font-mono tabular-nums">
                 <thead>
                   <tr className="border-b border-slate-200 text-slate-500 text-left">
                     <th className="py-1 font-medium">Skid</th>
-                    <th className="py-1 font-medium">Durum</th>
+                    <th className="py-1 font-medium">Status</th>
                     <th className="py-1 font-medium text-right">TMP</th>
-                    <th className="py-1 font-medium text-right">Akı</th>
-                    <th className="py-1 font-medium text-right">Geçirgenlik</th>
+                    <th className="py-1 font-medium text-right">Flux</th>
+                    <th className="py-1 font-medium text-right">Permeability</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -958,9 +958,9 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
                       <td className="py-1.5 text-slate-800 font-medium">{s.id}</td>
                       <td className="py-1.5 font-sans">
                         {s.mode === 'filtration'
-                          ? 'Süzme'
+                          ? 'Filtration'
                           : s.mode === 'backwash'
-                            ? 'Geri Yıkama'
+                            ? 'Backwash'
                             : 'CIP'}
                       </td>
                       <td className="py-1.5 text-right text-slate-700">{s.tmpBar.toFixed(2)} bar</td>
@@ -970,7 +970,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
                           s.permeabilityPct < 60 ? 'text-rose-700' : 'text-emerald-700'
                         }`}
                       >
-                        %{s.permeabilityPct.toFixed(1)}
+                        {s.permeabilityPct.toFixed(1)}%
                       </td>
                     </tr>
                   ))}
@@ -986,15 +986,15 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
             <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 border-b border-slate-200">
               <div>
                 <h2 className="text-sm font-semibold text-slate-900">
-                  SCADA Zaman Serisi — TMP (bar) &amp; Membran Geçirgenliği (%)
+                  SCADA Time Series — TMP (bar) &amp; Membrane Permeability (%)
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Tıkanma artışı, kademeli geri yıkama (BW) kurtarması ve kimyasal CIP döngüleri
+                  Fouling build-up, stepwise backwash (BW) recovery and chemical CIP cycles
                 </p>
               </div>
               <div className="flex items-center gap-3 text-[11px] font-mono">
                 <span className="text-sky-700 font-medium">━ TMP (bar)</span>
-                <span className="text-emerald-700 font-medium">━ Geçirgenlik (%)</span>
+                <span className="text-emerald-700 font-medium">━ Permeability (%)</span>
                 <span className="text-amber-700">┆ BW</span>
                 <span className="text-rose-700">│ CIP</span>
               </div>
@@ -1005,7 +1005,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
                 viewBox={`0 0 ${trendChart.width} ${trendChart.height}`}
                 className="w-full h-auto block"
                 role="img"
-                aria-label="TMP ve membran geçirgenliği canlı SCADA trend grafiği"
+                aria-label="Live SCADA trend chart of TMP and membrane permeability"
               >
                 {/* Horizontal gridlines */}
                 {[0, 0.25, 0.5, 0.75, 1].map((frac) => {
@@ -1040,7 +1040,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
                         fontSize="10"
                         fontFamily="monospace"
                       >
-                        %{permVal}
+                        {permVal}%
                       </text>
                     </g>
                   );
@@ -1111,7 +1111,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
                   fontSize="10"
                   fontFamily="monospace"
                 >
-                  İşletme Süresi (saat)
+                  Operating Time (hours)
                 </text>
                 <text
                   x={trendChart.padL + trendChart.innerW}
@@ -1130,19 +1130,19 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
           {/* Pore Architecture Impact Callout Strip */}
           <div className="mt-4 pt-3 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             <div className="bg-slate-50 border border-slate-200 px-3 py-2">
-              <div className="text-[10px] text-slate-500">Gözenek Mimarisi</div>
+              <div className="text-[10px] text-slate-500">Pore Architecture</div>
               <div className="font-medium text-slate-900 mt-0.5">
                 {ARCH_LABELS[candidate.lowFi.poreArchitectureClass]}
               </div>
             </div>
             <div className="bg-slate-50 border border-slate-200 px-3 py-2">
-              <div className="text-[10px] text-slate-500">Hidrolik Geri Yıkama Verimi</div>
+              <div className="text-[10px] text-slate-500">Hydraulic Backwash Efficiency</div>
               <div className="font-mono tabular-nums font-semibold text-emerald-700 mt-0.5">
-                %{candidate.lowFi.backwashRecoveryPct.toFixed(1)}
+                {candidate.lowFi.backwashRecoveryPct.toFixed(1)}%
               </div>
             </div>
             <div className="bg-slate-50 border border-slate-200 px-3 py-2">
-              <div className="text-[10px] text-slate-500">İç Gözenek Tıkanma Riski</div>
+              <div className="text-[10px] text-slate-500">Internal Pore Clogging Risk</div>
               <div
                 className={`font-mono tabular-nums font-semibold mt-0.5 ${
                   candidate.lowFi.internalPluggingRiskPct > 35
@@ -1152,7 +1152,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
                       : 'text-emerald-700'
                 }`}
               >
-                %{candidate.lowFi.internalPluggingRiskPct.toFixed(1)}
+                {candidate.lowFi.internalPluggingRiskPct.toFixed(1)}%
               </div>
             </div>
           </div>
@@ -1185,11 +1185,11 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
       <section className="bg-white border border-slate-200 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-200">
           <h2 className="text-sm font-semibold text-slate-900">
-            Kademeli Su Kalitesi Kütle Dengesi (mg/L)
+            Stage-by-Stage Water Quality Mass Balance (mg/L)
           </h2>
           <span className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-500">
             <Droplets className="w-3.5 h-3.5 text-sky-700" />
-            SKKY &amp; Proses Geri Kullanım Denetimi
+            Discharge &amp; Process Reuse Check
           </span>
         </div>
 
@@ -1197,17 +1197,17 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
           <table className="w-full text-xs">
             <thead>
               <tr className="border-b border-slate-200 text-slate-500 text-left">
-                <th className="py-2 font-medium">Kirletici Parametre</th>
-                <th className="py-2 font-medium text-right">Ham Giriş</th>
-                <th className="py-2 font-medium text-right">UF Çıkışı</th>
-                <th className="py-2 font-medium text-right">Nihai Permeat</th>
-                <th className="py-2 font-medium text-right">SKKY / Geri Kullanım</th>
+                <th className="py-2 font-medium">Contaminant Parameter</th>
+                <th className="py-2 font-medium text-right">Raw Inlet</th>
+                <th className="py-2 font-medium text-right">UF Outlet</th>
+                <th className="py-2 font-medium text-right">Final Permeate</th>
+                <th className="py-2 font-medium text-right">Discharge / Reuse</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 font-mono tabular-nums">
               <tr>
                 <td className="py-2 font-sans font-medium text-slate-800">
-                  Askıda Katı Madde (TSS)
+                  Total Suspended Solids (TSS)
                 </td>
                 <td className="py-2 text-right text-slate-600">{twinState.inletTssMgL}</td>
                 <td className="py-2 text-right text-slate-700">{twinState.ufEffluentTssMgL}</td>
@@ -1222,7 +1222,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
               </tr>
               <tr>
                 <td className="py-2 font-sans font-medium text-slate-800">
-                  Kimyasal Oksijen İhtiyacı (KOİ)
+                  Chemical Oxygen Demand (COD)
                 </td>
                 <td className="py-2 text-right text-slate-600">{twinState.inletCodMgL}</td>
                 <td className="py-2 text-right text-slate-700">{twinState.ufEffluentCodMgL}</td>
@@ -1237,7 +1237,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
               </tr>
               <tr>
                 <td className="py-2 font-sans font-medium text-slate-800">
-                  Çözünmüş Ağır Metal (Cr/Ni/Zn)
+                  Dissolved Heavy Metals (Cr/Ni/Zn)
                 </td>
                 <td className="py-2 text-right text-slate-600">
                   {twinState.inletMetalMgL.toFixed(1)}
@@ -1256,7 +1256,7 @@ export const PlantDigitalTwinView: React.FC<PlantDigitalTwinViewProps> = ({
               </tr>
               <tr>
                 <td className="py-2 font-sans font-medium text-slate-800">
-                  Toplam Çözünmüş Tuz (TDS)
+                  Total Dissolved Solids (TDS)
                 </td>
                 <td className="py-2 text-right text-slate-600">{twinState.inletTdsMgL}</td>
                 <td className="py-2 text-right text-slate-700">{twinState.inletTdsMgL}</td>

@@ -141,10 +141,10 @@ export const ParetoArchiveView: React.FC<ParetoArchiveViewProps> = ({
               <GitCompare className="w-4 h-4 text-sky-700 shrink-0" />
               <div>
                 <h2 className="text-base font-semibold text-slate-900">
-                  Yan Yana A/B Membran Kıyaslama (Benchmark)
+                  Side-by-Side A/B Membrane Benchmark
                 </h2>
                 <p className="text-xs text-slate-500">
-                  Aktif atık su profilinde ({feed.shortName}, 2.500 m³/gün) iki membran adayının akı, ömür ve 10 yıllık NPV farkları
+                  Flux, lifetime and 10-year NPV differences between two membrane candidates on the active wastewater profile ({feed.shortName}, 2,500 m³/day)
                 </p>
               </div>
             </div>
@@ -190,20 +190,20 @@ export const ParetoArchiveView: React.FC<ParetoArchiveViewProps> = ({
             <table className="w-full text-xs">
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
-                  <th className="py-2 px-3 text-left font-semibold">Mühendislik Metriği</th>
+                  <th className="py-2 px-3 text-left font-semibold">Engineering Metric</th>
                   <th className="py-2 px-3 text-right font-semibold text-sky-900">
-                    Aday A · {benchA.candidate.genome.id} ({MATERIAL_SPECS[benchA.candidate.genome.material].shortLabel})
+                    Candidate A · {benchA.candidate.genome.id} ({MATERIAL_SPECS[benchA.candidate.genome.material].shortLabel})
                   </th>
                   <th className="py-2 px-3 text-right font-semibold text-emerald-900">
-                    Aday B · {benchB.candidate.genome.id} ({MATERIAL_SPECS[benchB.candidate.genome.material].shortLabel})
+                    Candidate B · {benchB.candidate.genome.id} ({MATERIAL_SPECS[benchB.candidate.genome.material].shortLabel})
                   </th>
-                  <th className="py-2 px-3 text-right font-semibold">Fark (B vs A)</th>
+                  <th className="py-2 px-3 text-right font-semibold">Difference (B vs A)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 font-mono tabular-nums">
                 {[
                   {
-                    label: '24s İşletme Akısı (J₂₄)',
+                    label: '24 h Operating Flux (J₂₄)',
                     aStr: `${benchA.candidate.lowFi.flux24hLmh.toFixed(1)} LMH`,
                     bStr: `${benchB.candidate.lowFi.flux24hLmh.toFixed(1)} LMH`,
                     delta: formatDeltaPct(
@@ -213,9 +213,9 @@ export const ParetoArchiveView: React.FC<ParetoArchiveViewProps> = ({
                     ),
                   },
                   {
-                    label: 'Kirletici Giderimi & EPA LRV',
-                    aStr: `%${benchA.candidate.lowFi.rejectionPct.toFixed(2)} (LRV ${benchA.candidate.lowFi.industrialAudit.lrv100Nm.toFixed(2)})`,
-                    bStr: `%${benchB.candidate.lowFi.rejectionPct.toFixed(2)} (LRV ${benchB.candidate.lowFi.industrialAudit.lrv100Nm.toFixed(2)})`,
+                    label: 'Contaminant Rejection & EPA LRV',
+                    aStr: `${benchA.candidate.lowFi.rejectionPct.toFixed(2)}% (LRV ${benchA.candidate.lowFi.industrialAudit.lrv100Nm.toFixed(2)})`,
+                    bStr: `${benchB.candidate.lowFi.rejectionPct.toFixed(2)}% (LRV ${benchB.candidate.lowFi.industrialAudit.lrv100Nm.toFixed(2)})`,
                     delta: formatDeltaPct(
                       benchA.candidate.lowFi.rejectionPct,
                       benchB.candidate.lowFi.rejectionPct,
@@ -223,13 +223,13 @@ export const ParetoArchiveView: React.FC<ParetoArchiveViewProps> = ({
                     ),
                   },
                   {
-                    label: 'Gözenek Yorgunluk Ömrü (Palmgren-Miner)',
-                    aStr: `${benchA.lifetimeDays.toLocaleString('tr-TR')} gün (${benchA.lifetimeYears} yıl)`,
-                    bStr: `${benchB.lifetimeDays.toLocaleString('tr-TR')} gün (${benchB.lifetimeYears} yıl)`,
+                    label: 'Pore Fatigue Lifetime (Palmgren-Miner)',
+                    aStr: `${benchA.lifetimeDays.toLocaleString('en-US')} days (${benchA.lifetimeYears} yr)`,
+                    bStr: `${benchB.lifetimeDays.toLocaleString('en-US')} days (${benchB.lifetimeYears} yr)`,
                     delta: formatDeltaPct(benchA.lifetimeDays, benchB.lifetimeDays, true),
                   },
                   {
-                    label: 'Özgül Enerji Tüketimi (SEC)',
+                    label: 'Specific Energy Consumption (SEC)',
                     aStr: `${benchA.candidate.lowFi.specificEnergyKwhM3.toFixed(3)} kWh/m³`,
                     bStr: `${benchB.candidate.lowFi.specificEnergyKwhM3.toFixed(3)} kWh/m³`,
                     delta: formatDeltaPct(
@@ -239,27 +239,27 @@ export const ParetoArchiveView: React.FC<ParetoArchiveViewProps> = ({
                     ),
                   },
                   {
-                    label: 'Toplam Tesis CapEx (2.500 m³/gün)',
+                    label: 'Total Plant CapEx (2,500 m³/day)',
                     aStr: `$${benchA.capexUsd.toLocaleString('en-US')}`,
                     bStr: `$${benchB.capexUsd.toLocaleString('en-US')}`,
                     delta: formatDeltaPct(benchA.capexUsd, benchB.capexUsd, false),
                   },
                   {
-                    label: 'Seviyelendirilmiş Su Maliyeti (LWC)',
+                    label: 'Levelized Water Cost (LWC)',
                     aStr: `$${benchA.lwcUsdM3.toFixed(3)}/m³`,
                     bStr: `$${benchB.lwcUsdM3.toFixed(3)}/m³`,
                     delta: formatDeltaPct(benchA.lwcUsdM3, benchB.lwcUsdM3, false),
                   },
                   {
-                    label: '10 Yıllık Net Bugünkü Değer (NPV)',
+                    label: '10-Year Net Present Value (NPV)',
                     aStr: `$${benchA.npvUsd.toLocaleString('en-US')}`,
                     bStr: `$${benchB.npvUsd.toLocaleString('en-US')}`,
                     delta: formatDeltaPct(benchA.npvUsd, benchB.npvUsd, true),
                   },
                   {
-                    label: 'Geri Yıkama Kurtarma · Emniyet (SF)',
-                    aStr: `%${benchA.candidate.lowFi.backwashRecoveryPct.toFixed(1)} · ${benchA.candidate.lowFi.mechanicalSafetyFactor.toFixed(2)}×`,
-                    bStr: `%${benchB.candidate.lowFi.backwashRecoveryPct.toFixed(1)} · ${benchB.candidate.lowFi.mechanicalSafetyFactor.toFixed(2)}×`,
+                    label: 'Backwash Recovery · Safety (SF)',
+                    aStr: `${benchA.candidate.lowFi.backwashRecoveryPct.toFixed(1)}% · ${benchA.candidate.lowFi.mechanicalSafetyFactor.toFixed(2)}×`,
+                    bStr: `${benchB.candidate.lowFi.backwashRecoveryPct.toFixed(1)}% · ${benchB.candidate.lowFi.mechanicalSafetyFactor.toFixed(2)}×`,
                     delta: formatDeltaPct(
                       benchA.candidate.lowFi.backwashRecoveryPct,
                       benchB.candidate.lowFi.backwashRecoveryPct,
@@ -284,9 +284,9 @@ export const ParetoArchiveView: React.FC<ParetoArchiveViewProps> = ({
       <div className="bg-white border border-slate-200">
         <div className="p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-lg font-semibold text-slate-900">Pareto Membran Tasarım Arşivi</h2>
+            <h2 className="text-lg font-semibold text-slate-900">Pareto Membrane Design Archive</h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Aktif popülasyondaki {population.length} membran genomu · A/B kıyaslama ve CFD doğrulama arşivi
+              {population.length} membrane genomes in the active population · A/B benchmark and CFD validation archive
             </p>
           </div>
 
@@ -311,7 +311,7 @@ export const ParetoArchiveView: React.FC<ParetoArchiveViewProps> = ({
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  {mat === 'ALL' ? 'Tümü' : MATERIAL_SPECS[mat].shortLabel}
+                  {mat === 'ALL' ? 'All' : MATERIAL_SPECS[mat].shortLabel}
                 </button>
               ))}
             </div>
@@ -325,7 +325,7 @@ export const ParetoArchiveView: React.FC<ParetoArchiveViewProps> = ({
                   : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
               }`}
             >
-              Sadece Pareto-1 Cephesi
+              Pareto Front 1 Only
             </button>
           </div>
         </div>
@@ -334,18 +334,18 @@ export const ParetoArchiveView: React.FC<ParetoArchiveViewProps> = ({
           <table className="w-full text-xs">
             <thead>
               <tr className="bg-slate-50 border-b border-slate-200 text-left text-slate-600">
-                <th className="py-3 px-4 font-semibold">Genom ID</th>
-                <th className="py-3 px-3 font-semibold">Malzeme</th>
-                <th className="py-3 px-3 text-right font-semibold">Gözenek (nm)</th>
-                <th className="py-3 px-3 text-right font-semibold">Gözeneklilik</th>
-                <th className="py-3 px-3 text-right font-semibold">Kalınlık / τ</th>
+                <th className="py-3 px-4 font-semibold">Genome ID</th>
+                <th className="py-3 px-3 font-semibold">Material</th>
+                <th className="py-3 px-3 text-right font-semibold">Pore (nm)</th>
+                <th className="py-3 px-3 text-right font-semibold">Porosity</th>
+                <th className="py-3 px-3 text-right font-semibold">Thickness / τ</th>
                 <th className="py-3 px-3 text-right font-semibold">
                   <button
                     type="button"
                     onClick={() => setSortKey('flux')}
                     className="inline-flex items-center gap-1 hover:text-slate-900 whitespace-nowrap"
                   >
-                    24s Akı (LMH)
+                    24 h Flux (LMH)
                     <ArrowUpDown className="w-3 h-3" />
                   </button>
                 </th>
@@ -355,7 +355,7 @@ export const ParetoArchiveView: React.FC<ParetoArchiveViewProps> = ({
                     onClick={() => setSortKey('rejection')}
                     className="inline-flex items-center gap-1 hover:text-slate-900 whitespace-nowrap"
                   >
-                    Giderim (%)
+                    Rejection (%)
                     <ArrowUpDown className="w-3 h-3" />
                   </button>
                 </th>
@@ -365,7 +365,7 @@ export const ParetoArchiveView: React.FC<ParetoArchiveViewProps> = ({
                     onClick={() => setSortKey('fouling')}
                     className="inline-flex items-center gap-1 hover:text-slate-900 whitespace-nowrap"
                   >
-                    Tıkanma Dir.
+                    Fouling Res.
                     <ArrowUpDown className="w-3 h-3" />
                   </button>
                 </th>
@@ -375,7 +375,7 @@ export const ParetoArchiveView: React.FC<ParetoArchiveViewProps> = ({
                     onClick={() => setSortKey('safety')}
                     className="inline-flex items-center gap-1 hover:text-slate-900 whitespace-nowrap"
                   >
-                    Emniyet (SF)
+                    Safety (SF)
                     <ArrowUpDown className="w-3 h-3" />
                   </button>
                 </th>
@@ -385,12 +385,12 @@ export const ParetoArchiveView: React.FC<ParetoArchiveViewProps> = ({
                     onClick={() => setSortKey('fitness')}
                     className="inline-flex items-center gap-1 hover:text-slate-900 whitespace-nowrap"
                   >
-                    Uygunluk
+                    Fitness
                     <ArrowUpDown className="w-3 h-3" />
                   </button>
                 </th>
-                <th className="py-3 px-3 font-semibold">CFD Durumu</th>
-                <th className="py-3 px-4 text-right font-semibold">Kıyasla / İşlem</th>
+                <th className="py-3 px-3 font-semibold">CFD Status</th>
+                <th className="py-3 px-4 text-right font-semibold">Compare / Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200">
@@ -455,11 +455,11 @@ export const ParetoArchiveView: React.FC<ParetoArchiveViewProps> = ({
                               : 'text-amber-700 font-medium'
                           }
                         >
-                          {cand.cfd.status === 'validated' ? 'Doğrulandı' : 'Sapma'} (
+                          {cand.cfd.status === 'validated' ? 'Validated' : 'Sapma'} (
                           {cand.cfd.cfdFluxLmh.toFixed(0)} LMH)
                         </span>
                       ) : (
-                        <span className="text-slate-400">Low-Fi Yalnızca</span>
+                        <span className="text-slate-400">Low-Fi Only</span>
                       )}
                     </td>
                     <td className="py-2.5 px-4 text-right whitespace-nowrap">
@@ -467,7 +467,7 @@ export const ParetoArchiveView: React.FC<ParetoArchiveViewProps> = ({
                         <button
                           type="button"
                           onClick={() => setCompareAId(cand.genome.id)}
-                          title="Kıyaslama Adayı A yap"
+                          title="Set as benchmark candidate A"
                           className={`px-1.5 py-1 text-[11px] font-mono font-semibold border rounded transition-colors ${
                             isA
                               ? 'bg-sky-700 text-white border-sky-700'
@@ -479,7 +479,7 @@ export const ParetoArchiveView: React.FC<ParetoArchiveViewProps> = ({
                         <button
                           type="button"
                           onClick={() => setCompareBId(cand.genome.id)}
-                          title="Kıyaslama Adayı B yap"
+                          title="Set as benchmark candidate B"
                           className={`px-1.5 py-1 text-[11px] font-mono font-semibold border rounded transition-colors ${
                             isB
                               ? 'bg-emerald-700 text-white border-emerald-700'

@@ -107,13 +107,13 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
       cfdResult,
     });
     const scopeTag = csvIncludeAmrFine && solver.amrEnabled ? 'l0-amr2x' : 'l0';
-    const filename = `hidrolab-cfd-akis-alani-${genome.id.toLowerCase()}-${collisionScheme.toLowerCase()}-${scopeTag}.csv`;
+    const filename = `hidrolab-cfd-flow-field-${genome.id.toLowerCase()}-${collisionScheme.toLowerCase()}-${scopeTag}.csv`;
     triggerCsvDownload(csv, filename, csvStats.totalRows);
   };
 
   const handleExportParticlesCsv = () => {
     const csv = exportCfdParticlesAndFoulingCsv(solver, csvDelimiter, csvDelimiter === ';');
-    const filename = `hidrolab-cfd-partikul-tikanma-${genome.id.toLowerCase()}.csv`;
+    const filename = `hidrolab-cfd-particles-fouling-${genome.id.toLowerCase()}.csv`;
     triggerCsvDownload(csv, filename, solver.particles.length + solver.foulingHistory.length);
   };
 
@@ -168,12 +168,12 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
     .join(' ');
 
   const statusText = !cfdResult
-    ? 'Bekliyor'
+    ? 'Pending'
     : cfdResult.status === 'validated'
-      ? 'Doğrulandı'
+      ? 'Validated'
       : cfdResult.status === 'warning'
-        ? 'Model Sapması'
-        : 'Iraksadı';
+        ? 'Model Deviation'
+        : 'Diverged';
   const statusColor = !cfdResult
     ? 'text-slate-500'
     : cfdResult.status === 'validated'
@@ -191,12 +191,12 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200">
           <div>
             <h2 className="text-lg font-semibold text-slate-900">
-              Endüstriyel 2D Lattice-Boltzmann (D2Q9-{collisionScheme}) CFD Doğrulama Tezgahı
+              Industrial 2D Lattice-Boltzmann (D2Q9-{collisionScheme}) CFD Validation Bench
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Aktif Aday: <span className="font-mono text-slate-800">{genome.id}</span> ·{' '}
-              {MATERIAL_SPECS[genome.material].label} · Gözenek {genome.poreDiameterNm.toFixed(1)} nm ·{' '}
-              Besleme: {feed.name}
+              Active Candidate: <span className="font-mono text-slate-800">{genome.id}</span> ·{' '}
+              {MATERIAL_SPECS[genome.material].label} · Pore {genome.poreDiameterNm.toFixed(1)} nm ·{' '}
+              Feed: {feed.name}
             </p>
           </div>
 
@@ -213,7 +213,7 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  {mode === 'velocity' ? 'Hız Alanı |u|' : mode === 'pressure' ? 'Basınç ΔP' : 'Girdap / Kayma'}
+                  {mode === 'velocity' ? 'Velocity Field |u|' : mode === 'pressure' ? 'Pressure ΔP' : 'Vorticity / Shear'}
                 </button>
               ))}
             </div>
@@ -225,7 +225,7 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-sky-700 hover:bg-sky-800 disabled:opacity-60 rounded whitespace-nowrap shrink-0 transition-colors"
             >
               <Play className="w-3.5 h-3.5" />
-              {isSolving ? 'Çözülüyor...' : 'Tam CFD Çöz (120 İterasyon)'}
+              {isSolving ? 'Solving...' : 'Full CFD Solve (120 Iterations)'}
             </button>
 
             <button
@@ -235,7 +235,7 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
               className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded whitespace-nowrap shrink-0 transition-colors"
             >
               <StepForward className="w-3.5 h-3.5" />
-              +20 Adım
+              +20 Steps
             </button>
 
             <button
@@ -243,10 +243,10 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
               onClick={onResetCfd}
               disabled={isSolving}
               className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded whitespace-nowrap shrink-0 transition-colors"
-              aria-label="CFD çözücüyü sıfırla"
+              aria-label="Reset CFD solver"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              Sıfırla
+              Reset
             </button>
 
             <button
@@ -256,7 +256,7 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
               className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-sky-900 bg-sky-50 border border-sky-300 hover:bg-sky-100 rounded whitespace-nowrap shrink-0 transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
-              Akış Alanı (.csv)
+              Flow Field (.csv)
             </button>
           </div>
         </div>
@@ -266,7 +266,7 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-1.5">
               <label htmlFor="cfd-operator-select" className="text-xs text-slate-600 whitespace-nowrap">
-                Çarpışma Operatörü:
+                Collision Operator:
               </label>
               <select
                 id="cfd-operator-select"
@@ -276,8 +276,8 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
                 onChange={(e) => onCollisionSchemeChange(e.target.value as CollisionScheme)}
                 className="px-2.5 py-1 text-xs font-mono bg-white border border-slate-300 rounded disabled:opacity-50"
               >
-                <option value="TRT">D2Q9-TRT (Λ=3/16 · Duvar Doğru)</option>
-                <option value="BGK">D2Q9-BGK (Tek Gevşeme)</option>
+                <option value="TRT">D2Q9-TRT (Λ=3/16 · Wall-Accurate)</option>
+                <option value="BGK">D2Q9-BGK (Single Relaxation)</option>
               </select>
             </div>
 
@@ -290,12 +290,12 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
                   : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
               }`}
             >
-              {amrEnabled ? 'AMR 2× Aktif (Gözenek Boğazı)' : 'AMR Kapalı (Tekdüze L0)'}
+              {amrEnabled ? 'AMR 2× On (Pore Throats)' : 'AMR Off (Uniform L0)'}
             </button>
 
             <div className="flex items-center gap-1.5">
               <label htmlFor="amr-sensitivity-select" className="text-xs text-slate-600 whitespace-nowrap">
-                İnceltme Eşiği:
+                Refinement Threshold:
               </label>
               <select
                 id="amr-sensitivity-select"
@@ -304,9 +304,9 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
                 onChange={(e) => onAmrSensitivityChange(e.target.value as AmrSensitivity)}
                 className="px-2.5 py-1 text-xs bg-white border border-slate-300 rounded disabled:opacity-50"
               >
-                <option value="low">Düşük (Yalnızca Dar Boğazlar)</option>
-                <option value="balanced">Dengeli (Boğaz + Yüksek Kayma)</option>
-                <option value="high">Yüksek (Geniş Membran Bandı)</option>
+                <option value="low">Low (Narrow Throats Only)</option>
+                <option value="balanced">Balanced (Throats + High Shear)</option>
+                <option value="high">High (Wide Membrane Band)</option>
               </select>
             </div>
 
@@ -320,28 +320,28 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
                   : 'border-slate-300 bg-white text-slate-600'
               }`}
             >
-              AMR Kafes
+              AMR Grid
             </button>
           </div>
 
           {cfdResult && (
             <div className="flex flex-wrap items-center gap-4 text-xs font-mono tabular-nums text-slate-700">
               <div>
-                <span className="font-sans text-slate-500 mr-1.5">L1 Blok:</span>
+                <span className="font-sans text-slate-500 mr-1.5">L1 Blocks:</span>
                 <strong>
                   {cfdResult.amr.activeBlocks}/{cfdResult.amr.totalBlocks}
                 </strong>{' '}
-                <span className="text-slate-500">(%{cfdResult.amr.refinedAreaPct})</span>
+                <span className="text-slate-500">({cfdResult.amr.refinedAreaPct}%)</span>
               </div>
               <div>
-                <span className="font-sans text-slate-500 mr-1.5">AMR Hızlanma:</span>
+                <span className="font-sans text-slate-500 mr-1.5">AMR Speed-up:</span>
                 <strong className="text-emerald-700" data-testid="amr-speedup">
                   {cfdResult.amr.speedupFactor.toFixed(2)}×
                 </strong>{' '}
-                <span className="text-slate-500">(%{cfdResult.amr.computeSavingPct} tasarruf)</span>
+                <span className="text-slate-500">({cfdResult.amr.computeSavingPct}% saved)</span>
               </div>
               <div>
-                <span className="font-sans text-slate-500 mr-1.5">Akustik τ:</span>
+                <span className="font-sans text-slate-500 mr-1.5">Acoustic τ:</span>
                 <span>
                   {cfdResult.amr.tauCoarse.toFixed(2)} → {cfdResult.amr.tauFine.toFixed(2)}
                 </span>
@@ -357,13 +357,13 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
             className="mt-3 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5"
           >
             <div className="border border-slate-200 bg-white px-3 py-2.5">
-              <div className="text-[11px] text-slate-500">Kütle Korunum Hatası</div>
+              <div className="text-[11px] text-slate-500">Mass Conservation Error</div>
               <div
                 className={`mt-0.5 text-sm font-mono font-semibold tabular-nums ${
                   continuityGood ? 'text-emerald-700' : 'text-amber-700'
                 }`}
               >
-                %{audit.continuityErrorPct.toFixed(2)}
+                {audit.continuityErrorPct.toFixed(2)}%
               </div>
               <div className="text-[10px] font-mono text-slate-400">
                 |Q_in - Q_out| / Q_in
@@ -371,7 +371,7 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
             </div>
 
             <div className="border border-slate-200 bg-white px-3 py-2.5">
-              <div className="text-[11px] text-slate-500">Sıkıştırılamazlık (Ma)</div>
+              <div className="text-[11px] text-slate-500">Incompressibility (Ma)</div>
               <div
                 className={`mt-0.5 text-sm font-mono font-semibold tabular-nums ${
                   audit.incompressibleValid ? 'text-emerald-700' : 'text-rose-700'
@@ -380,47 +380,47 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
                 {audit.machMax.toFixed(4)}
               </div>
               <div className="text-[10px] font-mono text-slate-400">
-                {audit.incompressibleValid ? 'Geçerli (Ma < 0.10)' : 'Limit Aşıldı'}
+                {audit.incompressibleValid ? 'Valid (Ma < 0.10)' : 'Limit Exceeded'}
               </div>
             </div>
 
             <div className="border border-slate-200 bg-white px-3 py-2.5">
-              <div className="text-[11px] text-slate-500">Gözenek Reynolds (Re_p)</div>
+              <div className="text-[11px] text-slate-500">Pore Reynolds (Re_p)</div>
               <div className="mt-0.5 text-sm font-mono font-semibold tabular-nums text-slate-900">
                 {audit.reynoldsPore.toExponential(2)}
               </div>
               <div className="text-[10px] font-mono text-slate-400">
-                Stokes / Darcy Laminer
+                Stokes / Darcy Laminar
               </div>
             </div>
 
             <div className="border border-slate-200 bg-white px-3 py-2.5">
-              <div className="text-[11px] text-slate-500">Darcy Geçirgenliği (K)</div>
+              <div className="text-[11px] text-slate-500">Darcy Permeability (K)</div>
               <div className="mt-0.5 text-sm font-mono font-semibold tabular-nums text-slate-900">
                 {audit.darcyPermeabilityM2.toExponential(2)}
               </div>
               <div className="text-[10px] font-mono text-slate-400">
-                m² (İçsel Matris K)
+                m² (Intrinsic Matrix K)
               </div>
             </div>
 
             <div className="border border-slate-200 bg-white px-3 py-2.5">
-              <div className="text-[11px] text-slate-500">Peclet Sayısı (Pe)</div>
+              <div className="text-[11px] text-slate-500">Péclet Number (Pe)</div>
               <div className="mt-0.5 text-sm font-mono font-semibold tabular-nums text-slate-900">
                 {audit.pecletNumber.toFixed(3)}
               </div>
               <div className="text-[10px] font-mono text-slate-400">
-                Taşınım / Difüzyon
+                Advection / Diffusion
               </div>
             </div>
 
             <div className="border border-slate-200 bg-white px-3 py-2.5">
-              <div className="text-[11px] text-slate-500">Duvar Kayma (τ_w)</div>
+              <div className="text-[11px] text-slate-500">Wall Shear (τ_w)</div>
               <div className="mt-0.5 text-sm font-mono font-semibold tabular-nums text-slate-900">
                 {audit.wallShearMeanPa.toFixed(1)} Pa
               </div>
               <div className="text-[10px] font-mono text-slate-400 tabular-nums">
-                Maks: {audit.wallShearMaxPa.toFixed(1)} Pa · Λ={audit.magicLambda.toFixed(4)}
+                Max: {audit.wallShearMaxPa.toFixed(1)} Pa · Λ={audit.magicLambda.toFixed(4)}
               </div>
             </div>
           </div>
@@ -441,42 +441,42 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
           {/* Side-by-side Low-Fi vs High-Fi Audit Table */}
           <div className="xl:col-span-4 border border-slate-200 bg-slate-50 p-4 space-y-4">
             <div className="flex items-baseline justify-between border-b border-slate-200 pb-2.5">
-              <span className="text-xs font-semibold text-slate-900">Çift-Fidelite Doğrulama Özeti</span>
+              <span className="text-xs font-semibold text-slate-900">Dual-Fidelity Validation Summary</span>
               <span className={`font-mono text-xs font-semibold ${statusColor}`}>{statusText}</span>
             </div>
 
             <table className="w-full text-xs">
               <thead>
                 <tr className="text-left text-slate-500 border-b border-slate-200">
-                  <th className="py-1.5 font-medium">Metrik</th>
+                  <th className="py-1.5 font-medium">Metric</th>
                   <th className="py-1.5 text-right font-medium">Low-Fi</th>
                   <th className="py-1.5 text-right font-medium">High-Fi CFD</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 font-mono tabular-nums text-slate-800">
                 <tr>
-                  <td className="py-2 font-sans text-slate-600">24s Akı (LMH)</td>
+                  <td className="py-2 font-sans text-slate-600">24 h Flux (LMH)</td>
                   <td className="py-2 text-right">{lowFi.flux24hLmh.toFixed(1)}</td>
                   <td className="py-2 text-right font-semibold">
                     {cfdResult ? cfdResult.cfdFluxLmh.toFixed(1) : '—'}
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-2 font-sans text-slate-600">Giderim (%)</td>
+                  <td className="py-2 font-sans text-slate-600">Rejection (%)</td>
                   <td className="py-2 text-right">{lowFi.rejectionPct.toFixed(2)}</td>
                   <td className="py-2 text-right font-semibold">
                     {cfdResult ? cfdResult.cfdRejectionPct.toFixed(2) : '—'}
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-2 font-sans text-slate-600">Gözeneklilik (ε)</td>
+                  <td className="py-2 font-sans text-slate-600">Porosity (ε)</td>
                   <td className="py-2 text-right">{(genome.porosity * 100).toFixed(1)}%</td>
                   <td className="py-2 text-right">
                     {cfdResult ? `${(cfdResult.effectivePorosity * 100).toFixed(1)}%` : '—'}
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-2 font-sans text-slate-600">Akı Sapması (ΔJ)</td>
+                  <td className="py-2 font-sans text-slate-600">Flux Deviation (ΔJ)</td>
                   <td className="py-2 text-right text-slate-400">Ref.</td>
                   <td className="py-2 text-right">
                     {cfdResult
@@ -485,28 +485,28 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-2 font-sans text-slate-600">Maks. Gözenek Hızı</td>
+                  <td className="py-2 font-sans text-slate-600">Max. Pore Velocity</td>
                   <td className="py-2 text-right text-slate-400">—</td>
                   <td className="py-2 text-right">
                     {cfdResult ? `${cfdResult.maxVelocityMmS.toFixed(2)} mm/s` : '—'}
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-2 font-sans text-slate-600">Gevşeme (ω⁺ / ω⁻)</td>
+                  <td className="py-2 font-sans text-slate-600">Relaxation (ω⁺ / ω⁻)</td>
                   <td className="py-2 text-right text-slate-400">{collisionScheme}</td>
                   <td className="py-2 text-right">
                     {audit ? `${audit.omegaPlus.toFixed(2)} / ${audit.omegaMinus.toFixed(2)}` : '—'}
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-2 font-sans text-slate-600">Gözenek Tıkanma</td>
+                  <td className="py-2 font-sans text-slate-600">Pore Clogging</td>
                   <td className="py-2 text-right text-slate-400">—</td>
                   <td className="py-2 text-right font-semibold text-amber-700">
-                    {cfdResult ? `%${cfdResult.poreCloggingPct.toFixed(1)}` : '—'}
+                    {cfdResult ? `${cfdResult.poreCloggingPct.toFixed(1)}%` : '—'}
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-2 font-sans text-slate-600">İterasyon / L₂ Artık</td>
+                  <td className="py-2 font-sans text-slate-600">Iteration / L₂ Residual</td>
                   <td className="py-2 text-right text-slate-400">—</td>
                   <td className="py-2 text-right">
                     {solver.iteration} / {solver.residual.toExponential(1)}
@@ -519,20 +519,20 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
             {cfdResult && (
               <div className="pt-2 border-t border-slate-200">
                 <div className="text-xs font-medium text-slate-700 mb-2">
-                  Lagrangian Partikül Takibi ({cfdResult.particlesTotal} kolloid)
+                  Lagrangian Particle Tracking ({cfdResult.particlesTotal} colloids)
                 </div>
                 <div className="grid grid-cols-3 gap-2 text-center font-mono tabular-nums">
                   <div className="bg-white border border-slate-200 py-2">
                     <div className="text-sm font-semibold text-amber-700">{cfdResult.particlesRejected}</div>
-                    <div className="text-[11px] font-sans text-slate-500">Tutulan</div>
+                    <div className="text-[11px] font-sans text-slate-500">Retained</div>
                   </div>
                   <div className="bg-white border border-slate-200 py-2">
                     <div className="text-sm font-semibold text-rose-700">{cfdResult.particlesFouled}</div>
-                    <div className="text-[11px] font-sans text-slate-500">Tıkanan</div>
+                    <div className="text-[11px] font-sans text-slate-500">Fouled</div>
                   </div>
                   <div className="bg-white border border-slate-200 py-2">
                     <div className="text-sm font-semibold text-emerald-700">{cfdResult.particlesPermeated}</div>
-                    <div className="text-[11px] font-sans text-slate-500">Geçen</div>
+                    <div className="text-[11px] font-sans text-slate-500">Passed</div>
                   </div>
                 </div>
               </div>
@@ -549,10 +549,10 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
               <FileSpreadsheet className="w-4 h-4 text-sky-700 shrink-0" />
               <div>
                 <div className="text-xs font-semibold text-slate-900">
-                  Akış Alanı Veri Dışa Aktarımı (CSV · ParaView / MATLAB / Python / Excel)
+                  Flow Field Data Export (CSV · ParaView / MATLAB / Python / Excel)
                 </div>
                 <div className="text-[11px] font-mono text-slate-500">
-                  Sütunlar ({csvStats.columnCount}): x, y, x_um, y_um, grid_level, zone, solid, rho_lat, ux/uy (lat & mm/s), |u|, girdap, P (bar), τ_w (Pa)
+                  Columns ({csvStats.columnCount}): x, y, x_um, y_um, grid_level, zone, solid, rho_lat, ux/uy (lat & mm/s), |u|, vorticity, P (bar), τ_w (Pa)
                 </div>
               </div>
             </div>
@@ -562,13 +562,13 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
               className="flex flex-wrap items-center gap-3 text-[11px] font-mono tabular-nums text-slate-700"
             >
               <span>
-                L0: <strong>{csvStats.l0CellCount.toLocaleString('tr-TR')}</strong>
+                L0: <strong>{csvStats.l0CellCount.toLocaleString('en-US')}</strong>
               </span>
               <span>
-                AMR L1: <strong className="text-amber-700">{csvStats.amrFineCellCount.toLocaleString('tr-TR')}</strong>
+                AMR L1: <strong className="text-amber-700">{csvStats.amrFineCellCount.toLocaleString('en-US')}</strong>
               </span>
               <span>
-                Toplam: <strong className="text-sky-800">{csvStats.totalRows.toLocaleString('tr-TR')} satır</strong> (~{csvStats.estimatedSizeKb} KB)
+                Total: <strong className="text-sky-800">{csvStats.totalRows.toLocaleString('en-US')} rows</strong> (~{csvStats.estimatedSizeKb} KB)
               </span>
             </div>
           </div>
@@ -577,7 +577,7 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-1.5">
                 <label htmlFor="cfd-csv-scope-select" className="text-xs text-slate-600 whitespace-nowrap">
-                  Kapsam:
+                  Scope:
                 </label>
                 <select
                   id="cfd-csv-scope-select"
@@ -586,14 +586,14 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
                   onChange={(e) => setCsvIncludeAmrFine(e.target.value === 'l0_amr')}
                   className="px-2.5 py-1 text-xs bg-white border border-slate-300 rounded"
                 >
-                  <option value="l0_amr">Tüm Alan (L0 + AMR 2× İnce Hücreler)</option>
-                  <option value="l0_only">Yalnızca L0 Ana Kafes</option>
+                  <option value="l0_amr">Full Field (L0 + AMR 2× Fine Cells)</option>
+                  <option value="l0_only">L0 Base Grid Only</option>
                 </select>
               </div>
 
               <div className="flex items-center gap-1.5">
                 <label htmlFor="cfd-csv-delimiter-select" className="text-xs text-slate-600 whitespace-nowrap">
-                  Ayırıcı:
+                  Delimiter:
                 </label>
                 <select
                   id="cfd-csv-delimiter-select"
@@ -602,8 +602,8 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
                   onChange={(e) => setCsvDelimiter(e.target.value as ',' | ';')}
                   className="px-2.5 py-1 text-xs bg-white border border-slate-300 rounded"
                 >
-                  <option value=",">Virgül (,) · ParaView / Python</option>
-                  <option value=";">Noktalı Virgül (;) · TR Excel</option>
+                  <option value=",">Comma (,) · ParaView / Python</option>
+                  <option value=";">Semicolon (;) · EU Excel</option>
                 </select>
               </div>
 
@@ -615,7 +615,7 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
                   onChange={(e) => setCsvIncludeHeader(e.target.checked)}
                   className="rounded border-slate-300 text-sky-700 focus:ring-sky-600"
                 />
-                V&V Meta Başlık (#)
+                V&V Metadata Header (#)
               </label>
             </div>
 
@@ -626,7 +626,7 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
                   className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-700"
                 >
                   <Check className="w-3.5 h-3.5" />
-                  {lastExportInfo.rows.toLocaleString('tr-TR')} satır ({lastExportInfo.sizeKb} KB) indirildi
+                  {lastExportInfo.rows.toLocaleString('en-US')} rows ({lastExportInfo.sizeKb} KB) downloaded
                 </span>
               )}
 
@@ -637,7 +637,7 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 rounded whitespace-nowrap shrink-0 transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
-                Partikül & Tıkanma (.csv)
+                Particles & Fouling (.csv)
               </button>
 
               <button
@@ -647,7 +647,7 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-white bg-sky-700 hover:bg-sky-800 rounded whitespace-nowrap shrink-0 transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
-                Tüm Akış Alanını İndir (.csv)
+                Download Full Flow Field (.csv)
               </button>
             </div>
           </div>
@@ -668,9 +668,9 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
         <div className="bg-white border border-slate-200 p-4">
           <div className="flex items-baseline justify-between mb-2">
             <div>
-              <h3 className="text-sm font-semibold text-slate-900">L₂ Artık Yakınsama (Log₁₀)</h3>
+              <h3 className="text-sm font-semibold text-slate-900">L₂ Residual Convergence (Log₁₀)</h3>
               <p className="text-xs text-slate-500">
-                İterasyon başına hız alanı göreli artığı
+                Relative velocity-field residual per iteration
               </p>
             </div>
             <span className="font-mono text-xs tabular-nums text-slate-600">
@@ -678,7 +678,7 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
             </span>
           </div>
 
-          <svg viewBox={`0 0 ${pW} ${pH}`} className="w-full h-44" role="img" aria-label="Logaritmik artık yakınsama grafiği">
+          <svg viewBox={`0 0 ${pW} ${pH}`} className="w-full h-44" role="img" aria-label="Logarithmic residual convergence chart">
             {[0, -1, -2, -3, -4].map((exp) => {
               const frac = (exp - logMin) / (logMax - logMin);
               const y = padT + innerH - frac * innerH;
@@ -720,7 +720,7 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
               textAnchor="middle"
               className="fill-slate-500 text-[10px] font-mono"
             >
-              LBM İterasyon (0 → {maxIter})
+              LBM Iteration (0 → {maxIter})
             </text>
           </svg>
         </div>
@@ -729,9 +729,9 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
         <div className="bg-white border border-slate-200 p-4">
           <div className="flex items-baseline justify-between mb-2">
             <div>
-              <h3 className="text-sm font-semibold text-slate-900">Eksenel Basınç Düşümü P(x)</h3>
+              <h3 className="text-sm font-semibold text-slate-900">Axial Pressure Drop P(x)</h3>
               <p className="text-xs text-slate-500">
-                Besleme → membran matrisi → permeat
+                Feed → membrane matrix → permeate
               </p>
             </div>
             <span className="font-mono text-xs tabular-nums text-slate-600">
@@ -739,7 +739,7 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
             </span>
           </div>
 
-          <svg viewBox={`0 0 ${pW} ${pH}`} className="w-full h-44" role="img" aria-label="Eksenel basınç profili">
+          <svg viewBox={`0 0 ${pW} ${pH}`} className="w-full h-44" role="img" aria-label="Axial pressure profile">
             <rect
               x={padL + (solver.membraneStartX / solver.nx) * innerW}
               y={padT}
@@ -774,7 +774,7 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
               textAnchor="middle"
               className="fill-slate-500 text-[10px] font-mono"
             >
-              Eksenel Konum (x)
+              Axial Position (x)
             </text>
           </svg>
         </div>
@@ -783,9 +783,9 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
         <div className="bg-white border border-slate-200 p-4">
           <div className="flex items-baseline justify-between mb-2">
             <div>
-              <h3 className="text-sm font-semibold text-slate-900">Partikül Boyut & Sterik Giderim</h3>
+              <h3 className="text-sm font-semibold text-slate-900">Particle Size & Steric Rejection</h3>
               <p className="text-xs text-slate-500">
-                Yoğunluk (gri) · Ferry giderim (mavi) · d_p
+                Density (grey) · Ferry rejection (blue) · d_p
               </p>
             </div>
             <span className="font-mono text-xs tabular-nums text-slate-600">
@@ -793,7 +793,7 @@ export const CfdValidationView: React.FC<CfdValidationViewProps> = ({
             </span>
           </div>
 
-          <svg viewBox={`0 0 ${pW} ${pH}`} className="w-full h-44" role="img" aria-label="Partikül boyut ve sterik giderim grafiği">
+          <svg viewBox={`0 0 ${pW} ${pH}`} className="w-full h-44" role="img" aria-label="Particle size and steric rejection chart">
             {[0, 25, 50, 75, 100].map((tick) => {
               const y = padT + innerH - (tick / 100) * innerH;
               return (

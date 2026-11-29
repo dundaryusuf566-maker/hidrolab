@@ -456,7 +456,7 @@ export function initializePopulation(
   const population = evaluatePopulation(genomes, feed, weights);
   const metrics = computePopulationMetrics(population);
   const initDiagnostics: AgentDiagnostics = {
-    algorithmLabel: 'Memetik NSGA-II + LHS',
+    algorithmLabel: 'Memetic NSGA-II + LHS',
     diversityPct: metrics.diversityPct,
     hypervolumeScore: metrics.hypervolumeScore,
     stagnationCount: 0,
@@ -467,7 +467,7 @@ export function initializePopulation(
     classACount: metrics.classACount,
     cfdGuidedActive: false,
     strategyNote:
-      `Katmanlı Latin Hiperküp (LHS) ile 9B gözenek tasarım uzayı ${materialPool.length} malzemede dengeli tarandı.`,
+      `Stratified Latin Hypercube (LHS) sampled the 9-D pore design space evenly across ${materialPool.length} materials.`,
   };
   const summary = buildGenerationSummary(1, population, initDiagnostics);
   return {
@@ -739,7 +739,7 @@ function analyzeCfdSteering(
       preferSurfaceSieving: false,
       boostPermeability: false,
       tightenPores: false,
-      note: 'NSGA-II kalabalık mesafesi + SBX + memetik yerel iyileştirme aktif.',
+      note: 'NSGA-II crowding distance + SBX + memetic local polishing active.',
     };
   }
 
@@ -751,13 +751,13 @@ function analyzeCfdSteering(
 
   const directives: string[] = [];
   if (internalDominant) {
-    directives.push('iç tıkanma yüksek → yüzey-eleme (koniklik <0.9) & -ζ güçlendirildi');
+    directives.push('high internal fouling → surface sieving (taper <0.9) & stronger -ζ');
   }
   if (fluxDeficit) {
-    directives.push('CFD akı açığı → aktif deri (δ_deri) inceltme & gözeneklilik artışı');
+    directives.push('CFD flux deficit → thinner active skin (δ_skin) & higher porosity');
   }
   if (rejectionShortfall) {
-    directives.push('giderim hedef altı → d_p ve ASTM σ_p daraltıldı');
+    directives.push('rejection below target → d_p and ASTM σ_p narrowed');
   }
 
   if (directives.length === 0) {
@@ -766,7 +766,7 @@ function analyzeCfdSteering(
       preferSurfaceSieving: false,
       boostPermeability: false,
       tightenPores: false,
-      note: 'CFD doğrulama uyumlu → Şampiyon çevresinde ince memetik optimizasyon sürdürülüyor.',
+      note: 'CFD validation consistent → fine memetic optimization continues around the champion.',
     };
   }
 
@@ -775,7 +775,7 @@ function analyzeCfdSteering(
     preferSurfaceSieving: internalDominant,
     boostPermeability: fluxDeficit,
     tightenPores: rejectionShortfall,
-    note: `CFD Geri Bildirimi: ${directives.join(' · ')}.`,
+    note: `CFD Feedback: ${directives.join(' · ')}.`,
   };
 }
 
@@ -1066,14 +1066,14 @@ export function evolveOneGeneration(
 
   const baseStrategyNote =
     immigrantSlots > 0
-      ? `Plato/düşük çeşitlilik algılandı → σ=${sigmaFrac.toFixed(2)} genişletildi, ${immigrantSlots} yeni göçmen aday enjekte edildi.`
+      ? `Plateau/low diversity detected → σ widened to ${sigmaFrac.toFixed(2)}, ${immigrantSlots} new immigrant candidates injected.`
       : memeticResult && memeticResult.gain > 0.05 && !steering.active
-        ? `Memetik yerel arama şampiyonu +${memeticResult.gain.toFixed(2)} puan iyileştirdi (${memeticResult.acceptedMoves} hamle).`
+        ? `Memetic local search improved the champion by +${memeticResult.gain.toFixed(2)} points (${memeticResult.acceptedMoves} moves).`
         : steering.note;
-  const strategyNote = `${baseStrategyNote} · μ+λ seçim: ${survivedOffspring}/${popSize} yeni aday hayatta kaldı.`;
+  const strategyNote = `${baseStrategyNote} · μ+λ selection: ${survivedOffspring}/${popSize} new candidates survived.`;
 
   const diagnostics: AgentDiagnostics = {
-    algorithmLabel: steering.active ? 'CFD-Güdümlü Memetik NSGA-II' : 'Memetik NSGA-II + SBX',
+    algorithmLabel: steering.active ? 'CFD-Guided Memetic NSGA-II' : 'Memetic NSGA-II + SBX',
     diversityPct: nextMetrics.diversityPct,
     hypervolumeScore: nextMetrics.hypervolumeScore,
     stagnationCount: nextStagnation,

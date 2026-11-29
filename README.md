@@ -3,8 +3,6 @@
 **HidroLab** is an integrated engineering lab for industrial wastewater treatment. It designs porous membrane architectures with AI-driven multi-objective evolutionary optimization, validates them with a high-fidelity **D2Q9-TRT AMR CFD** solver, tests them live in **parametric 3D CAD** and a **3D filtration machine simulation**, and evaluates CapEx/OpEx economics and pore lifetime with a **plant digital twin**.
 
 > **Live demo:** https://dundaryusuf566-maker.github.io/hidrolab/ · **Devpost:** Creators AI Winter Challenge 2026
->
-> **Note:** the user interface is currently in Turkish. Tab names: *Evrim Motoru* (Evolution Engine), *CAD Modeli* (CAD Model), *Makine Simülasyonu* (Machine Simulation), *CFD Doğrulama* (CFD Validation), *Pareto Arşivi* (Pareto Archive), *Tesis İkizi* (Plant Twin).
 
 ## Summary
 
@@ -43,25 +41,25 @@ npm run build      # production build
 
 ## Core Modules
 
-### 1. Evolution Engine — Memetic NSGA-II + LHS + Closed-Loop CFD-Guided Agent (`Evrim Motoru`)
+### 1. Evolution Engine — Memetic NSGA-II + LHS + Closed-Loop CFD-Guided Agent (tab: *Evolution Engine*)
 - **9-dimensional membrane genome**: material (11-material catalogue — polymers: `PVDF`, `PES`, `PSf`, `PAN`, `CA`, `PP`, `PTFE`; ceramics: `α-Al₂O₃`, `TiO₂`, `ZrO₂`, `SiC`), pore diameter (`d_p`), porosity (`ε`), active thickness (`δ`), tortuosity (`τ`), taper (asymmetry) ratio, active skin thickness (`δ_skin`), ASTM pore-size spread (`σ_p`), water contact angle (`θ`) and surface zeta potential (`ζ`).
 - **Stratified Latin Hypercube Sampling (LHS)** for the initial population covers every allowed material and the full physical design space evenly.
 - **Memetic NSGA-II (μ+λ) + local coordinate polishing**: parents and offspring compete in one pool. Survivors are selected from Pareto fronts with Deb constraint-domination (a feasible design always dominates an infeasible one) over 5 objectives (flux, rejection, fouling resistance, specific energy, lifecycle membrane cost per m³), then by crowding distance. The user-weighted champion is always preserved. Hypervolume, population diversity and a stagnation-aware adaptive mutation (`σ`) speed up convergence.
-- **Material catalogue & user-defined costs**: mechanical (E, tensile/flexural strength, K_IC), chemical (CIP/chlorine budget), max. TMP, max. operating temperature, service life and module area for every material are kept in one table (`MATERIAL_SPECS`). `$/m²` prices are indicative and can be changed per material in the "Malzeme Kataloğu & Maliyet" (Material Catalogue & Cost) panel (`setMaterialCostOverrides`). The materials the agent explores are selected in the same panel. Prices and the material set are saved in the project `.json` file. The cost objective is the membrane replacement cost per m³ of permeate over the material's service life. The best design of each material is kept as a niche in the population (at most 1/3 of it), so alternative materials stay comparable in the Pareto Archive.
+- **Material catalogue & user-defined costs**: mechanical (E, tensile/flexural strength, K_IC), chemical (CIP/chlorine budget), max. TMP, max. operating temperature, service life and module area for every material are kept in one table (`MATERIAL_SPECS`). `$/m²` prices are indicative and can be changed per material in the "Material Catalogue & Cost" panel (`setMaterialCostOverrides`). The materials the agent explores are selected in the same panel. Prices and the material set are saved in the project `.json` file. The cost objective is the membrane replacement cost per m³ of permeate over the material's service life. The best design of each material is kept as a niche in the population (at most 1/3 of it), so alternative materials stay comparable in the Pareto Archive.
 - **Calibrated fitness score**: all objectives are normalized to their targets and scored with soft-saturating curves (`1 − e^(−1.897·r)`, 85 points at target). Rejection is scored in log-passage (LRV-like) space; surface hydration and zeta (Donnan) exclusion reduce steric passage multiplicatively; cost is measured as lifecycle cost per m³ rather than raw $/m². Designs therefore no longer tie at the 100-point ceiling, and the objective weights genuinely steer the search.
 - **Closed-loop CFD feedback**: internal-fouling and flux-deviation signals from the D2Q9-TRT solver steer the mutation direction of the next generations toward a surface-sieving architecture.
 - **5 built-in + custom plant/lab wastewater profiles**: textile dye-house, petrochemical oily emulsion, heavy metal & electroplating, municipal MBR bioreactor, pharma & chemical fine colloids, plus a user-defined lab profile (`TSS`, `COD`, heavy metals, `TDS`, temperature, `TMP`, particle size).
 - **Project session save / load (`.json`)**: the full evolution history, active genome, wastewater scenario, CFD results and plant configuration are saved and restored as a single file (`projectSession.ts`).
 - **Industrial standards proxy audit**: model-based checks for ASTM F316 pore uniformity, EPA log removal value (LRV), Loeb-Sourirajan skin resistance and an ISO/ASTM "Class A" (5/5) gate. These are screening proxies, not certification.
 
-### 2. Parametric 3D Membrane, Print-Ready Cartridge & Microstructure CAD Studio (`CAD Modeli`)
+### 2. Parametric 3D Membrane, Print-Ready Cartridge & Microstructure CAD Studio (tab: *CAD Model*)
 - **Print-ready membrane cartridge CAD (`printableMembraneCad.ts`)**: a **47 mm lab cassette** and a **2510 industrial spiral-style cartridge** that can be 3D printed for lab or plant filtration lines; Z-up **binary STL** export, a 3D-printability audit and a manufacturing spec sheet (`.txt`).
 - **Membrane cross-section patch & single-pore CAD (`membraneCad.ts`)**: active skin, sponge-like sublayer, phase-inversion macrovoids (`PhaseInversion_Macrovoid_Cavities`), non-woven support fibers, surface pore chamfer rings, EPDM sealing O-ring, a vertex-colored Loeb-Sourirajan single-pore section, an electrical double-layer zeta halo (`EDL_Zeta_Layer`) and a reference colloid cluster.
 - **Manufacturability & mechanical stress analysis by material class (`materialStressAnalysis.ts`, `CadMaterialStressCard.tsx`)**: for **polymer** (Gibson-Ashby), **ceramic** (Rice-Duckworth + Weibull brittleness) and **composite** (Halpin-Tsai fiber / nano-Al₂O₃ reinforcement) classes, it computes a manufacturability score (0–100), effective tensile/flexural strength, operating von Mises stress, burst pressure, safety factor and a side-by-side comparison of the three classes, using each material's own properties.
 - **3D microstructure texture & surface roughness layer (`microstructureLayer.ts`)**: highlights the selected material class's pore density (`pores/µm²`) and surface roughness (`Ra / Rq nm`) with procedural height/normal maps and 3D surface relief in every CAD mode, without changing the triangles or bytes of the structural STL export.
 - **Real-time section & export**: live cut-away ratio, wireframe view, flow guides, microstructure toggle and **ASCII / binary STL** export.
 
-### 3. Live 3D Filtration Machine Simulation & Hybrid PLC/HMI (`Makine Simülasyonu`)
+### 3. Live 3D Filtration Machine Simulation & Hybrid PLC/HMI (tab: *Machine Simulation*)
 - **3D filtration skid CAD (`HL-UF8060-4V`)**: AISI 304 frame, lifting eyebolts (`Skid_Lifting_Eyebolts`), 4 vertical 8" ASME UF pressure vessels (V-01 with a live cut-away window), VFD feed pump, 5 pneumatic butterfly valves (`XV-101`..`XV-105`), 650 L CIP tank, analog pressure gauges, rotameter, 4-tier stack light and an IP65 PLC cabinet (`PLC_CableGland_Row`).
 - **Hybrid 3D panel & PLC/HMI interaction**: the 12" HMI screen, emergency stop (E-Stop) button and main switch in the 3D scene are directly clickable; VFD affinity laws (`25–50 Hz`), manual valve interlocks (*dead-head* over-pressure alarm `ALM-HH-TMP`), E-Stop safety cut-off (`ALM-ESTP`) and an event log run live.
 - **Membrane-coupled dynamic simulation engine & field fault injection (`machineSim.ts`)**:
@@ -73,15 +71,15 @@ npm run build      # production build
   - Right: simulation speed (`1× / 10× / 60×`), `+30 min` step, a live dual-axis sensor chart (`TMP · Permeability · Fouling`) and a two-tab control interface: **Process & Automation**, and **Membrane Cartridge**, which swaps the cartridge while the machine runs.
 - **Production outputs**: one-click machine **STL** and a 9-subassembly **bill of materials (BOM `.csv`)** export.
 
-### 4. High-Fidelity 2D Pore CFD Validation (`CFD Doğrulama`)
+### 4. High-Fidelity 2D Pore CFD Validation (tab: *CFD Validation*)
 - **D2Q9-TRT + 2× AMR LBM solver**: viscosity-independent wall accuracy with the magic parameter $\Lambda = 3/16$, 2× adaptive mesh refinement with acoustic viscosity scaling (AMR L1 throat blocks), `velocity |u|`, `pressure ΔP` and `vorticity` field views, velocity vectors and colloid particle tracking.
 - **Pollutant accumulation chart**: plots, live, the number of particles forming the surface cake vs. clogging pores internally, the pore clogging ratio (%) and the specific pollutant mass (`mg/m²`).
 - **Full flow-field CSV export**: 17-column physical data for every L0 + 2× AMR L1 cell (`ux`, `uy`, `speed_mm_s`, `pressure_bar`, `vorticity_lat`, `wall_shear_pa`, `zone`, etc.), V&V metadata, Excel-friendly delimiter (`;` + UTF-8 BOM) and a particle/fouling time-series CSV.
 
-### 5. Pareto Archive (`Pareto Arşivi`)
+### 5. Pareto Archive (tab: *Pareto Archive*)
 - Compares the whole Pareto front of the evolved population by flux, rejection, fouling resistance, specific energy (SEC), safety factor (SF) and ISO/ASTM Class-A status, with an A/B benchmark (NPV, LWC, payback, lifetime) and one-click CFD validation.
 
-### 6. Industrial Plant Digital Twin & Financial Projection (`Tesis İkizi`)
+### 6. Industrial Plant Digital Twin & Financial Projection (tab: *Plant Twin*)
 - **Full-train process simulation**: in-line coagulation (`PAC / FeCl₃`), UF membrane stage, NF/RO heavy-metal polishing stage, backwash and CIP cycles; discharge-limit (SKKY, Turkish water pollution control regulation) and process-reuse checks.
 - **Pore fatigue analysis (expected lifetime in days)**: a Palmgren-Miner cumulative damage model combines fouling, chemical CIP wear and mechanical/pressure fatigue to estimate the selected membrane's lifetime in days; it offers 3 pollution-load scenarios (`0.7×`, `1.0×`, `2.2×`) and an integrity degradation curve.
 - **Financial projection — 1-year OPEX & return on investment (ROI) (`financialProjection.ts`, `FinancialProjectionCard.tsx`)**: combines the fatigue-based membrane lifetime (annual membrane replacement reserve) with live specific energy consumption (kWh/m³) to compute total 1-year OPEX, monthly/unit cost (`$/m³`), estimated payback (years/months), first-year ROI %, a 12-month cumulative OPEX vs. water-benefit chart, and a sensitivity matrix for an electricity tariff increase (`+25%`) and a heavy pollution shock.

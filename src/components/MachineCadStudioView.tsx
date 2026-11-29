@@ -86,18 +86,18 @@ const MODE_META: Record<
   { label: string; desc: string; tone: string }
 > = {
   filtration: {
-    label: 'Süzme (Üretim)',
-    desc: 'Ham atık su alttan 4 UF kazanına beslenir; seçici aktif deri kolloidleri tutarken temiz permeat üst kolektörden rotametreye aktarılır.',
+    label: 'Filtration (Production)',
+    desc: 'Raw wastewater is fed from below into 4 UF vessels; the selective active skin retains colloids while clean permeate flows from the top header to the rotameter.',
     tone: 'text-emerald-700',
   },
   backwash: {
-    label: 'Geri Yıkama (BW)',
-    desc: 'Ters yönlü temiz su darbesi V-01..V-04 membran liflerinden aşağı doğru akarak yüzey kek tabakasını arka konsantre hattından tahliye eder.',
+    label: 'Backwash (BW)',
+    desc: 'A reverse pulse of clean water flows down through the V-01..V-04 membrane fibers and flushes the surface cake out through the concentrate line.',
     tone: 'text-sky-700',
   },
   cip: {
-    label: 'Kimyasal CIP',
-    desc: '650 L CIP tankından kimyasal yıkama çözeltisi VFD pompa ile kapalı devre sirküle edilerek kalıcı tıkanma giderilir.',
+    label: 'Chemical CIP',
+    desc: 'Cleaning solution from the 650 L CIP tank is recirculated in a closed loop by the VFD pump to remove irreversible fouling.',
     tone: 'text-amber-700',
   },
 };
@@ -125,7 +125,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
       id: 1,
       time: formatClockNow(),
       source: 'PLC',
-      text: 'IP65 PLC başlatıldı — Otomatik Süzme (44.0 Hz), XV-101/102 açık.',
+      text: 'IP65 PLC started — Automatic Filtration (44.0 Hz), XV-101/102 open.',
       tone: 'info',
     },
   ]);
@@ -332,8 +332,8 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
       appendLog(
         'PLC',
         fault === 'none'
-          ? 'Saha arızası giderildi — Sensör ve hidrolik sistem normale döndü.'
-          : `SAHA ARIZASI ENJEKTE EDİLDİ: ${spec.label} — ${spec.description}`,
+          ? 'Field fault cleared — sensors and hydraulics back to normal.'
+          : `FIELD FAULT INJECTED: ${spec.label} — ${spec.description}`,
         fault === 'none' ? 'info' : spec.severity === 'critical' ? 'alarm' : 'warn'
       );
       advanceSimBy(0.2);
@@ -367,7 +367,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
     );
     setSimState(createMachineSimState(genome, lowFi, feed, resetParams, freshPlc, freshBase));
     setIsPlaying(true);
-    appendLog('PLC', 'Membran simülasyonu sıfırlandı — Temiz kartuş (%100 geçirgenlik) devrede.', 'info');
+    appendLog('PLC', 'Membrane simulation reset — clean cartridge (100% permeability) online.', 'info');
   }, [appendLog, feed, genome, lowFi, specs.motorPowerKw, specs.nominalFlowM3Hr]);
 
   // Merged dynamic telemetry driving 3D HMI, 3D analog gauges, rotameter, stack lights, and KPI cards
@@ -384,8 +384,8 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
         appendLog(
           source,
           nextPower
-            ? 'Ana şalter AÇIK (ON) konumuna alındı — Pano enerjilendi.'
-            : 'Ana şalter KAPALI (OFF) — Pano, VFD ve vanalar enerjisiz.',
+            ? 'Main switch turned ON — panel energized.'
+            : 'Main switch OFF — panel, VFD and valves de-energized.',
           nextPower ? 'info' : 'warn'
         );
         return { ...prev, powerOn: nextPower };
@@ -401,8 +401,8 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
         appendLog(
           source,
           nextStop
-            ? 'ACİL DURDURMA (E-Stop) basıldı — VFD 0 RPM, tüm vanalar güvenli kapalı.'
-            : 'E-Stop kilidi serbest bırakıldı — Sistem normal çalışmaya hazır.',
+            ? 'EMERGENCY STOP pressed — VFD 0 RPM, all valves safely closed.'
+            : 'E-Stop released — system ready for normal operation.',
           nextStop ? 'alarm' : 'info'
         );
         return { ...prev, eStopActive: nextStop };
@@ -415,7 +415,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
     (mode: MachineOperatingMode, source: 'HMI' | 'PLC' = 'HMI') => {
       setPlcState((prev) => {
         if (prev.operatingMode === mode) return prev;
-        appendLog(source, `Çevrim modu değiştirildi: ${MODE_META[mode].label}.`, 'info');
+        appendLog(source, `Cycle mode changed: ${MODE_META[mode].label}.`, 'info');
         return {
           ...prev,
           operatingMode: mode,
@@ -446,8 +446,8 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
         appendLog(
           'HMI',
           mode === 'auto'
-            ? 'Vana kontrolü Otomatik (PLC) sekansına döndürüldü.'
-            : 'Vana kontrolü Manuel Test moduna alındı.',
+            ? 'Valve control returned to Automatic (PLC) sequence.'
+            : 'Valve control switched to Manual Test mode.',
           mode === 'manual' ? 'warn' : 'info'
         );
         return {
@@ -471,7 +471,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
         const meta = VALVE_CATALOG.find((v) => v.role === role);
         appendLog(
           'HMI',
-          `${meta?.code ?? role} (${meta?.label ?? ''}) manuel olarak ${nextVal ? 'AÇILDI' : 'KAPATILDI'}.`,
+          `${meta?.code ?? role} (${meta?.label ?? ''}) manually ${nextVal ? 'OPENED' : 'CLOSED'}.`,
           nextVal ? 'info' : 'warn'
         );
         return {
@@ -493,7 +493,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
       if (action === 'hmi') {
         setHmiConsoleOpen(true);
         handleCameraPreset('plc');
-        appendLog('3D-Pano', '12" HMI ekranına tıklandı — Operatör konsolu açıldı.', 'info');
+        appendLog('3D-Pano', '12" HMI screen clicked — operator console opened.', 'info');
       } else if (action === 'estop') {
         handleToggleEStop('3D-Pano');
       } else if (action === 'disconnect') {
@@ -506,17 +506,17 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
   const handleExportStl = () => {
     const stl = viewportRef.current?.exportStl();
     if (!stl) return;
-    const filename = `hidrolab-uf-makine-skid-${genome.id.toLowerCase()}.stl`;
+    const filename = `hidrolab-uf-machine-skid-${genome.id.toLowerCase()}.stl`;
     downloadFile(filename, stl, 'application/sla');
-    setExportNotice(`1:1 Üretim Makinesi CAD STL dışa aktarıldı (${filename})`);
+    setExportNotice(`1:1 production machine CAD STL exported (${filename})`);
     window.setTimeout(() => setExportNotice(null), 4000);
   };
 
   const handleExportBom = () => {
     const csv = exportMachineBomCsv(specs);
-    const filename = `hidrolab-uf-makine-bom-${genome.id.toLowerCase()}.csv`;
+    const filename = `hidrolab-uf-machine-bom-${genome.id.toLowerCase()}.csv`;
     downloadFile(filename, csv, 'text/csv;charset=utf-8');
-    setExportNotice(`Üretim Malzeme Listesi (BOM) dışa aktarıldı (${filename})`);
+    setExportNotice(`Bill of materials (BOM) exported (${filename})`);
     window.setTimeout(() => setExportNotice(null), 4000);
   };
 
@@ -531,7 +531,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
               <h1 className="text-base font-semibold text-slate-900">
-                Canlı 3D Filtrasyon Makinesi Simülasyonu &amp; 1:1 Üretim CAD
+                Live 3D Filtration Machine Simulation &amp; 1:1 Production CAD
               </h1>
               <span className="text-slate-300" aria-hidden="true">
                 ·
@@ -543,8 +543,8 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
                 }`}
               >
                 {isChampion
-                  ? `Kazanan Şampiyon (#1 · Nesil ${generation})`
-                  : `Seçili Membran (${genome.id})`}
+                  ? `Winning Champion (#1 · Generation ${generation})`
+                  : `Selected Membrane (${genome.id})`}
               </span>
               {!isChampion && (
                 <button
@@ -552,13 +552,13 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
                   onClick={onSelectChampion}
                   className="text-xs font-medium text-sky-700 hover:text-sky-900 underline whitespace-nowrap"
                 >
-                  Şampiyona Dön ({championId})
+                  Back to Champion ({championId})
                 </button>
               )}
             </div>
             <p className="text-xs text-slate-500 mt-0.5 font-mono tabular-nums">
               Model: <strong className="text-slate-800">{specs.machineModelCode}</strong> ·
-              Yerleşik Membran: {genome.id} ({matSpec.shortLabel}, d_p={genome.poreDiameterNm.toFixed(1)} nm, J₂₄=
+              Installed Membrane: {genome.id} ({matSpec.shortLabel}, d_p={genome.poreDiameterNm.toFixed(1)} nm, J₂₄=
               {lowFi.flux24hLmh.toFixed(1)} LMH) · {specs.dimensionsMm.length}×
               {specs.dimensionsMm.width}×{specs.dimensionsMm.height} mm
             </p>
@@ -570,14 +570,14 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
               onClick={onJumpToMembraneCad}
               className="px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded whitespace-nowrap shrink-0 transition-colors"
             >
-              Gözenek CAD
+              Pore CAD
             </button>
             <button
               type="button"
               onClick={onJumpToPlantTwin}
               className="px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded whitespace-nowrap shrink-0 transition-colors"
             >
-              Tesis İkizi
+              Plant Twin
             </button>
             <button
               type="button"
@@ -585,7 +585,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
               className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 rounded whitespace-nowrap shrink-0 transition-colors"
             >
               <FileSpreadsheet className="w-3.5 h-3.5" />
-              Üretim BOM (.csv)
+              Production BOM (.csv)
             </button>
             <button
               type="button"
@@ -593,7 +593,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
               className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-white bg-sky-700 hover:bg-sky-800 rounded whitespace-nowrap shrink-0 transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
-              Makine CAD (.stl)
+              Machine CAD (.stl)
             </button>
           </div>
         </div>
@@ -612,7 +612,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
             <div className="flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-rose-700 shrink-0" />
               <span>
-                <strong>Aktif Saha Arıza Simülasyonu:</strong>{' '}
+                <strong>Active Field Fault Simulation:</strong>{' '}
                 {MACHINE_FAULT_CATALOG.find((f) => f.id === simParams.activeFault)?.label} ·{' '}
                 <span className="font-mono">
                   {plcTelemetry.alarms.map((a) => a.code).join(', ') || plcTelemetry.statusLabel}
@@ -624,7 +624,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
               onClick={() => handleInjectFault('none')}
               className="px-2.5 py-1 text-[11px] font-medium bg-white border border-rose-300 text-rose-800 hover:bg-rose-100 rounded whitespace-nowrap shrink-0"
             >
-              Arızayı Gider
+              Clear Fault
             </button>
           </div>
         )}
@@ -668,12 +668,12 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
                     {isPlaying ? (
                       <>
                         <Pause className="w-3.5 h-3.5" />
-                        Duraklat
+                        Pause
                       </>
                     ) : (
                       <>
                         <Play className="w-3.5 h-3.5" />
-                        Başlat
+                        Start
                       </>
                     )}
                   </button>
@@ -682,8 +682,8 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
                   <div className="flex items-center gap-0.5 p-0.5 bg-slate-200/80 rounded">
                     {(
                       [
-                        { id: 'filtration', label: 'Süzme' },
-                        { id: 'backwash', label: 'Geri Yıkama' },
+                        { id: 'filtration', label: 'Filtration' },
+                        { id: 'backwash', label: 'Backwash' },
                         { id: 'cip', label: 'CIP' },
                       ] as Array<{ id: MachineOperatingMode; label: string }>
                     ).map((m) => (
@@ -737,7 +737,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
                     }`}
                   >
                     {!plcState.powerOn
-                      ? '○ Enerji Kesik'
+                      ? '○ Power Off'
                       : hasCriticalAlarm
                         ? `✖ ${plcTelemetry.statusLabel}`
                         : modeMeta.label}
@@ -752,12 +752,12 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
                   {dockCollapsed ? (
                     <>
                       <ChevronUp className="w-3.5 h-3.5" />
-                      CAD Araçları
+                      CAD Tools
                     </>
                   ) : (
                     <>
                       <ChevronDown className="w-3.5 h-3.5" />
-                      Gizle
+                      Hide
                     </>
                   )}
                 </button>
@@ -774,11 +774,11 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
                       </span>
                       {(
                         [
-                          { id: 'isometric', label: 'İzometrik' },
-                          { id: 'vessel', label: 'Membran Kesiti' },
-                          { id: 'pump', label: 'VFD Pompa' },
+                          { id: 'isometric', label: 'Isometric' },
+                          { id: 'vessel', label: 'Membrane Section' },
+                          { id: 'pump', label: 'VFD Pump' },
                           { id: 'plc', label: 'PLC / HMI' },
-                          { id: 'top', label: 'Üst Plan' },
+                          { id: 'top', label: 'Top Plan' },
                         ] as Array<{ id: MachineCameraPreset; label: string }>
                       ).map((p) => (
                         <button
@@ -793,7 +793,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
                     </div>
 
                     <span className="text-[10.5px] font-mono text-slate-500 hidden sm:inline">
-                      3D Pano: HMI / E-Stop / Şalter Tıklanabilir
+                      3D Panel: HMI / E-Stop / Switch Clickable
                     </span>
                   </div>
 
@@ -801,7 +801,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
                   <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1.5 border-t border-slate-200/80">
                     <label className="flex items-center gap-1.5 text-[11px] text-slate-700">
                       <Layers className="w-3.5 h-3.5 text-slate-500" />
-                      <span className="whitespace-nowrap">Patlatılmış Montaj</span>
+                      <span className="whitespace-nowrap">Exploded Assembly</span>
                       <input
                         id="machine-explode-slider"
                         type="range"
@@ -829,7 +829,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
                         }`}
                       >
                         <Scissors className="w-3 h-3" />
-                        V-01 Kesit
+                        V-01 Cut-away
                       </button>
 
                       <button
@@ -842,7 +842,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
                         }`}
                       >
                         <Eye className="w-3 h-3" />
-                        Tel Kafes
+                        Wireframe
                       </button>
 
                       <button
@@ -857,7 +857,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
                         className="inline-flex items-center gap-1 px-2 py-1 text-[11px] text-slate-600 hover:text-slate-900 whitespace-nowrap shrink-0"
                       >
                         <RotateCcw className="w-3 h-3" />
-                        Sıfırla
+                        Reset
                       </button>
                     </div>
                   </div>
@@ -871,10 +871,10 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
                 <strong className="text-slate-900">{modeMeta.label}:</strong> {modeMeta.desc}
               </div>
               <div className="flex items-center gap-2.5 font-mono text-[10.5px] whitespace-nowrap shrink-0">
-                <span className="text-amber-700">● Ham</span>
-                <span className="text-emerald-700">● Permeat</span>
+                <span className="text-amber-700">● Raw</span>
+                <span className="text-emerald-700">● Permeate</span>
                 <span className="text-sky-700">● BW</span>
-                <span className="text-rose-700">● Konsantre</span>
+                <span className="text-rose-700">● Concentrate</span>
               </div>
             </div>
           </div>
@@ -926,7 +926,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
         <div className="bg-white border border-slate-200 p-3.5">
           <div className="text-[11px] font-medium text-slate-500">
-            Skid Anlık Akış Debisi (4 Kazan)
+            Skid Instant Flow Rate (4 Vessels)
           </div>
           <div className="mt-1 flex items-baseline">
             <span
@@ -938,14 +938,14 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
             <span className="text-xs font-mono text-slate-400 ml-1.5">m³/sa</span>
           </div>
           <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-500">
-            Günlük ~{Math.round(plcTelemetry.flowM3Hr * 23)} m³/gün · Akı{' '}
+            Daily ~{Math.round(plcTelemetry.flowM3Hr * 23)} m³/day · Flux{' '}
             {plcTelemetry.fluxLmh.toFixed(1)} LMH
           </div>
         </div>
 
         <div className="bg-white border border-slate-200 p-3.5">
           <div className="text-[11px] font-medium text-slate-500">
-            Transmembran Basınç (TMP) &amp; Sınıf
+            Transmembrane Pressure (TMP) &amp; Class
           </div>
           <div className="mt-1 flex items-baseline">
             <span
@@ -966,7 +966,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
 
         <div className="bg-white border border-slate-200 p-3.5">
           <div className="text-[11px] font-medium text-slate-500">
-            VFD Besleme Pompası ({plcState.vfdFreqHz.toFixed(1)} Hz)
+            VFD Feed Pump ({plcState.vfdFreqHz.toFixed(1)} Hz)
           </div>
           <div className="mt-1 flex items-baseline">
             <span
@@ -978,26 +978,26 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
             <span className="text-xs font-mono text-slate-400 ml-1.5">RPM</span>
           </div>
           <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-500">
-            Mil Gücü {plcTelemetry.powerKw.toFixed(1)} kW · SEC {lowFi.specificEnergyKwhM3.toFixed(2)} kWh/m³
+            Shaft Power {plcTelemetry.powerKw.toFixed(1)} kW · SEC {lowFi.specificEnergyKwhM3.toFixed(2)} kWh/m³
           </div>
         </div>
 
         <div className="bg-white border border-slate-200 p-3.5">
           <div className="text-[11px] font-medium text-slate-500">
-            1:1 CAD Ağ &amp; Toplam Skid Kütlesi
+            1:1 CAD Mesh &amp; Total Skid Mass
           </div>
           <div className="mt-1 flex items-baseline">
             <span
               data-testid="machine-weight"
               className="text-2xl font-mono font-semibold tabular-nums text-slate-900"
             >
-              {specs.dryWeightKg.toLocaleString('tr-TR')}
+              {specs.dryWeightKg.toLocaleString('en-US')}
             </span>
-            <span className="text-xs font-mono text-slate-400 ml-1.5">kg boş</span>
+            <span className="text-xs font-mono text-slate-400 ml-1.5">kg empty</span>
           </div>
           <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-500" data-testid="machine-tri-count">
-            İşletme {specs.operatingWeightKg.toLocaleString('tr-TR')} kg ·{' '}
-            {specs.triangleCount.toLocaleString('tr-TR')} üçgen
+            Operating {specs.operatingWeightKg.toLocaleString('en-US')} kg ·{' '}
+            {specs.triangleCount.toLocaleString('en-US')} triangles
           </div>
         </div>
       </div>
@@ -1008,7 +1008,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
         <section className="lg:col-span-5 bg-white border border-slate-200 p-4">
           <div className="flex items-baseline justify-between pb-2.5 mb-3 border-b border-slate-200">
             <h2 className="text-sm font-semibold text-slate-900">
-              1:1 Üretim Teknik Veri Föyü
+              1:1 Production Data Sheet
             </h2>
             <span className="text-[11px] font-mono text-slate-500">ASME Sec VIII / EN 1092-1</span>
           </div>
@@ -1016,50 +1016,50 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
           <table className="w-full text-xs">
             <tbody className="divide-y divide-slate-100 font-mono tabular-nums text-slate-800">
               <tr>
-                <td className="py-2 font-sans text-slate-600">Makine Model Kodu</td>
+                <td className="py-2 font-sans text-slate-600">Machine Model Code</td>
                 <td className="py-2 text-right font-semibold">{specs.machineModelCode}</td>
               </tr>
               <tr>
-                <td className="py-2 font-sans text-slate-600">Dış Boyutlar (U × G × Y)</td>
+                <td className="py-2 font-sans text-slate-600">Outer Dimensions (L × W × H)</td>
                 <td className="py-2 text-right">
                   {specs.dimensionsMm.length} × {specs.dimensionsMm.width} ×{' '}
                   {specs.dimensionsMm.height} mm
                 </td>
               </tr>
               <tr>
-                <td className="py-2 font-sans text-slate-600">Boş / İşletme Ağırlığı</td>
+                <td className="py-2 font-sans text-slate-600">Empty / Operating Weight</td>
                 <td className="py-2 text-right">
-                  {specs.dryWeightKg.toLocaleString('tr-TR')} /{' '}
-                  {specs.operatingWeightKg.toLocaleString('tr-TR')} kg
+                  {specs.dryWeightKg.toLocaleString('en-US')} /{' '}
+                  {specs.operatingWeightKg.toLocaleString('en-US')} kg
                 </td>
               </tr>
               <tr>
-                <td className="py-2 font-sans text-slate-600">Besleme / Permeat Flanşları</td>
+                <td className="py-2 font-sans text-slate-600">Feed / Permeate Flanges</td>
                 <td className="py-2 text-right">DN100 / DN80 PN16</td>
               </tr>
               <tr>
-                <td className="py-2 font-sans text-slate-600">Tasarım / Hidrostatik Test Basıncı</td>
+                <td className="py-2 font-sans text-slate-600">Design / Hydrostatic Test Pressure</td>
                 <td className="py-2 text-right">
                   {specs.designPressureBar.toFixed(1)} / {specs.hydroTestPressureBar.toFixed(1)} bar
                 </td>
               </tr>
               <tr>
-                <td className="py-2 font-sans text-slate-600">Yerleşik Membran Kartuşu</td>
+                <td className="py-2 font-sans text-slate-600">Installed Membrane Cartridge</td>
                 <td className="py-2 text-right font-semibold text-sky-800">
                   {genome.id} · {matSpec.shortLabel}
                 </td>
               </tr>
               <tr>
-                <td className="py-2 font-sans text-slate-600">Gözenek Çapı / Aktif Deri</td>
+                <td className="py-2 font-sans text-slate-600">Pore Diameter / Active Skin</td>
                 <td className="py-2 text-right">
                   d₅₀={lowFi.industrialAudit.meanFlowPoreNm} nm · δ_deri=
                   {genome.skinThicknessUm.toFixed(2)} µm
                 </td>
               </tr>
               <tr>
-                <td className="py-2 font-sans text-slate-600">Skid İçi Kazan / Otomasyon</td>
+                <td className="py-2 font-sans text-slate-600">Vessels / Automation on Skid</td>
                 <td className="py-2 text-right">
-                  {specs.vesselCountOnSkid}× 8&quot; UF · IP65 PLC + 5× Pnömatik Vana
+                  {specs.vesselCountOnSkid}× 8&quot; UF · IP65 PLC + 5× Pneumatic Valves
                 </td>
               </tr>
             </tbody>
@@ -1070,10 +1070,10 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
         <section className="lg:col-span-7 bg-white border border-slate-200 p-4">
           <div className="flex items-baseline justify-between pb-2.5 mb-3 border-b border-slate-200">
             <h2 className="text-sm font-semibold text-slate-900">
-              Üretim Malzeme Listesi (BOM — Bill of Materials)
+              Production Bill of Materials (BOM)
             </h2>
             <span className="text-[11px] font-mono text-slate-500">
-              {specs.bom.length} Alt Montaj · Toplam {specs.dryWeightKg.toLocaleString('tr-TR')} kg
+              {specs.bom.length} Subassemblies · Total {specs.dryWeightKg.toLocaleString('en-US')} kg
             </span>
           </div>
 
@@ -1081,11 +1081,11 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
             <table className="w-full text-xs">
               <thead>
                 <tr className="border-b border-slate-200 text-slate-500 text-left">
-                  <th className="py-1.5 font-medium">Kod</th>
-                  <th className="py-1.5 font-medium">Alt Montaj / Bileşen</th>
-                  <th className="py-1.5 font-medium">Malzeme</th>
-                  <th className="py-1.5 font-medium text-right">Adet</th>
-                  <th className="py-1.5 font-medium text-right">Kütle (kg)</th>
+                  <th className="py-1.5 font-medium">Code</th>
+                  <th className="py-1.5 font-medium">Subassembly / Component</th>
+                  <th className="py-1.5 font-medium">Material</th>
+                  <th className="py-1.5 font-medium text-right">Qty</th>
+                  <th className="py-1.5 font-medium text-right">Mass (kg)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -1105,7 +1105,7 @@ export const MachineCadStudioView: React.FC<MachineCadStudioViewProps> = ({
                       {item.qty}
                     </td>
                     <td className="py-1.5 font-mono tabular-nums text-right font-medium text-slate-900">
-                      {item.totalMassKg.toLocaleString('tr-TR')}
+                      {item.totalMassKg.toLocaleString('en-US')}
                     </td>
                   </tr>
                 ))}

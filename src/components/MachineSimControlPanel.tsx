@@ -45,7 +45,7 @@ interface MachineSimControlPanelProps {
 
 const MATERIALS: Array<{ id: MembraneGenome['material']; label: string }> = Object.values(
   MATERIAL_SPECS
-).map((m) => ({ id: m.id, label: m.family === 'ceramic' ? `Seramik ${m.shortLabel}` : m.shortLabel }));
+).map((m) => ({ id: m.id, label: m.family === 'ceramic' ? `Ceramic ${m.shortLabel}` : m.shortLabel }));
 
 const TIME_SCALES: Array<{ value: MachineTimeScale; label: string }> = [
   { value: 1, label: '1×' },
@@ -57,8 +57,8 @@ function formatSimTime(minutes: number): string {
   const totalMin = Math.max(0, Math.round(minutes));
   const hrs = Math.floor(totalMin / 60);
   const mins = totalMin % 60;
-  if (hrs === 0) return `${mins} dk`;
-  return `${hrs} sa ${String(mins).padStart(2, '0')} dk`;
+  if (hrs === 0) return `${mins} min`;
+  return `${hrs} h ${String(mins).padStart(2, '0')} min`;
 }
 
 export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
@@ -139,7 +139,7 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
           <div className="flex items-center gap-1.5">
             <Activity className="w-4 h-4 text-sky-700 shrink-0" />
             <h2 className="text-xs font-semibold text-slate-900">
-              Canlı Makine Simülasyonu &amp; Parametreler
+              Live Machine Simulation &amp; Parameters
             </h2>
           </div>
           <span
@@ -149,8 +149,8 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
             {formatSimTime(simState.simMinutes)}
             {simParams.autoCycleEnabled && simState.activeAutoMode !== 'filtration' && (
               <span className="ml-1.5 text-amber-700">
-                [{simState.activeAutoMode === 'backwash' ? 'Oto-BW' : 'Oto-CIP'}:{' '}
-                {simState.phaseRemainingMin.toFixed(1)} dk]
+                [{simState.activeAutoMode === 'backwash' ? 'Auto-BW' : 'Auto-CIP'}:{' '}
+                {simState.phaseRemainingMin.toFixed(1)} min]
               </span>
             )}
           </span>
@@ -183,7 +183,7 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
               className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-white bg-sky-700 hover:bg-sky-800 rounded whitespace-nowrap shrink-0 transition-colors"
             >
               <FastForward className="w-3 h-3" />
-              +30 dk İlerle
+              +30 min
             </button>
 
             <button
@@ -193,7 +193,7 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
               className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded whitespace-nowrap shrink-0 transition-colors"
             >
               <RotateCcw className="w-3 h-3" />
-              Sıfırla
+              Reset
             </button>
           </div>
         </div>
@@ -202,7 +202,7 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
       {/* Live 4-Metric Production & Effluent Readout Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-2 gap-px bg-slate-200 border-b border-slate-200">
         <div className="bg-white px-3 py-2">
-          <div className="text-[10px] font-medium text-slate-500">Arıtılan Toplam Su</div>
+          <div className="text-[10px] font-medium text-slate-500">Total Treated Water</div>
           <div
             data-testid="sim-cum-water"
             className="text-sm font-mono font-semibold tabular-nums text-slate-900"
@@ -216,7 +216,7 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
         </div>
 
         <div className="bg-white px-3 py-2">
-          <div className="text-[10px] font-medium text-slate-500">Geçirgenlik / Tıkanma</div>
+          <div className="text-[10px] font-medium text-slate-500">Permeability / Fouling</div>
           <div
             data-testid="sim-permeability"
             className={`text-sm font-mono font-semibold tabular-nums ${
@@ -227,15 +227,15 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
                   : 'text-emerald-700'
             }`}
           >
-            %{simState.permeabilityPct.toFixed(1)}
+            {simState.permeabilityPct.toFixed(1)}%
           </div>
           <div className="text-[10px] font-mono tabular-nums text-slate-500">
-            Kek &amp; Tıkanma: %{simState.foulingIndexPct.toFixed(0)}
+            Cake &amp; Fouling: {simState.foulingIndexPct.toFixed(0)}%
           </div>
         </div>
 
         <div className="bg-white px-3 py-2">
-          <div className="text-[10px] font-medium text-slate-500">Çıkış Suyu Kalitesi</div>
+          <div className="text-[10px] font-medium text-slate-500">Effluent Quality</div>
           <div
             data-testid="sim-effluent-quality"
             className={`text-sm font-mono font-semibold tabular-nums ${
@@ -250,17 +250,17 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
             </span>
           </div>
           <div className="text-[10px] font-mono tabular-nums text-slate-500 whitespace-nowrap">
-            KOİ {simState.effluentCodMgL} mg/L · R %{simState.effectiveRejectionPct.toFixed(1)}
+            COD {simState.effluentCodMgL} mg/L · R {simState.effectiveRejectionPct.toFixed(1)}%
           </div>
         </div>
 
         <div className="bg-white px-3 py-2">
-          <div className="text-[10px] font-medium text-slate-500">CIP Tankı &amp; Çevrimler</div>
+          <div className="text-[10px] font-medium text-slate-500">CIP Tank &amp; Cycles</div>
           <div
             data-testid="sim-cip-cycles"
             className="text-sm font-mono font-semibold tabular-nums text-slate-900"
           >
-            %{simState.cipTankLevelPct.toFixed(0)}{' '}
+            {simState.cipTankLevelPct.toFixed(0)}%{' '}
             <span className="text-[10px] font-normal text-slate-500">650 L</span>
           </div>
           <div className="text-[10px] font-mono tabular-nums text-slate-500">
@@ -275,13 +275,13 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
           <div className="flex items-center gap-1">
             <Gauge className="w-3.5 h-3.5 text-slate-500" />
             <span className="text-[11px] font-semibold text-slate-800">
-              Canlı Sensör Eğrileri
+              Live Sensor Curves
             </span>
           </div>
           <div className="flex items-center gap-2.5 text-[10px] font-mono">
             <span className="text-sky-700 font-medium">━ TMP</span>
-            <span className="text-emerald-700 font-medium">━ Geçirgenlik</span>
-            <span className="text-amber-600 font-medium">┄ Tıkanma</span>
+            <span className="text-emerald-700 font-medium">━ Permeability</span>
+            <span className="text-amber-600 font-medium">┄ Fouling</span>
           </div>
         </div>
 
@@ -291,7 +291,7 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
             viewBox={`0 0 ${chartW} ${chartH}`}
             className="w-full h-auto block"
             role="img"
-            aria-label="Canlı Makine TMP, Geçirgenlik ve Membran Tıkanma Grafiği"
+            aria-label="Live machine TMP, permeability and membrane fouling chart"
           >
             {[0, 0.25, 0.5, 0.75, 1].map((f) => {
               const y = padT + plotH * (1 - f);
@@ -360,7 +360,7 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
               y={Math.max(padT + 10, bwThresholdY - 4)}
               className="fill-sky-700 text-[8.5px] font-mono"
             >
-              Oto-BW ({simParams.autoBackwashTmpBar.toFixed(1)} bar)
+              Auto-BW ({simParams.autoBackwashTmpBar.toFixed(1)} bar)
             </text>
 
             {/* BW / CIP Event Vertical Markers */}
@@ -467,7 +467,7 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
             }`}
           >
             <Sliders className="w-3 h-3 shrink-0" />
-            Proses
+            Process
           </button>
           <button
             type="button"
@@ -480,7 +480,7 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
             }`}
           >
             <Layers className="w-3 h-3 shrink-0" />
-            Membran
+            Membrane
           </button>
           <button
             type="button"
@@ -495,7 +495,7 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
             }`}
           >
             <ShieldAlert className="w-3 h-3 shrink-0" />
-            Arıza Testi{simParams.activeFault !== 'none' ? ' !' : ''}
+            Fault Test{simParams.activeFault !== 'none' ? ' !' : ''}
           </button>
         </div>
 
@@ -503,7 +503,7 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
           <div className="space-y-2" data-testid="sim-process-controls">
             <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 bg-slate-50 border border-slate-200">
               <div className="text-[11px] font-medium text-slate-800">
-                Otomatik PLC Çevrimi (BW / CIP)
+                Automatic PLC Cycle (BW / CIP)
               </div>
               <button
                 type="button"
@@ -517,13 +517,13 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
                     : 'bg-white border-slate-300 text-slate-600 hover:bg-slate-100'
                 }`}
               >
-                {simParams.autoCycleEnabled ? 'AKTİF' : 'MANUEL'}
+                {simParams.autoCycleEnabled ? 'ACTIVE' : 'MANUEL'}
               </button>
             </div>
 
             <label className="block">
               <div className="flex items-baseline justify-between text-[11px] mb-0.5">
-                <span className="font-medium text-slate-700">VFD Pompa Frekansı</span>
+                <span className="font-medium text-slate-700">VFD Pump Frequency</span>
                 <span className="font-mono tabular-nums text-slate-900 font-semibold">
                   {plcState.vfdFreqHz.toFixed(1)} Hz · {telemetry.pumpRpm} RPM
                 </span>
@@ -541,7 +541,7 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
 
             <label className="block">
               <div className="flex items-baseline justify-between text-[11px] mb-0.5">
-                <span className="font-medium text-slate-700">Besleme Suyu Sıcaklığı</span>
+                <span className="font-medium text-slate-700">Feed Water Temperature</span>
                 <span className="font-mono tabular-nums text-slate-900 font-semibold">
                   {simParams.feedTempC.toFixed(0)} °C · μ={simState.viscosityMPaS.toFixed(2)} mPa·s
                 </span>
@@ -560,7 +560,7 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
 
             <label className="block">
               <div className="flex items-baseline justify-between text-[11px] mb-0.5">
-                <span className="font-medium text-slate-700">Giriş Kirlilik Yükü</span>
+                <span className="font-medium text-slate-700">Inlet Pollution Load</span>
                 <span className="font-mono tabular-nums text-slate-900 font-semibold">
                   {simParams.pollutionLoadFactor.toFixed(2)}× · TSS {simState.inletTssMgL} mg/L
                 </span>
@@ -581,7 +581,7 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
 
             <label className="block">
               <div className="flex items-baseline justify-between text-[11px] mb-0.5">
-                <span className="font-medium text-slate-700">Koagülant Dozajı (PAC/FeCl₃)</span>
+                <span className="font-medium text-slate-700">Coagulant Dose (PAC/FeCl₃)</span>
                 <span className="font-mono tabular-nums text-slate-900 font-semibold">
                   {simParams.coagulantDoseMgL} mg/L
                 </span>
@@ -601,7 +601,7 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
 
             <label className="block">
               <div className="flex items-baseline justify-between text-[11px] mb-0.5">
-                <span className="font-medium text-slate-700">Oto-BW TMP Tetik Eşiği</span>
+                <span className="font-medium text-slate-700">Auto-BW TMP Trigger</span>
                 <span className="font-mono tabular-nums text-slate-900 font-semibold">
                   {simParams.autoBackwashTmpBar.toFixed(1)} bar
                 </span>
@@ -631,11 +631,11 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
                   onClick={onSelectChampion}
                   className="text-[11px] font-medium text-sky-700 hover:text-sky-900 underline whitespace-nowrap"
                 >
-                  Şampiyona Dön ({championId})
+                  Back to Champion ({championId})
                 </button>
               ) : (
                 <span className="text-[10.5px] font-mono text-emerald-700 font-medium">
-                  GA Şampiyonu
+                  GA Champion
                 </span>
               )}
             </div>
@@ -660,7 +660,7 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
 
             <label className="block">
               <div className="flex items-baseline justify-between text-[11px] mb-0.5">
-                <span className="font-medium text-slate-700">Gözenek Çapı (d_p)</span>
+                <span className="font-medium text-slate-700">Pore Diameter (d_p)</span>
                 <span className="font-mono tabular-nums text-slate-900 font-semibold">
                   {genome.poreDiameterNm.toFixed(1)} nm
                 </span>
@@ -681,7 +681,7 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
 
             <label className="block">
               <div className="flex items-baseline justify-between text-[11px] mb-0.5">
-                <span className="font-medium text-slate-700">Yüzey Gözenekliliği (ε)</span>
+                <span className="font-medium text-slate-700">Surface Porosity (ε)</span>
                 <span className="font-mono tabular-nums text-slate-900 font-semibold">
                   {(genome.porosity * 100).toFixed(0)} %
                 </span>
@@ -701,7 +701,7 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
 
             <label className="block">
               <div className="flex items-baseline justify-between text-[11px] mb-0.5">
-                <span className="font-medium text-slate-700">Gözenek Konikliği</span>
+                <span className="font-medium text-slate-700">Pore Taper</span>
                 <span className="font-mono tabular-nums text-slate-900 font-semibold">
                   {genome.taperRatio.toFixed(2)}×
                 </span>
@@ -721,7 +721,7 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
 
             <label className="block">
               <div className="flex items-baseline justify-between text-[11px] mb-0.5">
-                <span className="font-medium text-slate-700">Su Temas Açısı (θ)</span>
+                <span className="font-medium text-slate-700">Water Contact Angle (θ)</span>
                 <span className="font-mono tabular-nums text-slate-900 font-semibold">
                   {genome.surfaceHydrophilicityDeg.toFixed(0)}°
                 </span>
@@ -746,11 +746,11 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
               </div>
               <div>
                 <span className="text-slate-500 font-sans">BW: </span>
-                <strong className="text-emerald-700">%{lowFi.backwashRecoveryPct.toFixed(0)}</strong>
+                <strong className="text-emerald-700">{lowFi.backwashRecoveryPct.toFixed(0)}%</strong>
               </div>
               <div>
-                <span className="text-slate-500 font-sans">İç Tık.: </span>
-                <strong className="text-amber-700">%{lowFi.internalPluggingRiskPct.toFixed(0)}</strong>
+                <span className="text-slate-500 font-sans">Int. Foul.: </span>
+                <strong className="text-amber-700">{lowFi.internalPluggingRiskPct.toFixed(0)}%</strong>
               </div>
             </div>
           </div>
@@ -778,7 +778,7 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
                   onClick={() => onInjectFault('none')}
                   className="px-2 py-0.5 text-[10.5px] font-medium bg-white border border-slate-300 text-slate-800 hover:bg-slate-50 rounded whitespace-nowrap shrink-0"
                 >
-                  Normalleştir
+                  Normalize
                 </button>
               )}
             </div>
@@ -810,7 +810,7 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
                           isCritical ? 'text-rose-700' : 'text-amber-700'
                         }`}
                       >
-                        {isActive ? 'AKTİF' : isCritical ? 'KRİTİK' : 'UYARI'}
+                        {isActive ? 'ACTIVE' : isCritical ? 'CRITICAL' : 'WARNING'}
                       </span>
                     </div>
                     <p className="text-[10.5px] text-slate-500 mt-0.5 leading-snug">
@@ -823,7 +823,7 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
 
             <div className="grid grid-cols-3 gap-2 pt-1.5 border-t border-slate-200 text-[10.5px] font-mono tabular-nums">
               <div>
-                <span className="text-slate-500 font-sans">Bulanıklık: </span>
+                <span className="text-slate-500 font-sans">Turbidity: </span>
                 <strong
                   className={
                     simState.effluentTurbidityNtu >= 1.5 ? 'text-rose-700' : 'text-slate-900'
@@ -838,11 +838,11 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
                   data-testid="sim-alarm-count"
                   className={telemetry.alarms.length > 0 ? 'text-rose-700' : 'text-emerald-700'}
                 >
-                  {telemetry.alarms.length} aktif
+                  {telemetry.alarms.length} active
                 </strong>
               </div>
               <div>
-                <span className="text-slate-500 font-sans">Işık: </span>
+                <span className="text-slate-500 font-sans">Light: </span>
                 <strong className="text-slate-800">{telemetry.stackLightState}</strong>
               </div>
             </div>
@@ -851,8 +851,8 @@ export const MachineSimControlPanel: React.FC<MachineSimControlPanelProps> = ({
 
         <div className="pt-2 border-t border-slate-100 text-[10.5px] text-slate-500 truncate">
           {simState.lastCycleEvent
-            ? `Son Çevrim (${formatSimTime(simState.lastCycleEvent.atMin)}): ${simState.lastCycleEvent.message}`
-            : `${feed.name} (${feed.tssMgL} mg/L TSS · ${feed.codMgL} mg/L KOİ)`}
+            ? `Last Cycle (${formatSimTime(simState.lastCycleEvent.atMin)}): ${simState.lastCycleEvent.message}`
+            : `${feed.name} (${feed.tssMgL} mg/L TSS · ${feed.codMgL} mg/L COD)`}
         </div>
       </div>
     </div>
