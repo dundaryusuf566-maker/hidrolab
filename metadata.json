@@ -1,0 +1,6 @@
+{
+  "name": "HidroLab — Atık Su Membran Tasarım & CFD Laboratuvarı",
+  "description": "Genetik algoritma tabanlı atık su filtre membranı ve gözenek tasarım ajanı, çift fideliteli fizik motoru (analitik Darcy/Hagen-Poiseuille + 2D Lattice-Boltzmann CFD çözücü) ve endüstriyel tesis ön boyutlandırma laboratuvarı.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

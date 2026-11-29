@@ -1,0 +1,12 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# AI Studio agent scratch (screenshots/temp media) — not part of the project
+.aistudio/
+*.local

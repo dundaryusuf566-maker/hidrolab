@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HidroLab — 50×70 cm Bilimsel Proje Posteri</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @page {
+        size: 500mm 700mm;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      :root {
+        --navy-950: #0b1c36;
+        --navy-900: #11284b;
+        --navy-800: #1a3a66;
+        --sky-700: #0369a1;
+        --sky-600: #0284c7;
+        --sky-100: #e0f2fe;
+        --sky-50: #f0f9ff;
+        --emerald-700: #047857;
+        --emerald-50: #ecfdf5;
+        --slate-900: #0f172a;
+        --slate-700: #334155;
+        --slate-600: #475569;
+        --slate-500: #64748b;
+        --slate-300: #cbd5e1;
+        --slate-200: #e2e8f0;
+        --slate-100: #f1f5f9;
+        --canvas: #f7f9fc;
+        --surface: #ffffff;
+      }
+
+      html,
+      body {
+        width: 500mm;
+        height: 700mm;
+        overflow: hidden;
+        background: var(--canvas);
+        font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: var(--slate-900);
+        font-feature-settings: 'kern' 1, 'liga' 1;
+      }
+
+      .poster-sheet {
+        width: 500mm;
+        height: 700mm;
+        padding: 15mm 18mm 14mm 18mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background:
+          radial-gradient(circle at 92% 4%, rgba(2, 132, 199, 0.065) 0%, transparent 32%),
+          radial-gradient(circle at 6% 96%, rgba(17, 40, 75, 0.05) 0%, transparent 28%),
+          var(--canvas);
+        position: relative;
+      }
+
+      .top-trim {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4.5mm;
+        background: linear-gradient(90deg, var(--navy-950) 0%, var(--navy-800) 68%, var(--sky-600) 100%);
+      }
+
+      .section-divider {
+        width: 100%;
+        height: 0;
+        border-top: 2.1mm dashed var(--navy-900);
+        opacity: 0.92;
+        flex-shrink: 0;
+      }
+
+      /* ================= HEADER ================= */
+      .header {
+        display: grid;
+        grid-template-columns: 48mm 1fr 74mm;
+        align-items: center;
+        gap: 8mm;
+        padding-top: 2mm;
+        padding-bottom: 0.5mm;
+        flex-shrink: 0;
+      }
+
+      .logo-seal {
+        width: 48mm;
+        height: 48mm;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 0.9mm solid var(--navy-900);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2mm 6mm rgba(11, 28, 54, 0.08);
+      }
+
+      .header-center {
+        text-align: center;
+      }
+
+      .project-kicker {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 11pt;
+        font-weight: 600;
+        letter-spacing: 0.13em;
+        color: var(--sky-700);
+        text-transform: uppercase;
+        margin-bottom: 2.5mm;
+      }
+
+      .poster-title {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 26pt;
+        font-weight: 800;
+        line-height: 1.16;
+        color: var(--navy-950);
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+
+      .poster-meta {
+        margin-top: 3.5mm;
+        font-size: 11.8pt;
+        font-weight: 500;
+        color: var(--slate-700);
+        line-height: 1.42;
+      }
+
+      .poster-meta strong {
+        color: var(--navy-900);
+        font-weight: 700;
+      }
+
+      .header-spec-box {
+        background: var(--navy-950);
+        color: #ffffff;
+        padding: 4.5mm 5.2mm;
+        border-radius: 2.5mm;
+        display: flex;
+        flex-direction: column;
+        gap: 2.3mm;
+      }
+
+      .spec-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 3mm;
+        border-bottom: 0.25mm solid rgba(255, 255, 255, 0.14);
+        padding-bottom: 1.8mm;
+        font-size: 9.2pt;
+        white-space: nowrap;
+      }
+
+      .spec-row:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .spec-label {
+        color: #94a3b8;
+        font-weight: 500;
+      }
+
+      .spec-val {
+        font-family: 'IBM Plex Mono', monospace;
+        font-weight: 600;
+        color: #e0f2fe;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ================= BAND HEADINGS ================= */
+      .section-heading-row {
+        display: flex;
+        align-items: baseline;
+        gap: 3.5mm;
+        margin-bottom: 4mm;
+      }
+
+      .section-num {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 16pt;
+        font-weight: 700;
+        color: var(--sky-600);
+      }
+
+      .section-title {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 20pt;
+        font-weight: 800;
+        letter-spacing: 0.01em;
+        color: var(--navy-950);
+      }
+
+      /* ================= FIGURE FRAMES ================= */
+      .figure-card {
+        background: var(--surface);
+        border: 0.45mm solid var(--slate-300);
+        border-radius: 2.5mm;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .figure-media {
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .figure-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .figure-media.contain img {
+        object-fit: contain;
+        background: #ffffff;
+      }
+
+      .figure-caption {
+        padding: 3mm 4.2mm;
+        background: var(--slate-100);
+        border-top: 0.35mm solid var(--slate-200);
+        font-size: 10pt;
+        line-height: 1.4;
+        color: var(--slate-700);
+      }
+
+      .figure-caption strong {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 9.8pt;
+        color: var(--navy-900);
+        font-weight: 700;
+      }
+
+      /* ================= BAND 1: PROJE AMACI ================= */
+      .band-1 {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 10mm;
+        align-items: stretch;
+        height: 146mm;
+        flex-shrink: 0;
+      }
+
+      .prose-col {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .prose-p {
+        font-size: 12.2pt;
+        line-height: 1.5;
+        color: var(--slate-700);
+        margin-bottom: 3.5mm;
+      }
+
+      .prose-p strong {
+        color: var(--navy-950);
+        font-weight: 700;
+      }
+
+      .pipeline-box {
+        background: var(--surface);
+        border: 0.45mm solid var(--slate-200);
+        border-radius: 2.5mm;
+        padding: 4mm 4.5mm;
+      }
+
+      .pipeline-label {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 9.5pt;
+        font-weight: 600;
+        color: var(--sky-700);
+        margin-bottom: 3mm;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .pipeline-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3mm;
+      }
+
+      .pipe-step {
+        background: var(--slate-100);
+        border: 0.35mm solid var(--slate-200);
+        border-radius: 1.8mm;
+        padding: 3mm 3.2mm;
+      }
+
+      .pipe-step-num {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 9.2pt;
+        font-weight: 700;
+        color: var(--sky-700);
+        margin-bottom: 0.9mm;
+      }
+
+      .pipe-step-title {
+        font-size: 10.6pt;
+        font-weight: 700;
+        color: var(--navy-950);
+        line-height: 1.25;
+        margin-bottom: 1mm;
+      }
+
+      .pipe-step-desc {
+        font-size: 9.1pt;
+        color: var(--slate-600);
+        line-height: 1.32;
+      }
+
+      /* ================= BAND 2: YENİLİKÇİ VE ÖZGÜN YÖNLER ================= */
+      .band-2 {
+        display: grid;
+        grid-template-columns: 0.96fr 1.04fr;
+        gap: 10mm;
+        align-items: stretch;
+        height: 224mm;
+        flex-shrink: 0;
+      }
+
+      .visual-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 5.5mm;
+        height: 100%;
+      }
+
+      .cfd-composite {
+        display: flex;
+        flex-direction: column;
+        background: #ffffff;
+      }
+
+      .cfd-composite .cfd-top {
+        width: 100%;
+        height: 49mm;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+      }
+
+      .cfd-composite .cfd-bottom {
+        width: 100%;
+        height: 49mm;
+        object-fit: contain;
+        object-position: center;
+        background: #ffffff;
+        border-top: 0.45mm solid var(--slate-200);
+        padding: 1.5mm;
+        display: block;
+      }
+
+      .innovation-col {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .innovation-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4.5mm;
+      }
+
+      .innov-item {
+        background: var(--surface);
+        border: 0.42mm solid var(--slate-200);
+        border-radius: 2.2mm;
+        padding: 4.4mm 5mm;
+      }
+
+      .innov-head {
+        display: flex;
+        align-items: baseline;
+        gap: 2.5mm;
+        margin-bottom: 1.5mm;
+      }
+
+      .innov-idx {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 11pt;
+        font-weight: 700;
+        color: var(--sky-700);
+      }
+
+      .innov-title {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 12.6pt;
+        font-weight: 700;
+        color: var(--navy-950);
+      }
+
+      .innov-body {
+        font-size: 11.2pt;
+        line-height: 1.48;
+        color: var(--slate-700);
+      }
+
+      .innov-body strong {
+        color: var(--navy-900);
+        font-weight: 600;
+      }
+
+      .tech-ref-box {
+        background: var(--slate-100);
+        border: 0.42mm solid var(--slate-300);
+        border-radius: 2.2mm;
+        padding: 4.2mm 5mm;
+      }
+
+      .tech-ref-title {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 9.8pt;
+        font-weight: 700;
+        color: var(--navy-900);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 1.8mm;
+      }
+
+      .tech-ref-line {
+        font-size: 9.8pt;
+        line-height: 1.45;
+        color: var(--slate-700);
+      }
+
+      .tech-ref-line strong {
+        color: var(--navy-950);
+      }
+
+      /* ================= BAND 3: PROJE ÇIKTILARI ================= */
+      .band-3 {
+        display: grid;
+        grid-template-columns: 0.98fr 1.02fr;
+        gap: 10mm;
+        align-items: stretch;
+        height: 164mm;
+        flex-shrink: 0;
+      }
+
+      .results-col {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3mm;
+        margin-bottom: 3.8mm;
+      }
+
+      .kpi-box {
+        background: var(--surface);
+        border: 0.45mm solid var(--slate-300);
+        border-radius: 2.2mm;
+        padding: 3.2mm 3.4mm;
+      }
+
+      .kpi-label {
+        font-size: 8.8pt;
+        font-weight: 600;
+        color: var(--slate-500);
+        margin-bottom: 1.1mm;
+      }
+
+      .kpi-value {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 16.5pt;
+        font-weight: 700;
+        color: var(--navy-950);
+        font-variant-numeric: tabular-nums;
+        line-height: 1.1;
+      }
+
+      .kpi-value.accent {
+        color: var(--sky-700);
+      }
+
+      .kpi-value.emerald {
+        color: var(--emerald-700);
+      }
+
+      .kpi-sub {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 8.3pt;
+        color: var(--slate-600);
+        margin-top: 1.2mm;
+      }
+
+      /* Data table */
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--surface);
+        border: 0.42mm solid var(--slate-300);
+        font-size: 10pt;
+        margin-bottom: 3.6mm;
+      }
+
+      .data-table th {
+        background: var(--navy-900);
+        color: #ffffff;
+        font-weight: 600;
+        text-align: left;
+        padding: 2.5mm 3mm;
+        font-size: 9.3pt;
+      }
+
+      .data-table th.num,
+      .data-table td.num {
+        text-align: right;
+        font-family: 'IBM Plex Mono', monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .data-table td {
+        padding: 2.4mm 3mm;
+        border-bottom: 0.3mm solid var(--slate-200);
+        color: var(--slate-700);
+      }
+
+      .data-table tr:nth-child(even) td {
+        background: #f8fafc;
+      }
+
+      .data-table tr.highlight td {
+        background: var(--sky-50);
+        color: var(--navy-950);
+        font-weight: 600;
+      }
+
+      /* 5-Gate ISO/ASTM Compliance strip */
+      .audit-strip {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 2.2mm;
+        margin-bottom: 3.6mm;
+      }
+
+      .audit-cell {
+        background: var(--emerald-50);
+        border: 0.35mm solid #a7f3d0;
+        border-radius: 1.8mm;
+        padding: 2.2mm 2.5mm;
+      }
+
+      .audit-code {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 8.2pt;
+        font-weight: 700;
+        color: var(--emerald-700);
+      }
+
+      .audit-val {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 10.2pt;
+        font-weight: 700;
+        color: var(--navy-950);
+        margin-top: 0.5mm;
+      }
+
+      .audit-req {
+        font-size: 7.8pt;
+        color: var(--slate-600);
+      }
+
+      .roadmap-box {
+        background: var(--surface);
+        border: 0.42mm solid var(--slate-200);
+        border-radius: 2.2mm;
+        padding: 3.8mm 4.6mm;
+      }
+
+      .roadmap-title {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 11.4pt;
+        font-weight: 700;
+        color: var(--navy-950);
+        margin-bottom: 1.8mm;
+      }
+
+      .roadmap-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 1.8mm;
+      }
+
+      .roadmap-list li {
+        font-size: 10.2pt;
+        line-height: 1.4;
+        color: var(--slate-700);
+        padding-left: 4.5mm;
+        position: relative;
+      }
+
+      .roadmap-list li::before {
+        content: '▸';
+        position: absolute;
+        left: 0;
+        color: var(--sky-600);
+        font-weight: 700;
+      }
+
+      /* ================= FOOTER ================= */
+      .footer {
+        background: var(--navy-950);
+        color: #ffffff;
+        border-radius: 2.8mm;
+        padding: 5.5mm 7mm;
+        display: grid;
+        grid-template-columns: 1.25fr 1fr 0.95fr;
+        gap: 7mm;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      .footer-col-label {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 8.8pt;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: #7dd3fc;
+        text-transform: uppercase;
+        margin-bottom: 1.4mm;
+      }
+
+      .footer-col-text {
+        font-size: 10.6pt;
+        line-height: 1.42;
+        color: #f1f5f9;
+      }
+
+      .footer-col-text span.muted {
+        color: #94a3b8;
+        font-size: 9.6pt;
+      }
+
+      .footer-right {
+        text-align: right;
+        border-left: 0.3mm solid rgba(255, 255, 255, 0.16);
+        padding-left: 6mm;
+      }
+
+      .footer-brand {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 15pt;
+        font-weight: 800;
+        color: #ffffff;
+        letter-spacing: -0.01em;
+      }
+
+      .footer-sub {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 8.8pt;
+        color: #94a3b8;
+        margin-top: 1mm;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="poster-sheet">
+      <div class="top-trim"></div>
+
+      <!-- HEADER -->
+      <header class="header">
+        <div class="logo-seal" aria-label="HidroLab Logo">
+          <svg width="166" height="166" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="70" cy="70" r="64" fill="#F0F9FF" stroke="#0F2744" stroke-width="2.2" />
+            <!-- Hexagonal asymmetric membrane pore cross-section -->
+            <polygon
+              points="70,18 106,38 106,78 70,98 34,78 34,38"
+              fill="#FFFFFF"
+              stroke="#0284C7"
+              stroke-width="2.6"
+            />
+            <!-- Precision membrane pores -->
+            <circle cx="54" cy="48" r="6.2" fill="#0F2744" />
+            <circle cx="70" cy="39" r="5.2" fill="#0284C7" />
+            <circle cx="86" cy="48" r="6.2" fill="#0F2744" />
+            <circle cx="54" cy="67" r="5.2" fill="#0284C7" />
+            <circle cx="70" cy="58" r="7.8" fill="#0369A1" />
+            <circle cx="86" cy="67" r="5.2" fill="#0284C7" />
+            <!-- Permeate streamline wave -->
+            <path
+              d="M46 80 C54 74, 62 86, 70 80 C78 74, 86 86, 94 80"
+              stroke="#059669"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              fill="none"
+            />
+            <!-- Crisp non-overlapping wordmark inside lower inner arc -->
+            <text
+              x="70"
+              y="117"
+              text-anchor="middle"
+              font-family="Plus Jakarta Sans, sans-serif"
+              font-size="13"
+              font-weight="800"
+              fill="#0F2744"
+              letter-spacing="1.4"
+            >
+              HİDROLAB
+            </text>
+          </svg>
+        </div>
+
+        <div class="header-center">
+          <div class="project-kicker">HASAT 13 · ENDÜSTRİYEL MEMBRAN AR-GE &amp; DİJİTAL İKİZ PLATFORMU</div>
+          <h1 class="poster-title">
+            HidroLab: Evrimsel Yapay Zekâ, D2Q9-TRT AMR CFD ve Dijital İkiz Tabanlı Atık Su Membran Tasarım Platformu
+          </h1>
+          <p class="poster-meta">
+            <strong>Proje Adı:</strong> HidroLab &nbsp;·&nbsp;
+            <strong>Kurum:</strong> <span id="meta-institution">Hasan Kalyoncu Üniversitesi / Mühendislik Fakültesi</span> &nbsp;·&nbsp;
+            <strong>Akademik Danışman:</strong> <span id="meta-advisor">[Unvan Ad Soyad]</span>
+          </p>
+        </div>
+
+        <div class="header-spec-box">
+          <div class="spec-row">
+            <span class="spec-label">Şampiyon Genom</span>
+            <span class="spec-val">M-G13-M1 · PES</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">Standart Sınıfı</span>
+            <span class="spec-val">ISO/ASTM A (5/5)</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">CFD Çözücü</span>
+            <span class="spec-val">D2Q9-TRT · AMR 2×</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">Ölçek Aralığı</span>
+            <span class="spec-val">500–10.000 m³/g</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="section-divider"></div>
+
+      <!-- BAND 1: PROJE AMACI -->
+      <section class="band-1">
+        <div class="prose-col">
+          <div>
+            <div class="section-heading-row">
+              <span class="section-num">01</span>
+              <h2 class="section-title">PROJE AMACI VE YÖNTEM</h2>
+            </div>
+
+            <p class="prose-p">
+              <strong>Problem Tanımı:</strong> Tekstil boyahane, petrokimya ve ağır metal içeren endüstriyel atık suların
+              geri kazanımında geleneksel deneme-yanılma tabanlı ultrafiltrasyon (UF) membran tasarımı; uzun laboratuvar
+              döngülerine, erken gözenek tıkanmasına (<em>fouling</em>), yüksek pompa enerjisine ve tesis ölçeklendirme
+              belirsizliklerine yol açmaktadır.
+            </p>
+            <p class="prose-p">
+              <strong>Projenin Amacı:</strong> HidroLab, atık su besleme profiline özgü optimum membran mikro-yapısını
+              otonom olarak keşfeden, yüksek çözünürlüklü akışkanlar mekaniği (CFD) ile doğrulayan ve kazanan tasarımı
+              doğrudan üretime hazır 3D filtrasyon makinesi ile tesis dijital ikizine dönüştüren bütünleşik bir Ar-Ge
+              laboratuvarı sunmaktadır.
+            </p>
+            <p class="prose-p">
+              <strong>Metodoloji:</strong> 9 boyutlu gözenek genomu (<em>d</em><sub>p</sub>, &epsilon;, &delta;<sub>deri</sub>,
+              &tau;, konik asimetri, &sigma;<sub>p</sub>, temas açısı &theta;, zeta potansiyeli &zeta; ve matris malzemesi)
+              <strong>Memetik NSGA-II + Latin Hiperküp (LHS)</strong> evrim motoruyla optimize edilir; seçilen şampiyonlar
+              <strong>D2Q9-TRT AMR 2×</strong> çözücüsüyle test edilip <strong>Altı-Onda Kuralı</strong> tabanlı ekonomik
+              modele bağlanır.
+            </p>
+          </div>
+
+          <div class="pipeline-box">
+            <div class="pipeline-label">Uçtan Uca Mühendislik Akışı</div>
+            <div class="pipeline-grid">
+              <div class="pipe-step">
+                <div class="pipe-step-num">ADIM 01</div>
+                <div class="pipe-step-title">Evrimsel Ajan</div>
+                <div class="pipe-step-desc">Memetik NSGA-II ile 9B gözenek uzayında Pareto optimizasyonu</div>
+              </div>
+              <div class="pipe-step">
+                <div class="pipe-step-num">ADIM 02</div>
+                <div class="pipe-step-title">D2Q9-TRT CFD</div>
+                <div class="pipe-step-desc">AMR 2× ağ inceltme, kolloid tutulumu ve tıkanma kinetiği</div>
+              </div>
+              <div class="pipe-step">
+                <div class="pipe-step-num">ADIM 03</div>
+                <div class="pipe-step-title">1:1 3D CAD + PLC</div>
+                <div class="pipe-step-desc">Kesit membran CAD ve hibrit PLC/HMI kontrollü skid makinesi</div>
+              </div>
+              <div class="pipe-step">
+                <div class="pipe-step-num">ADIM 04</div>
+                <div class="pipe-step-title">Tesis Dijital İkizi</div>
+                <div class="pipe-step-desc">SCADA P&amp;ID simülasyonu ve non-lineer CapEx/OpEx ölçek analizi</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="figure-card">
+          <div class="figure-media" style="flex: 1; min-height: 0;">
+            <img
+              src="poster-assets/fig-membrane-cad.png"
+              alt="3D Parametrik Membran ve Gözenek CAD Modeli"
+              style="object-position: 50% 62%;"
+            />
+          </div>
+          <figcaption class="figure-caption">
+            <strong>Şekil 1. 3D Parametrik Membran Kesit CAD Modeli:</strong> Evrimsel ajan tarafından üretilen şampiyon
+            asimetrik PES membran geometrisi (<em>d</em><sub>p</sub> = 44.0 nm, &epsilon; = %40.2, &delta;<sub>deri</sub> =
+            1.16 &mu;m, ASTM F316 darlık oranı 1.22&times;) ve iç akış kanalları.
+          </figcaption>
+        </figure>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- BAND 2: YENİLİKÇİ VE ÖZGÜN YÖNLER -->
+      <section class="band-2">
+        <div class="visual-stack">
+          <figure class="figure-card" style="flex: 1.12;">
+            <div class="cfd-composite" style="flex: 1;">
+              <img
+                class="cfd-top"
+                src="poster-assets/fig-cfd-field.png"
+                alt="D2Q9-TRT AMR 2x CFD Akış Alanı ve Kolloid Tutulumu"
+              />
+              <img
+                class="cfd-bottom"
+                src="poster-assets/fig-fouling-chart.png"
+                alt="Kirletici Akümülasyon ve Gözenek Tıkanma Grafiği"
+              />
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Şekil 2. D2Q9-TRT AMR 2&times; CFD &amp; Kirletici Akümülasyon:</strong> Gözenek boğazlarında uyarlamalı
+              2&times; ağ (2.81&times; hızlanma), kolloid tutulumu, yüzey keki / gözenek içi tıkanma grafiği ve tam akış alanı
+              CSV dışa aktarımı.
+            </figcaption>
+          </figure>
+
+          <figure class="figure-card" style="flex: 0.88;">
+            <div class="figure-media" style="flex: 1; min-height: 0;">
+              <img
+                src="poster-assets/fig-machine-cad.png"
+                alt="1:1 Üretime Hazır Endüstriyel UF Filtrasyon Makinesi 3D CAD Modeli"
+                style="object-position: 62% 52%;"
+              />
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Şekil 3. 1:1 Üretime Hazır Filtrasyon Makinesi 3D CAD &amp; Hibrit PLC/HMI:</strong> Paslanmaz şase,
+              4&times; FRP basınç kabı, VFD besleme pompası, aktüatörlü vanalar ve 3D pano üzerinden etkileşimli PLC kontrolü.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="innovation-col">
+          <div>
+            <div class="section-heading-row">
+              <span class="section-num">02</span>
+              <h2 class="section-title">YENİLİKÇİ VE ÖZGÜN YÖNLER</h2>
+            </div>
+
+            <div class="innovation-list">
+              <article class="innov-item">
+                <div class="innov-head">
+                  <span class="innov-idx">01 ·</span>
+                  <h3 class="innov-title">Çift Fideliteli Fizik Motoru ve CFD Geri Beslemeli Evrim</h3>
+                </div>
+                <p class="innov-body">
+                  Hızlı analitik Hagen-Poiseuille/Darcy-Kozeny modeli popülasyonun tamamını milisaniyeler içinde tararken,
+                  yüksek fideliteli <strong>2D D2Q9-TRT Lattice-Boltzmann CFD</strong> çözücüsü her 3 nesilde şampiyonun
+                  gerçek hız, basınç ve partikül tıkanma sapmasını hesaplayarak genetik ajana kapalı döngü geri besleme
+                  sağlar. Uyarlamalı ağ inceltme (<strong>AMR 2&times;</strong>) hesaplama yükünü <strong>2.81&times;</strong> azaltır.
+                </p>
+              </article>
+
+              <article class="innov-item">
+                <div class="innov-head">
+                  <span class="innov-idx">02 ·</span>
+                  <h3 class="innov-title">Otomatik ISO / ASTM Endüstriyel Standart Denetimi (5 Kapı)</h3>
+                </div>
+                <p class="innov-body">
+                  Tasarım algoritması yalnızca teorik akı maksimizasyonu yapmaz; <strong>ASTM F316</strong> gözenek dağılım
+                  darlığı (<em>d</em><sub>max</sub>/<em>d</em><sub>50</sub> &le; 1.65&times;), <strong>EPA/ASTM F838</strong>
+                  kolloid bütünlüğü (LRV &ge; 4.00), <strong>ISO</strong> hidrolik geri yıkama kurtarma (&ge; %85),
+                  <strong>ASTM F2251</strong> mekanik emniyet (&ge; 2.5&times;) ve <strong>SKKY</strong> deşarj giderimini
+                  zorunlu kısıt olarak uygular.
+                </p>
+              </article>
+
+              <article class="innov-item">
+                <div class="innov-head">
+                  <span class="innov-idx">03 ·</span>
+                  <h3 class="innov-title">Canlı Senkronize 1:1 3D Makine CAD ve Hibrit PLC/HMI</h3>
+                </div>
+                <p class="innov-body">
+                  Kazanan gözenek geometrisi eş zamanlı olarak 3D kesit membran CAD modeline ve üretime hazır endüstriyel
+                  filtrasyon ünitesine aktarılır. Operatör hem 3D elektrik panosundan hem senkronize HMI konsolundan pompa
+                  VFD frekansını, basınç set değerini ve otomatik geri yıkama / CIP döngülerini canlı yönetebilir.
+                </p>
+              </article>
+
+              <article class="innov-item">
+                <div class="innov-head">
+                  <span class="innov-idx">04 ·</span>
+                  <h3 class="innov-title">Non-Lineer Ölçek Ekonomisi &amp; Tesis Dijital İkizi</h3>
+                </div>
+                <p class="innov-body">
+                  Peters &amp; Timmerhaus <strong>Altı-Onda Kuralı</strong> (<em>C</em> &prop; <em>Q</em><sup>&alpha;</sup>) ile
+                  <strong>500 – 10.000 m³/gün</strong> kapasite aralığında modül/skid adedi, pompa enerjisi, kimyasal tüketimi
+                  ve yatırım maliyetinin doğrusal olmayan değişimi anlık olarak modellenir ve 10 yıllık nakit akışı çıkarılır.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <div class="tech-ref-box">
+            <div class="tech-ref-title">Kullanılan Teknolojiler ve Bilimsel Kaynaklar</div>
+            <p class="tech-ref-line" style="margin-bottom: 1.8mm;">
+              <strong>Teknoloji Yığını:</strong> React 19, TypeScript, Three.js (WebGL 3D Parametrik CAD), Özel D2Q9-TRT AMR
+              Lattice-Boltzmann CFD Motoru, SVG Bilimsel Veri Görselleştirme, Node:test (19/19 fizik &amp; ekonomi doğrulama testi).
+            </p>
+            <p class="tech-ref-line">
+              <strong>Kaynaklar:</strong> [1] Deb et al., <em>NSGA-II</em>, IEEE Trans. Evol. Comput. (2002); [2] Krüger et al.,
+              <em>The Lattice Boltzmann Method</em>, Springer (2017); [3] Peters, Timmerhaus &amp; West, <em>Plant Design and Economics
+              for Chemical Engineers</em>, McGraw-Hill; [4] ASTM F316-03, ASTM F838-20 &amp; ASTM F2251 Standartları.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- BAND 3: PROJE ÇIKTILARI -->
+      <section class="band-3">
+        <figure class="figure-card">
+          <div class="figure-media contain" style="flex: 1; min-height: 0; padding: 2.5mm;">
+            <img
+              src="poster-assets/fig-scaling-chart.png"
+              alt="Günlük İşleme Kapasitesi ve Non-Lineer CapEx OpEx Ölçek Ekonomisi Grafiği"
+            />
+          </div>
+          <figcaption class="figure-caption">
+            <strong>Şekil 4. Non-Lineer CapEx / OpEx Ölçek Ekonomisi (500–10.000 m³/gün):</strong> Altı-Onda Kuralı
+            (&alpha;<sub>CapEx</sub> = 0.71, &alpha;<sub>OpEx</sub> = 0.82) ile doğrusal ölçek referansına kıyasla
+            6.500 m³/gün kapasitede <strong>-%54.4</strong> CapEx ölçek tasarrufu ve <strong>1.28 yıl</strong> geri ödeme süresi.
+          </figcaption>
+        </figure>
+
+        <div class="results-col">
+          <div>
+            <div class="section-heading-row">
+              <span class="section-num">03</span>
+              <h2 class="section-title">PROJE ÇIKTILARI VE GELECEK HEDEFLERİ</h2>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-label">24s İşletme Akısı</div>
+                <div class="kpi-value accent">106.1</div>
+                <div class="kpi-sub">LMH · J₂₄/J₀ %88.0</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Kirletici Giderimi</div>
+                <div class="kpi-value emerald">%99.95</div>
+                <div class="kpi-sub">LRV 6.50 · 5/5 Sınıf A</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Birim Su Maliyeti</div>
+                <div class="kpi-value">$0.402</div>
+                <div class="kpi-sub">LCOE/m³ (2.500 m³/g)</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Amortisman Süresi</div>
+                <div class="kpi-value emerald">1.67 yıl</div>
+                <div class="kpi-sub">10 Yıl NPV: $3.14M</div>
+              </div>
+            </div>
+
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tesis Ölçeği (Tekstil Atık Suyu)</th>
+                  <th class="num">Modül / Skid</th>
+                  <th class="num">Birim CapEx</th>
+                  <th class="num">Birim OpEx</th>
+                  <th class="num">LCOE</th>
+                  <th class="num">Amortisman</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>500 m³/gün (Pilot Tesis)</td>
+                  <td class="num">6 / 1</td>
+                  <td class="num">$635.5/(m³/g)</td>
+                  <td class="num">$0.379/m³</td>
+                  <td class="num">$0.598/m³</td>
+                  <td class="num">3.40 yıl</td>
+                </tr>
+                <tr class="highlight">
+                  <td>2.500 m³/gün (Referans OSB)</td>
+                  <td class="num">30 / 2</td>
+                  <td class="num">$366.7/(m³/g)</td>
+                  <td class="num">$0.272/m³</td>
+                  <td class="num">$0.402/m³</td>
+                  <td class="num">1.67 yıl</td>
+                </tr>
+                <tr>
+                  <td>10.000 m³/gün (Büyük Tesis)</td>
+                  <td class="num">119 / 5</td>
+                  <td class="num">$266.2/(m³/g)</td>
+                  <td class="num">$0.222/m³</td>
+                  <td class="num">$0.318/m³</td>
+                  <td class="num">1.13 yıl</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="audit-strip" aria-label="ISO ve ASTM 5 kapılı endüstriyel standart doğrulama özeti">
+              <div class="audit-cell">
+                <div class="audit-code">ASTM F316</div>
+                <div class="audit-val">1.22&times;</div>
+                <div class="audit-req">Hedef &le; 1.65&times;</div>
+              </div>
+              <div class="audit-cell">
+                <div class="audit-code">EPA F838</div>
+                <div class="audit-val">LRV 6.50</div>
+                <div class="audit-req">Hedef &ge; 4.00</div>
+              </div>
+              <div class="audit-cell">
+                <div class="audit-code">ISO Yıkama</div>
+                <div class="audit-val">%97.8</div>
+                <div class="audit-req">Hedef &ge; %85</div>
+              </div>
+              <div class="audit-cell">
+                <div class="audit-code">ASTM F2251</div>
+                <div class="audit-val">SF 4.17&times;</div>
+                <div class="audit-req">2.94 bar ters</div>
+              </div>
+              <div class="audit-cell">
+                <div class="audit-code">SKKY Proses</div>
+                <div class="audit-val">%99.95</div>
+                <div class="audit-req">Hedef &ge; %95</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="roadmap-box">
+            <div class="roadmap-title">Elde Edilen Bulgular ve Gelecek Ar-Ge Hedefleri</div>
+            <ul class="roadmap-list">
+              <li>
+                <strong>Kanıtlanan Verimlilik:</strong> 15 nesil evrim sonunda uygunluk skoru <strong>81.7 &rarr; 100.0</strong>
+                seviyesine yükselmiş; %97.8 geri yıkama kurtarma ve 0.28 kWh/m³ özgül enerji ile tüm ISO/ASTM kapıları geçilmiştir.
+              </li>
+              <li>
+                <strong>3D D3Q19 WebGPU &amp; SEM Entegrasyonu:</strong> Gerçek SEM mikroskop görüntülerinden otomatik 3D
+                gözenek ağı rekonstrüksiyonu ve GPU hızlandırmalı çok fazlı akış simülasyonu planlanmaktadır.
+              </li>
+              <li>
+                <strong>Endüstriyel Saha Bağlantısı (OPC-UA / STEP):</strong> Pilot UF skid prototipine OPC-UA üzerinden
+                gerçek zamanlı dijital ikiz bağlantısı ve üretime dönük STEP/STL kalıp ihracı hedeflenmektedir.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <div>
+          <div class="footer-col-label">Proje Ekibi &amp; İletişim</div>
+          <div class="footer-col-text">
+            <strong id="footer-lead">[Grup Temsilcisi Ad Soyad]</strong> ·
+            <span class="muted" id="footer-email">bilgisayardundar@gmail.com</span><br />
+            <span class="muted" id="footer-members">[Ekip Üyesi 2] · [Ekip Üyesi 3] · Proje Kodu: HİDROLAB-2026</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-label">Akademik Danışman &amp; Kurum</div>
+          <div class="footer-col-text">
+            <strong id="footer-advisor">[Akademik Danışman Unvan Ad Soyad]</strong><br />
+            <span class="muted" id="footer-institution">Hasan Kalyoncu Üniversitesi · Mühendislik Fakültesi</span>
+          </div>
+        </div>
+
+        <div class="footer-right">
+          <div class="footer-brand">HidroLab</div>
+          <div class="footer-sub">50 &times; 70 cm Dikey Bilimsel Poster · HASAT 13</div>
+          <div class="footer-sub">19/19 Doğrulanmış Fizik &amp; Ekonomi Modeli</div>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        const params = new URLSearchParams(window.location.search);
+        const setText = (id, key) => {
+          const val = params.get(key);
+          const el = document.getElementById(id);
+          if (val && el) el.textContent = val;
+        };
+        setText('meta-institution', 'kurum');
+        setText('footer-institution', 'kurum');
+        setText('meta-advisor', 'danisman');
+        setText('footer-advisor', 'danisman');
+        setText('footer-lead', 'temsilci');
+        setText('footer-email', 'email');
+        setText('footer-members', 'uyeler');
+        if (params.get('print') === '1') {
+          window.addEventListener('load', () => {
+            setTimeout(() => window.print(), 450);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
